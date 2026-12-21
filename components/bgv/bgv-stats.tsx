@@ -25,17 +25,17 @@ export default function BgvStats({
   ],
 }: BgvStatsProps) {
   return (
-    <section className="relative w-full py-20 md:py-28 overflow-hidden">
+    <section className="relative w-full py-10 sm:py-12 md:py-14 overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
         {/* Section Top Header (2-column on desktop) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start mb-16 md:mb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start mb-10 md:mb-12">
           <div className="lg:col-span-6">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[36px] font-semibold text-white leading-tight md:leading-[44px]">
               {heading}
             </h2>
           </div>
           <div className="lg:col-span-6">
-            <p className="text-base sm:text-lg lg:text-[18px] font-medium text-white/80 leading-relaxed max-w-[580px]">
+            <p className="text-base sm:text-lg lg:text-[18px] font-medium text-white/80 leading-relaxed max-w-[680px]">
               {subheading}
             </p>
           </div>
@@ -46,22 +46,22 @@ export default function BgvStats({
           {stats.map((item, index) => (
             <div
               key={index}
-              className={`flex flex-col relative pl-6 md:pl-8 lg:pl-12 ${
-                index > 0 ? "border-t md:border-t-0 md:border-l border-white/20 pt-6 md:pt-0" : "border-t md:border-t-0 md:border-l-0 border-white/20 pt-6 md:pt-0"
+              className={`flex flex-col relative pl-4 sm:pl-6 md:pl-8 lg:pl-10 xl:pl-12 ${
+                index > 0 ? "border-t md:border-t-0 md:border-l border-white/20 pt-8 md:pt-0" : ""
               }`}
             >
               {/* Big Impact Metric */}
-              <div className="text-5xl sm:text-6xl md:text-7xl lg:text-[100px] xl:text-[110px] font-bold text-white tracking-tight leading-none mb-3">
+              <div className="text-4xl sm:text-5xl md:text-[48px] lg:text-[64px] xl:text-[84px] font-bold text-white tracking-tight leading-none mb-3 whitespace-nowrap">
                 {item.value}
               </div>
 
               {/* Title */}
-              <h3 className="text-xl sm:text-2xl lg:text-[28px] font-semibold text-white leading-snug mb-2">
+              <h3 className="text-xl sm:text-2xl md:text-[22px] lg:text-[24px] xl:text-[28px] font-semibold text-white leading-snug mb-2">
                 {item.title}
               </h3>
 
               {/* Subtext */}
-              <p className="text-sm sm:text-base lg:text-[18px] font-medium text-white/70 leading-normal max-w-[240px]">
+              <p className="text-sm sm:text-base xl:text-[18px] font-medium text-white/70 leading-normal max-w-[320px]">
                 {item.description}
               </p>
             </div>

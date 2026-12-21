@@ -86,6 +86,7 @@ interface InHouseService {
   name: string
   description: string
   icon: string
+  href?: string
   isNew?: boolean
   isDisplay?: boolean
   subservices: SubService[]
@@ -863,25 +864,26 @@ export default function Bar() {
   const inHouseServicesData: InHouseService[] = [
     {
       name: 'Employee Background Verification',
+      href: '/employee-background-verification',
       isDisplay: false,
       description: 'Core employee identity, address, and employment screening',
       icon: '👥',
       subservices: [
         {
           name: 'ID Verification',
-          href: '/identity-verification',
+          href: '',
           description: 'Instant government ID validation including Aadhaar, PAN, Voter ID, and Passport.',
           services: []
         },
         {
           name: 'Address Verification',
-          href: '/address-verification',
+          href: '',
           description: 'Comprehensive digital geolocation tagging and on-ground physical address verification.',
           services: []
         },
         {
           name: 'Employment Verification',
-          href: '/employment-history-verification',
+          href: '',
           description: 'Validating past work experience, tenure, company designation, and exit clearance.',
           services: []
         },
@@ -889,13 +891,14 @@ export default function Bar() {
     },
     {
       name: 'Moonlighting & Dual Employment Screening',
+      href: '/moonlighting-itr-verification',
       isDisplay: false,
       description: 'Detecting overlapping employment records',
       icon: '🔍',
       subservices: [
         {
           name: 'Moonlighting Check – UAN & Form 26AS',
-          href: '/moonlighting-itr-verification',
+          href: '',
           description: 'Detecting dual employment and overlapping EPFO UAN & Form 26AS records.',
           services: []
         },
@@ -903,13 +906,14 @@ export default function Bar() {
     },
     {
       name: 'Income Tax Return (ITR) Verification',
+      href: '/income-tax-return-verification',
       isDisplay: false,
       description: 'Income tax filing and financial compliance checks',
       icon: '📄',
       subservices: [
         {
           name: 'ITR Verification',
-          href: '/itr-verification',
+          href: '',
           description: 'Verifying income tax return filings, income history, and tax compliance records.',
           services: []
         },
@@ -917,13 +921,14 @@ export default function Bar() {
     },
     {
       name: 'Credit History Verification',
+      href: '/credit-history-verification',
       isDisplay: false,
       description: 'Credit bureau and financial risk screening',
       icon: '💳',
       subservices: [
         {
           name: 'Credit History Check',
-          href: '/credit-history-verification',
+          href: '',
           description: 'Comprehensive credit bureau score checks and financial risk assessment.',
           services: []
         },
@@ -931,13 +936,14 @@ export default function Bar() {
     },
     {
       name: 'Live e-KYC Verification',
+      href: '/live-ekyc-verification',
       isDisplay: false,
       description: 'Real-time biometric and liveness verification',
       icon: '🛡️',
       subservices: [
         {
           name: 'Live e-KYC',
-          href: '/live-ekyc-verification',
+          href: '',
           description: 'Real-time biometric validation, facial recognition, and liveness check for instant verification.',
           services: []
         },
@@ -945,6 +951,7 @@ export default function Bar() {
     },
     {
       name: 'Education & Academic Verification',
+      href: '/education-academic-verification',
       isDisplay: false,
       description: 'School board and university degree verification',
       icon: '🎓',
@@ -977,6 +984,7 @@ export default function Bar() {
     },
     {
       name: 'Social Media Screening',
+      href: '/social-media-screening',
       isDisplay: false,
       description: 'Public digital presence and reputational screening',
       icon: '🌐',
@@ -991,19 +999,20 @@ export default function Bar() {
     },
     {
       name: 'Court & Police Verification',
+      href: '/court-police-verification',
       isDisplay: false,
       description: 'Judicial and police clearance screening',
       icon: '⚖️',
       subservices: [
         {
           name: 'Court Record Checks',
-          href: '/court-record-checks',
+          href: '',
           description: 'Screening civil, criminal, and tribunal court records across judicial databases.',
           services: []
         },
         {
           name: 'Police Verification',
-          href: '/police-verification-gujarat',
+          href: '',
           description: 'Direct police clearance and official criminal background check.',
           services: []
         },
@@ -1418,7 +1427,14 @@ export default function Bar() {
                 return (
                   <button
                     key={category.name}
-                    onClick={() => setMobileSelectedCategory(category.name)}
+                    onClick={() => {
+                      setMobileSelectedCategory(category.name)
+                      const catHref = (category as { href?: string }).href
+                      if (catHref) {
+                        router.push(catHref)
+                        setIsOpen(false)
+                      }
+                    }}
                     className={`p-2.5 sm:p-3 rounded-xl text-left transition-all duration-200 flex items-center justify-between gap-2 ${isSelected
                       ? "bg-gradient-to-r from-blue-600/90 to-indigo-600/90 text-white shadow-lg border border-blue-400/50"
                       : "bg-[#1c2234] text-gray-300 border border-white/10 hover:border-white/20"
@@ -2120,8 +2136,15 @@ export default function Bar() {
                                       {inHouseServicesData.map((category) => (
                                         <button
                                           key={category.name}
-                                          onClick={() => setSelectedInhouseCategory(category.name)}
-                                          className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center justify-between gap-2 group ${selectedInhouseCategory === category.name
+                                          onMouseEnter={() => setSelectedInhouseCategory(category.name)}
+                                          onClick={() => {
+                                            setSelectedInhouseCategory(category.name)
+                                            if (category.href) {
+                                              router.push(category.href)
+                                              handleMouseLeave()
+                                            }
+                                          }}
+                                          className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center justify-between gap-2 group ${category.href ? "cursor-pointer" : ""} ${selectedInhouseCategory === category.name
                                             ? "bg-blue-500/20 text-white border-l-2 border-[#76bbf8] shadow-[inset_0_0_12px_rgba(59,130,246,0.2)]"
                                             : "text-gray-300 hover:text-white hover:bg-white/[0.06]"
                                             }`}

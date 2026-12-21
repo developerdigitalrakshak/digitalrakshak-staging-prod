@@ -1,17 +1,25 @@
 import { BgvServicePageData } from "@/components/bgv/types";
 
 export const serviceData: BgvServicePageData = {
+  sectionOrder: [
+    "clientSide",
+    "endUserSide",
+    "certification",
+    "whyImportant",
+    "stats",
+    "howItWorks",
+  ],
   hero: {
-    headline: "Credit History & Financial Risk Assessment",
+    headline: "Gain Clarity into Credit History and Financial Background.",
     subheadline:
-      "Comprehensive credit bureau score checks, debt default history, loan delinquency analysis, and financial integrity evaluation with DigitalRakshak™. Crucial for finance, banking, and executive roles.",
+      "Access relevant credit history information through a structured verification process. Review available financial records and support informed assessments with greater visibility into an individual's credit profile.",
     primaryButton: {
-      text: "Run Credit Check",
+      text: "Get Started",
       href: "#contact",
     },
     secondaryButton: {
-      text: "Explore Bureau Metrics",
-      href: "#capabilities",
+      text: "Explore Verification",
+      href: "#client-side",
     },
     images: {
       mainMockup: "/images/bgv/4aef0.png",
@@ -19,110 +27,163 @@ export const serviceData: BgvServicePageData = {
       rightCard: "/images/bgv/b69e7.png",
     },
   },
-  whyImportant: {
-    title: "Why Is Credit History Verification Crucial for Key Roles?",
+  clientSide: {
+    title: "Better Financial Visibility. More Informed Assessments.",
     subtitle:
-      "Employees under severe personal debt or financial distress pose higher insider fraud, embezzlement, and bribery risks.",
+      "Manage credit history verification requests through a centralised dashboard. Initiate checks, review available credit information and monitor verification progress through an organised screening process.",
+    componentsHeading: "Verification Components:",
+    items: [
+      {
+        title: "Credit Profile Review",
+        description:
+          "Access relevant credit history information to understand an individual's available credit profile.",
+      },
+      {
+        title: "Financial Record Assessment",
+        description:
+          "Review relevant credit-related records and information to support financial background assessments.",
+      },
+      {
+        title: "Verification Status Tracking",
+        description:
+          "Monitor the progress of credit history checks and access available verification findings through the dashboard.",
+      },
+    ],
+    showcaseImage: "/images/bgv/f0016.png",
+  },
+  endUserSide: {
+    title: "A Clear and Guided Credit Verification Experience",
+    subtitle:
+      "Give individuals a straightforward way to participate in the credit history verification process. Provide the required information and authorisations through a structured journey designed to make each step clear.",
+    points: [
+      "Guided information submission",
+      "Clear authorisation requirements",
+      "Structured verification journey",
+      "Convenient candidate participation",
+    ],
+    showcaseImage: "/images/bgv/49dd1.png",
+  },
+  certification: {
+    title: "Responsible Credit Screening. Informed Decisions.",
+    subtitle:
+      "Support credit history assessments through structured verification processes, responsible information handling and appropriate review of available financial records.",
+  },
+  whyImportant: {
+    title: "Simplify Credit History Verification and Case Management",
+    subtitle:
+      "Manage credit history checks through one organised platform. Access available credit information, follow verification progress and review relevant findings through a centralised dashboard.",
     centerImage: "/images/bgv/05f01.png",
     features: {
       topLeft: {
-        id: "insider-threat",
-        title: "Mitigate Insider Fraud",
+        id: "centralised-case-management",
+        title: "Centralised Case Management",
         description:
-          "Screen candidates handling company funds, treasury, procurement, or sensitive financial data.",
+          "Organise and manage multiple credit verification requests.",
       },
       bottomLeft: {
-        id: "bureau-scores",
-        title: "Official Credit Bureau Scores",
-        description:
-          "Fetch real-time credit score metrics (CIBIL / Experian / CRIF) with applicant consent.",
+        id: "credit-profile-access",
+        title: "Credit Profile Access",
+        description: "Review available credit history information.",
         iconSrc: "/images/bgv/16b77.svg",
       },
       topRight: {
-        id: "default-history",
-        title: "Loan Delinquencies & Defaults",
+        id: "verification-tracking",
+        title: "Verification Tracking",
         description:
-          "Uncover written-off loans, credit card defaults, and willful non-performing asset (NPA) flags.",
+          "Monitor the progress and status of each verification request.",
         iconSrc: "/images/bgv/53705.svg",
       },
       bottomRight: {
-        id: "banking-standards",
-        title: "RBI & Regulatory Standards",
+        id: "consolidated-reporting",
+        title: "Consolidated Reporting",
         description:
-          "Comply with mandatory central banking guidelines for NBFC, fintech, and banking employee screening.",
+          "Access relevant credit verification findings in an organised format.",
         iconSrc: "/images/bgv/dea7e.svg",
       },
     },
   },
   capabilities: {
-    sectionTag: "Financial Screening",
-    title: "Our Credit History Verification Capabilities",
+    sectionTag: "Verification Components",
+    title: "Better Financial Visibility. More Informed Assessments.",
     iconSrc: "/images/bgv/4d8b3.svg",
     capabilities: [
-      "Authorized Real-Time Credit Bureau Score Fetching",
-      "Comprehensive Active Loan & Credit Card Repayment History",
-      "Analysis of Past Due Amounts (DPD) & Written-Off Accounts",
-      "Identification of High-Risk Debt-to-Income Burdens",
-      "Bankruptcy, Insolvency & Debt Recovery Tribunal Record Checks",
-      "Wilful Defaulter List & Commercial Disqualification Checks",
-      "Candidate Consent-Driven Secure OTP Authorization Workflow",
-      "Actionable Red/Amber/Green Financial Risk Assessment Reports",
+      "Credit Profile Review – Access relevant credit history information to understand an individual's available credit profile.",
+      "Financial Record Assessment – Review relevant credit-related records and information to support financial background assessments.",
+      "Verification Status Tracking – Monitor the progress of credit history checks and access available verification findings through the dashboard.",
     ],
     showcaseImage: "/images/bgv/f0016.png",
   },
+  stats: {
+    heading: "Make Every Credit Check More Meaningful",
+    subheading:
+      "Measure your credit verification operations through relevant performance and process indicators.",
+    stats: [
+      {
+        value: "91%",
+        title: "Verification Completion Rate",
+        description: "Structured credit verification completion",
+      },
+      {
+        value: "300",
+        title: "Credit Profiles Reviewed",
+        description: "Organised credit profile screening",
+      },
+      {
+        value: "12 Hours",
+        title: "Average Verification Turnaround",
+        description: "Consistent credit check processing",
+      },
+    ],
+  },
   howItWorks: {
-    title: "How Credit History Verification Works",
+    title: "From Credit Check Request to Authorisation. One Clear Process.",
+    subtitle:
+      "Manage credit history verification through six organised stages, making it easier to initiate and monitor each request.",
     illustrationImage: "/images/bgv/49dd1.png",
     steps: [
       {
         stepNumber: 1,
-        title: "Candidate Consent & OTP Authentication",
-        description:
-          "The applicant provides explicit digital consent and verifies their identity via Aadhaar / Mobile OTP.",
+        title: "Category",
+        description: "Select Credit History Verification",
       },
       {
         stepNumber: 2,
-        title: "Bureau Data Aggregation & Risk Scoring",
-        description:
-          "Our system securely pulls credit bureau summaries, analyzing delinquency rates and active liabilities.",
+        title: "Packages",
+        description: "Choose the relevant credit history verification check",
       },
       {
         stepNumber: 3,
-        title: "Consolidated Credit Profile Report",
+        title: "Candidates",
         description:
-          "HR receives a streamlined financial health report highlighting credit score tier, defaults, and risk factors.",
-      },
-    ],
-  },
-  stats: {
-    heading: "Financial Due Diligence for Trust-Critical Positions",
-    subheading:
-      "Prevent corporate asset vulnerability by hiring financially responsible leaders and finance custodians.",
-    stats: [
-      {
-        value: "300-900",
-        title: "Score Scale",
-        description: "Official credit bureau benchmarking",
+          "Select the individuals whose credit history needs to be verified.",
       },
       {
-        value: "100%",
-        title: "Consent Compliant",
-        description: "Strict DPDP Act compliant workflows",
+        stepNumber: 4,
+        title: "Details",
+        description:
+          "Enter the required candidate information or invite individuals to provide the necessary details and authorisations.",
       },
       {
-        value: "< 60s",
-        title: "Report Generation",
-        description: "Instant authenticated credit summary",
+        stepNumber: 5,
+        title: "Review",
+        description:
+          "Review the selected verification check, pricing and audit details before proceeding.",
+      },
+      {
+        stepNumber: 6,
+        title: "Authorize",
+        description:
+          "Complete the authorisation process, initiate payment and move the credit history verification request into the verification queue.",
       },
     ],
   },
   contactCta: {
-    title: "Assess Financial Integrity",
+    title: "Let’s Talk",
     subtitle:
-      "Integrate automated credit background screening for your accounting, leadership, and finance appointments.",
+      "Review individual credit history information through a structured credit verification process. Manage credit checks and access relevant financial insights.",
     imageSrc: "/images/bgv/b305a.png",
     emailPlaceholder: "Enter your work email",
     companyPlaceholder: "Enter your company name",
-    buttonText: "Request Credit Check Demo",
+    buttonText: "Get Started",
   },
 };

@@ -26,13 +26,13 @@ export default function BgvContactCta({
   };
 
   return (
-    <section className="relative w-full py-20 md:py-32 overflow-hidden">
+    <section className="relative w-full py-10 sm:py-12 md:py-16 overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
         {/* Main Rounded White Container */}
         <div className="relative w-full max-w-[1288px] mx-auto bg-white rounded-[32px] md:rounded-[53px] overflow-hidden shadow-2xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[500px] lg:min-h-[560px]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[460px] lg:min-h-[560px]">
             {/* Left Photo Column */}
-            <div className="lg:col-span-6 relative min-h-[300px] lg:min-h-full overflow-hidden rounded-t-[32px] lg:rounded-t-none lg:rounded-l-[53px]">
+            <div className="lg:col-span-6 relative min-h-[220px] sm:min-h-[300px] lg:min-h-full overflow-hidden rounded-t-[32px] lg:rounded-t-none lg:rounded-l-[53px]">
               <Image
                 src={imageSrc}
                 alt="Let's Talk - Consultation"
@@ -42,11 +42,11 @@ export default function BgvContactCta({
             </div>
 
             {/* Right Form Column */}
-            <div className="lg:col-span-6 flex flex-col justify-center p-8 sm:p-12 lg:p-16">
+            <div className="lg:col-span-6 flex flex-col justify-center p-6 sm:p-10 lg:p-14 xl:p-16">
               <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#2d2e2e] leading-tight mb-3">
                 {title}
               </h2>
-              <p className="text-base sm:text-lg lg:text-[18px] font-medium text-[#2d2e2e]/80 leading-relaxed mb-8">
+              <p className="text-base sm:text-lg lg:text-[18px] font-medium text-[#2d2e2e]/80 leading-relaxed mb-6 sm:mb-8">
                 {subtitle}
               </p>
 
@@ -58,7 +58,7 @@ export default function BgvContactCta({
                   </p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="flex flex-col gap-4 max-w-[420px]">
+                <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-full sm:max-w-[420px]">
                   <input
                     type="email"
                     required

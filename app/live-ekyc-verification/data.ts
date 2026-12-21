@@ -1,17 +1,25 @@
 import { BgvServicePageData } from "@/components/bgv/types";
 
 export const serviceData: BgvServicePageData = {
+  sectionOrder: [
+    "clientSide",
+    "endUserSide",
+    "certification",
+    "whyImportant",
+    "stats",
+    "howItWorks",
+  ],
   hero: {
-    headline: "Live e-KYC & Biometric Verification Services",
+    headline: "Verify Identities Digitally. Build Trust with Confidence.",
     subheadline:
-      "Real-time biometric validation, active facial recognition, and anti-spoofing liveness checks with DigitalRakshak™. Onboard genuine remote candidates securely within seconds.",
+      "Simplify identity verification with a structured live e-KYC process. Enable individuals to complete digital identity checks while helping businesses manage verification requests and access relevant identity verification results.",
     primaryButton: {
-      text: "Start Live e-KYC",
+      text: "Get Started",
       href: "#contact",
     },
     secondaryButton: {
-      text: "View Verification Flow",
-      href: "#capabilities",
+      text: "Explore Verification",
+      href: "#client-side",
     },
     images: {
       mainMockup: "/images/bgv/4aef0.png",
@@ -19,110 +27,163 @@ export const serviceData: BgvServicePageData = {
       rightCard: "/images/bgv/b69e7.png",
     },
   },
-  whyImportant: {
-    title: "Why Is Live e-KYC Verification Essential?",
+  clientSide: {
+    title: "Digital Identity Verification. Complete Visibility.",
     subtitle:
-      "Eliminate proxy candidates and deepfake impersonations with cutting-edge real-time video and biometric screening.",
+      "Manage live e-KYC requests through a centralised dashboard. Initiate verification, monitor candidate participation and access available verification results through an organised workflow.",
+    componentsHeading: "Verification Components:",
+    items: [
+      {
+        title: "Digital Identity Verification",
+        description:
+          "Verify relevant identity information through a digital KYC process.",
+      },
+      {
+        title: "Live Verification Process",
+        description:
+          "Facilitate a guided verification journey for individuals to complete the required identity checks.",
+      },
+      {
+        title: "Verification Status Tracking",
+        description:
+          "Monitor verification requests and access available status updates and results through the dashboard.",
+      },
+    ],
+    showcaseImage: "/images/bgv/f0016.png",
+  },
+  endUserSide: {
+    title: "A Convenient Digital Identity Verification Experience",
+    subtitle:
+      "Complete the identity verification journey through a guided digital experience. Follow the required steps, provide the requested information and complete the necessary verification activities.",
+    points: [
+      "Guided digital verification journey",
+      "Simple information submission",
+      "Clear verification instructions",
+      "Convenient online participation",
+    ],
+    showcaseImage: "/images/bgv/49dd1.png",
+  },
+  certification: {
+    title: "Digital Verification with Trust and Accountability",
+    subtitle:
+      "Support reliable identity verification through structured digital processes, responsible information handling and a consistent approach to identity validation.",
+  },
+  whyImportant: {
+    title: "Manage Digital Identity Verification in One Place",
+    subtitle:
+      "Bring live e-KYC requests together through a centralised dashboard. Initiate checks, monitor verification progress and access available identity verification information through an organised platform.",
     centerImage: "/images/bgv/05f01.png",
     features: {
       topLeft: {
-        id: "anti-spoof",
-        title: "Stop Deepfakes & Spoofs",
+        id: "centralised-verification-management",
+        title: "Centralised Verification Management",
         description:
-          "Advanced 3D liveness detection blocks printed photos, pre-recorded video replays, and digital masks.",
+          "Manage multiple e-KYC requests through one dashboard.",
       },
       bottomLeft: {
-        id: "biometric-accuracy",
-        title: "Biometric Face Matching",
+        id: "digital-verification-workflow",
+        title: "Digital Verification Workflow",
         description:
-          "AI compares the live applicant's selfie with the government ID photo with 99.9% precision.",
+          "Organise identity verification through a structured digital process.",
         iconSrc: "/images/bgv/16b77.svg",
       },
       topRight: {
-        id: "zero-friction",
-        title: "Seamless Remote Flow",
-        description:
-          "Candidates complete the verification on any smartphone or laptop without installing any apps.",
+        id: "real-time-status-visibility",
+        title: "Real-Time Status Visibility",
+        description: "Follow the progress of verification requests.",
         iconSrc: "/images/bgv/53705.svg",
       },
       bottomRight: {
-        id: "audit-recorded",
-        title: "Certified Audit Trail",
+        id: "verification-reporting",
+        title: "Verification Reporting",
         description:
-          "Full session recording, GPS coordinates, and timestamped logs provide ironclad compliance evidence.",
+          "Access available verification results and case information.",
         iconSrc: "/images/bgv/dea7e.svg",
       },
     },
   },
   capabilities: {
-    sectionTag: "e-KYC Features",
-    title: "Our Live e-KYC Capabilities",
+    sectionTag: "Verification Components",
+    title: "Digital Identity Verification. Complete Visibility.",
     iconSrc: "/images/bgv/4d8b3.svg",
     capabilities: [
-      "Real-Time Active & Passive Liveness Detection",
-      "AI Face Matching Against Government ID",
-      "Interactive Gesture & Flash Verification",
-      "Geo-Location & IP Risk Intelligence",
-      "Cross-Platform Browser-Based Mobile SDK",
-      "Aadhaar OTP-Based e-KYC Integration",
-      "OCR Extraction from Live Document Capture",
-      "Instant Comprehensive e-KYC Certificate",
+      "Digital Identity Verification – Verify relevant identity information through a digital KYC process.",
+      "Live Verification Process – Facilitate a guided verification journey for individuals to complete the required identity checks.",
+      "Verification Status Tracking – Monitor verification requests and access available status updates and results through the dashboard.",
     ],
     showcaseImage: "/images/bgv/f0016.png",
   },
+  stats: {
+    heading: "Digital Verification. Measurable Performance.",
+    subheading:
+      "Highlight the operational impact of your digital identity verification process through meaningful performance indicators.",
+    stats: [
+      {
+        value: "95%",
+        title: "Digital Verification Completion Rate",
+        description: "Structured digital e-KYC completion",
+      },
+      {
+        value: "500",
+        title: "Identity Verifications Completed",
+        description: "Verified digital identity checks",
+      },
+      {
+        value: "30 Minutes",
+        title: "Average Verification Turnaround",
+        description: "Fast live e-KYC processing",
+      },
+    ],
+  },
   howItWorks: {
-    title: "How Live e-KYC Works",
+    title: "From Verification Request to Authorisation. Six Simple Steps.",
+    subtitle:
+      "Initiate and manage live e-KYC verification through a structured six-stage workflow.",
     illustrationImage: "/images/bgv/49dd1.png",
     steps: [
       {
         stepNumber: 1,
-        title: "Link Shared via SMS / Email",
-        description:
-          "Candidate receives a secure one-time verification link and opens it in their mobile browser.",
+        title: "Category",
+        description: "Select Live e-KYC Verification",
       },
       {
         stepNumber: 2,
-        title: "Live Selfie & Liveness Check",
-        description:
-          "The applicant performs a quick natural head movement to confirm real physical presence.",
+        title: "Packages",
+        description: "Choose the appropriate e-KYC verification package",
       },
       {
         stepNumber: 3,
-        title: "AI Match & Instant Verification",
+        title: "Candidates",
         description:
-          "Facial biometrics match against official records and an authenticated report is issued immediately.",
-      },
-    ],
-  },
-  stats: {
-    heading: "High-Fidelity Biometric Verification Metrics",
-    subheading:
-      "Reduce customer onboarding drop-offs while preventing 100% of synthetic identity and deepfake attempts.",
-    stats: [
-      {
-        value: "99.9%",
-        title: "Face Match Accuracy",
-        description: "Zero false acceptance rate",
+          "Select the individuals whose identities need to be verified.",
       },
       {
-        value: "< 30s",
-        title: "Completion Time",
-        description: "Fast self-guided verification",
+        stepNumber: 4,
+        title: "Details",
+        description:
+          "Enter the required candidate information or invite individuals to complete the digital verification process.",
       },
       {
-        value: "0 App",
-        title: "Zero Installation",
-        description: "Works on standard mobile browsers",
+        stepNumber: 5,
+        title: "Review",
+        description:
+          "Review the selected verification service, pricing and audit details before proceeding.",
+      },
+      {
+        stepNumber: 6,
+        title: "Authorize",
+        description:
+          "Complete the authorisation process, initiate payment and move the e-KYC verification request into the verification queue.",
       },
     ],
   },
   contactCta: {
-    title: "Experience Live e-KYC",
+    title: "Let’s Talk",
     subtitle:
-      "Try our biometric liveness verification pipeline and integrate it into your hiring or user onboarding journey.",
+      "Simplify identity checks with live e-KYC verification. Manage digital identity verification requests and monitor verification progress through one platform.",
     imageSrc: "/images/bgv/b305a.png",
     emailPlaceholder: "Enter your work email",
     companyPlaceholder: "Enter your company name",
-    buttonText: "Schedule e-KYC Demo",
+    buttonText: "Get Started",
   },
 };

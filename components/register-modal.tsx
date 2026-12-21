@@ -20,6 +20,7 @@ import {
     Briefcase,
     Loader2,
     RotateCcw,
+    Calendar,
     X
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -494,23 +495,42 @@ function BusinessEntityForm({
                 </div>
             </div>
 
-            <Button
-                type="submit"
-                disabled={isSubmitting || isLoadingCountries || isLoadingOptions}
-                className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white py-3 rounded-xl text-sm font-bold shadow-[0_4px_25px_rgba(59,130,246,0.35)] hover:shadow-[0_6px_30px_rgba(59,130,246,0.5)] transition-all flex items-center justify-center gap-2 group cursor-pointer disabled:opacity-50 mt-2"
-            >
-                {isSubmitting ? (
-                    <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        <span>Submitting Inquiry...</span>
-                    </>
-                ) : (
-                    <>
-                        <span>Submit Inquiry</span>
-                        <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                    </>
-                )}
-            </Button>
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3 mt-2">
+                <Button
+                    type="submit"
+                    disabled={isSubmitting || isLoadingCountries || isLoadingOptions}
+                    className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white py-3 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-bold shadow-[0_4px_25px_rgba(59,130,246,0.35)] hover:shadow-[0_6px_30px_rgba(59,130,246,0.5)] transition-all flex items-center justify-center gap-1.5 sm:gap-2 group cursor-pointer disabled:opacity-50"
+                >
+                    {isSubmitting ? (
+                        <>
+                            <Loader2 className="h-4 w-4 animate-spin shrink-0" />
+                            <span className="truncate">Submitting...</span>
+                        </>
+                    ) : (
+                        <>
+                            <span>Submit Inquiry</span>
+                            <ArrowRight className="h-4 w-4 shrink-0 group-hover:translate-x-1 transition-transform" />
+                        </>
+                    )}
+                </Button>
+                <Button
+                    type="submit"
+                    disabled={isSubmitting || isLoadingCountries || isLoadingOptions}
+                    className="w-full bg-white/10 hover:bg-white/15 border border-white/20 text-white py-3 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 group cursor-pointer disabled:opacity-50"
+                >
+                    {isSubmitting ? (
+                        <>
+                            <Loader2 className="h-4 w-4 animate-spin shrink-0" />
+                            <span className="truncate">Submitting...</span>
+                        </>
+                    ) : (
+                        <>
+                            <Calendar className="h-4 w-4 shrink-0 text-[#76bbf8]" />
+                            <span>Book a Demo</span>
+                        </>
+                    )}
+                </Button>
+            </div>
         </form>
     )
 }
@@ -853,23 +873,42 @@ function ProfessionalForm({
                 </div>
             </div>
 
-            <Button
-                type="submit"
-                disabled={isSubmitting || isLoadingCountries || isLoadingOptions}
-                className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white py-3 rounded-xl text-sm font-bold shadow-[0_4px_25px_rgba(59,130,246,0.35)] hover:shadow-[0_6px_30px_rgba(59,130,246,0.5)] transition-all flex items-center justify-center gap-2 group cursor-pointer disabled:opacity-50 mt-2"
-            >
-                {isSubmitting ? (
-                    <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        <span>Submitting Inquiry...</span>
-                    </>
-                ) : (
-                    <>
-                        <span>Submit Inquiry</span>
-                        <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                    </>
-                )}
-            </Button>
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3 mt-2">
+                <Button
+                    type="submit"
+                    disabled={isSubmitting || isLoadingCountries || isLoadingOptions}
+                    className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white py-3 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-bold shadow-[0_4px_25px_rgba(59,130,246,0.35)] hover:shadow-[0_6px_30px_rgba(59,130,246,0.5)] transition-all flex items-center justify-center gap-1.5 sm:gap-2 group cursor-pointer disabled:opacity-50"
+                >
+                    {isSubmitting ? (
+                        <>
+                            <Loader2 className="h-4 w-4 animate-spin shrink-0" />
+                            <span className="truncate">Submitting...</span>
+                        </>
+                    ) : (
+                        <>
+                            <span>Submit Inquiry</span>
+                            <ArrowRight className="h-4 w-4 shrink-0 group-hover:translate-x-1 transition-transform" />
+                        </>
+                    )}
+                </Button>
+                <Button
+                    type="submit"
+                    disabled={isSubmitting || isLoadingCountries || isLoadingOptions}
+                    className="w-full bg-white/10 hover:bg-white/15 border border-white/20 text-white py-3 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 group cursor-pointer disabled:opacity-50"
+                >
+                    {isSubmitting ? (
+                        <>
+                            <Loader2 className="h-4 w-4 animate-spin shrink-0" />
+                            <span className="truncate">Submitting...</span>
+                        </>
+                    ) : (
+                        <>
+                            <Calendar className="h-4 w-4 shrink-0 text-[#76bbf8]" />
+                            <span>Book a Demo</span>
+                        </>
+                    )}
+                </Button>
+            </div>
         </form>
     )
 }

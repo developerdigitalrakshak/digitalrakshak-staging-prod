@@ -672,8 +672,8 @@ export default function HomePage() {
                   <circle cx="32" cy="32" r="29" fill="#1e3a8a" stroke="#3b82f6" strokeWidth="1.5" />
                   {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => {
                     const rad = (deg * Math.PI) / 180
-                    const cx = 32 + 21 * Math.cos(rad)
-                    const cy = 32 + 21 * Math.sin(rad)
+                    const cx = Number((32 + 21 * Math.cos(rad)).toFixed(4))
+                    const cy = Number((32 + 21 * Math.sin(rad)).toFixed(4))
                     return <circle key={deg} cx={cx} cy={cy} r="1.7" fill="#facc15" />
                   })}
                   <path

@@ -72,6 +72,7 @@ export interface StepItem {
 
 export interface BgvHowItWorksProps {
   title: string;
+  subtitle?: string;
   illustrationImage: string;
   steps: StepItem[];
 }
@@ -124,6 +125,36 @@ export interface BgvFooterProps {
   copyrightText: string;
 }
 
+export interface BgvClientSideProps {
+  title: string;
+  subtitle: string;
+  componentsHeading?: string;
+  items: { title: string; description: string }[];
+  showcaseImage: string;
+}
+
+export interface BgvEndUserSideProps {
+  title: string;
+  subtitle: string;
+  points: string[];
+  showcaseImage: string;
+}
+
+export interface BgvCertificationProps {
+  title: string;
+  subtitle: string;
+  note?: string;
+}
+
+export type BgvSectionKey =
+  | "whyImportant"
+  | "capabilities"
+  | "clientSide"
+  | "endUserSide"
+  | "certification"
+  | "howItWorks"
+  | "stats";
+
 export interface BgvServicePageData {
   hero: BgvHeroProps;
   whyImportant: BgvWhyImportantProps;
@@ -131,4 +162,8 @@ export interface BgvServicePageData {
   howItWorks: BgvHowItWorksProps;
   stats: BgvStatsProps;
   contactCta: BgvContactCtaProps;
+  clientSide?: BgvClientSideProps;
+  endUserSide?: BgvEndUserSideProps;
+  certification?: BgvCertificationProps;
+  sectionOrder?: BgvSectionKey[];
 }

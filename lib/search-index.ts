@@ -283,6 +283,70 @@ export const SITE_SEARCH_INDEX: SearchItem[] = [
   },
 
   // Specialized Background Verification Services
+  {
+    id: 'court-police-verification',
+    title: 'Court & Police Verification Services | Background Checks',
+    description: 'Support informed hiring decisions with structured court record checks and police verification. Manage candidate verification requests through an organised workflow.',
+    href: '/court-police-verification',
+    category: 'Services',
+    keywords: ['court & police verification', 'court record check', 'police verification', 'court record verification', 'criminal record check india', 'police background verification', 'employee police verification', 'bgv']
+  },
+  {
+    id: 'social-media-screening',
+    title: 'Social Media Screening Services | Candidate Background Checks',
+    description: 'Make informed hiring decisions with structured social media screening. Review relevant publicly available candidate information through an organised screening process.',
+    href: '/social-media-screening',
+    category: 'Services',
+    keywords: ['social media screening', 'social media background check', 'social media verification', 'candidate social media screening', 'online presence screening', 'digital footprint screening', 'employee social media check', 'bgv']
+  },
+  {
+    id: 'moonlighting-itr-verification',
+    title: 'Moonlighting & Dual Employment Screening',
+    description: 'Gain better visibility into potential overlapping employment through UAN and Form 26AS-based screening. Make informed workforce decisions with a structured approach to employment verification.',
+    href: '/moonlighting-itr-verification',
+    category: 'Services',
+    keywords: ['moonlighting', 'dual employment screening', 'uan screening', 'form 26as verification', 'epfo', 'bgv']
+  },
+  {
+    id: 'live-ekyc-verification',
+    title: 'Live e-KYC Verification Services | Digital Identity Checks',
+    description: 'Simplify identity checks with live e-KYC verification. Manage digital identity verification requests and monitor verification progress through one platform.',
+    href: '/live-ekyc-verification',
+    category: 'Services',
+    keywords: ['live e-kyc verification', 'digital kyc verification', 'online identity verification', 'live identity verification', 'electronic know your customer', 'digital identity verification services', 'bgv']
+  },
+  {
+    id: 'income-tax-return-verification',
+    title: 'ITR Verification Services | Income Tax Return Verification',
+    description: 'Verify submitted Income Tax Return information through a structured ITR verification process. Review income details and manage verification requests efficiently.',
+    href: '/income-tax-return-verification',
+    category: 'Services',
+    keywords: ['itr verification', 'income tax return verification', 'itr document verification', 'income verification', 'financial background verification', 'bgv']
+  },
+  {
+    id: 'employee-background-verification',
+    title: 'Employee Background Verification Services | DigitalRakshak',
+    description: 'Simplify employee background verification with ID, address and employment checks. Manage candidate screening through a structured verification workflow.',
+    href: '/employee-background-verification',
+    category: 'Services',
+    keywords: ['employee background verification', 'employee verification', 'employee id verification', 'address verification', 'employment verification', 'bgv']
+  },
+  {
+    id: 'credit-history-verification',
+    title: 'Credit History Verification Services | Credit Checks',
+    description: 'Review individual credit history information through a structured credit verification process. Manage credit checks and access relevant financial insights.',
+    href: '/credit-history-verification',
+    category: 'Services',
+    keywords: ['credit history verification', 'credit history check', 'credit background verification', 'credit profile verification', 'financial background check', 'bgv', 'credit']
+  },
+  {
+    id: 'education-academic-verification',
+    title: 'Education Verification Services | Academic Background Checks',
+    description: 'Verify candidate academic qualifications with structured education verification for 10th, 12th, UG and PG credentials. Manage education checks through one platform.',
+    href: '/education-academic-verification',
+    category: 'Services',
+    keywords: ['education verification', 'education background verification', 'academic verification', 'education background check', '10th certificate verification', '12th certificate verification', 'degree verification', 'ug verification', 'pg verification', 'bgv']
+  },
   // {
   //   id: 'criminal-record-check',
   //   title: 'National Criminal & Court Record Check',

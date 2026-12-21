@@ -22,10 +22,10 @@ export default function BgvCapabilities({
   showcaseImage = "/images/bgv/f0016.png",
 }: BgvCapabilitiesProps) {
   return (
-    <section className="relative w-full py-20 md:py-32 overflow-hidden">
+    <section className="relative w-full py-10 sm:py-12 md:py-14 overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
         {/* Section Top Header */}
-        <div className="text-center mb-16 md:mb-20">
+        <div className="text-center mb-8 md:mb-12">
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[44px] font-bold text-white leading-tight tracking-tight">
             {sectionTag}
           </h2>
@@ -74,7 +74,7 @@ export default function BgvCapabilities({
                   <span className="flex items-center justify-center size-8 sm:size-9 rounded-full bg-white/10 border border-white/20 text-white font-semibold text-sm sm:text-base shrink-0 group-hover:bg-[#b0daff] group-hover:text-black transition-colors">
                     {index + 1}
                   </span>
-                  <span className="text-base sm:text-lg lg:text-[22px] font-medium leading-snug text-white">
+                  <span className="text-base sm:text-lg lg:text-[19px] xl:text-[22px] font-medium leading-snug text-white">
                     {item}
                   </span>
                 </li>
