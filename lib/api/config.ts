@@ -242,7 +242,7 @@ export const FALLBACK_COUNTRIES: Country[] = [
 export const FALLBACK_INQUIRY_OPTIONS: InquiryOption[] = [
   {
     id: 1,
-    name: "API & SDK Integration",
+    name: "API",
     status: "active",
     created_at: "2026-01-01 00:00",
     updated_at: "2026-01-01 00:00",
@@ -250,7 +250,7 @@ export const FALLBACK_INQUIRY_OPTIONS: InquiryOption[] = [
   },
   {
     id: 2,
-    name: "Identity & KYC Verification",
+    name: "Background Verification",
     status: "active",
     created_at: "2026-01-01 00:00",
     updated_at: "2026-01-01 00:00",
@@ -258,7 +258,7 @@ export const FALLBACK_INQUIRY_OPTIONS: InquiryOption[] = [
   },
   {
     id: 3,
-    name: "Enterprise Compliance & Audit",
+    name: "Digital Trust",
     status: "active",
     created_at: "2026-01-01 00:00",
     updated_at: "2026-01-01 00:00",
@@ -266,7 +266,7 @@ export const FALLBACK_INQUIRY_OPTIONS: InquiryOption[] = [
   },
   {
     id: 4,
-    name: "Custom Security Solutions",
+    name: "Custom Packages",
     status: "active",
     created_at: "2026-01-01 00:00",
     updated_at: "2026-01-01 00:00",
