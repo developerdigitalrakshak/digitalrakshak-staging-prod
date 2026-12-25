@@ -1,8 +1,7 @@
 "use client"
 
-import React, { createContext, useContext, useState, useEffect, useCallback } from "react"
-import { usePathname } from "next/navigation"
-import RegisterModal from "./register-modal"
+import React, { createContext, useContext, useEffect, useCallback } from "react"
+import { usePathname, useRouter } from "next/navigation"
 
 interface RegisterModalContextType {
     isOpen: boolean
@@ -14,43 +13,39 @@ interface RegisterModalContextType {
 const RegisterModalContext = createContext<RegisterModalContextType | null>(null)
 
 export function RegisterModalProvider({ children }: { children: React.ReactNode }) {
-    const [isOpen, setIsOpen] = useState(false)
     const pathname = usePathname()
+    const router = useRouter()
 
-    const openRegisterModal = useCallback(() => setIsOpen(true), [])
-    const closeRegisterModal = useCallback(() => {
-        setIsOpen(false)
-        if (typeof window !== "undefined") {
-            const url = new URL(window.location.href)
-            if (url.searchParams.has("register")) {
-                url.searchParams.delete("register")
-                const newSearch = url.searchParams.toString()
-                const newPath = url.pathname + (newSearch ? `?${newSearch}` : "") + (url.hash || "")
-                window.history.replaceState(null, "", newPath)
-            }
+    const openRegisterModal = useCallback(() => {
+        if (pathname !== "/register") {
+            router.push("/register")
         }
-    }, [])
-    const toggleRegisterModal = useCallback(() => setIsOpen((prev) => !prev), [])
+    }, [pathname, router])
 
-    // Global event listeners (custom window events + intercepting /register links)
+    const closeRegisterModal = useCallback(() => {
+        if (pathname === "/register") {
+            router.back()
+        }
+    }, [pathname, router])
+
+    const toggleRegisterModal = useCallback(() => {
+        openRegisterModal()
+    }, [openRegisterModal])
+
+    // Global event listeners & link interceptor: always navigate to /register page instead of opening a popup
     useEffect(() => {
-        const handleOpen = () => setIsOpen(true)
-        const handleClose = () => setIsOpen(false)
-        const handleToggle = () => setIsOpen((prev) => !prev)
+        const handleOpen = () => openRegisterModal()
 
         window.addEventListener("open-register-modal", handleOpen)
-        window.addEventListener("close-register-modal", handleClose)
-        window.addEventListener("toggle-register-modal", handleToggle)
 
-        // Global click interceptor for any link pointing to /register or #register
         const handleDocumentClick = (e: MouseEvent) => {
             const target = (e.target as HTMLElement | null)?.closest("a, button")
             if (target) {
                 const href = target.getAttribute("href")
-                if (href === "/register" || href === "#register" || href?.includes("register=true")) {
+                if (href === "#register" || href?.includes("register=true")) {
                     e.preventDefault()
                     e.stopPropagation()
-                    setIsOpen(true)
+                    openRegisterModal()
                 }
             }
         }
@@ -58,33 +53,30 @@ export function RegisterModalProvider({ children }: { children: React.ReactNode 
 
         return () => {
             window.removeEventListener("open-register-modal", handleOpen)
-            window.removeEventListener("close-register-modal", handleClose)
-            window.removeEventListener("toggle-register-modal", handleToggle)
             document.removeEventListener("click", handleDocumentClick, true)
         }
-    }, [])
+    }, [openRegisterModal])
 
-    // Detect if current URL has ?register=true or hash #register
+    // Redirect legacy ?register=true or #register URLs to /register page
     useEffect(() => {
-        if (typeof window !== "undefined") {
+        if (typeof window !== "undefined" && pathname !== "/register") {
             const url = new URL(window.location.href)
             if (url.searchParams.get("register") === "true" || window.location.hash === "#register") {
-                setIsOpen(true)
+                router.replace("/register")
             }
         }
-    }, [pathname])
+    }, [pathname, router])
 
     return (
         <RegisterModalContext.Provider
             value={{
-                isOpen,
+                isOpen: false,
                 openRegisterModal,
                 closeRegisterModal,
                 toggleRegisterModal,
             }}
         >
             {children}
-            <RegisterModal isOpen={isOpen} onClose={closeRegisterModal} />
         </RegisterModalContext.Provider>
     )
 }

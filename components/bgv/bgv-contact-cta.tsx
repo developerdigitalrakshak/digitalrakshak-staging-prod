@@ -7,7 +7,7 @@ import { BgvContactCtaProps } from "./types";
 export default function BgvContactCta({
   title = "Let’s Talk",
   subtitle = "Get in touch with our verification specialists to protect your hiring pipeline today.",
-  imageSrc = "/images/bgv/b305a.png",
+  imageSrc = "/images/bgv-v2/cta-photo.png",
   emailPlaceholder = "Enter your work email",
   companyPlaceholder = "Enter your company name",
   buttonText = "Get Started",
@@ -27,9 +27,9 @@ export default function BgvContactCta({
 
   return (
     <section className="relative w-full py-10 sm:py-12 md:py-16 overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-8">
         {/* Main Rounded White Container */}
-        <div className="relative w-full max-w-[1288px] mx-auto bg-white rounded-[32px] md:rounded-[53px] overflow-hidden shadow-2xl">
+        <div className="relative w-full mx-auto bg-white rounded-[32px] md:rounded-[53px] overflow-hidden shadow-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[460px] lg:min-h-[560px]">
             {/* Left Photo Column */}
             <div className="lg:col-span-6 relative min-h-[220px] sm:min-h-[300px] lg:min-h-full overflow-hidden rounded-t-[32px] lg:rounded-t-none lg:rounded-l-[53px]">
@@ -43,7 +43,7 @@ export default function BgvContactCta({
 
             {/* Right Form Column */}
             <div className="lg:col-span-6 flex flex-col justify-center p-6 sm:p-10 lg:p-14 xl:p-16">
-              <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#2d2e2e] leading-tight mb-3">
+              <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#2d2e2e] leading-[1.35] sm:leading-[1.35] lg:leading-[1.36] mb-3">
                 {title}
               </h2>
               <p className="text-base sm:text-lg lg:text-[18px] font-medium text-[#2d2e2e]/80 leading-relaxed mb-6 sm:mb-8">

@@ -526,17 +526,138 @@ export default function Footer() {
                                         </Link>
                                     </li>
                                 </ul>
-                                <div className="mt-5 flex flex-wrap items-center gap-4">
-                                    <img
-                                        src="/images/home-figma/iso-27001.svg"
-                                        alt="ISO 27001 Information Security Certified"
-                                        className="h-14 sm:h-16 w-auto object-contain"
-                                    />
-                                    <img
-                                        src="/images/home-figma/aicpa-soc2.svg"
-                                        alt="AICPA SOC 2 Type II Certified"
-                                        className="h-14 sm:h-16 w-auto object-contain"
-                                    />
+
+                                <div className="mt-5">
+                                    <p className="mb-2.5 text-xs font-bold tracking-wide text-white/90">
+                                        Built with Trust. Secured by Compliance.
+                                    </p>
+
+                                    <div className="flex flex-col gap-2">
+                                        {/* 1. ISO 27001 */}
+                                        <div className="flex items-center gap-3 rounded-lg bg-white/[0.06] px-3 py-2 backdrop-blur-sm">
+                                            <img
+                                                src="/images/home-figma/iso-27001.svg"
+                                                alt="ISO 27001"
+                                                className="h-8 w-8 shrink-0 object-contain"
+                                            />
+                                            <div className="min-w-0">
+                                                <p className="text-xs font-semibold leading-tight text-white">ISO 27001</p>
+                                                <p className="mt-0.5 text-[11px] leading-tight text-slate-300">
+                                                    Information Security Management
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        {/* 2. SOC 2 Type II */}
+                                        <div className="flex items-center gap-3 rounded-lg bg-white/[0.06] px-3 py-2 backdrop-blur-sm">
+                                            <svg viewBox="0 0 64 64" className="h-8 w-8 shrink-0" aria-label="SOC 2 Type II">
+                                                <defs>
+                                                    <linearGradient id="footerSocGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                        <stop offset="0%" stopColor="#60a5fa" />
+                                                        <stop offset="100%" stopColor="#2563eb" />
+                                                    </linearGradient>
+                                                </defs>
+                                                <circle cx="32" cy="32" r="29" fill="url(#footerSocGrad)" stroke="#93c5fd" strokeWidth="1.5" />
+                                                <circle cx="32" cy="32" r="25" fill="none" stroke="rgba(255,255,255,0.28)" strokeWidth="1" />
+                                                <text x="32" y="27" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="700" fontFamily="sans-serif">
+                                                    AICPA
+                                                </text>
+                                                <line x1="16" y1="31.5" x2="48" y2="31.5" stroke="rgba(255,255,255,0.5)" strokeWidth="1" />
+                                                <text x="32" y="42" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="800" fontFamily="sans-serif">
+                                                    SOC
+                                                </text>
+                                            </svg>
+                                            <div className="min-w-0">
+                                                <p className="text-xs font-semibold leading-tight text-white">SOC 2 Type II</p>
+                                                <p className="mt-0.5 text-[11px] leading-tight text-slate-300">
+                                                    Security, Availability, Confidentiality
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        {/* 3. GDPR */}
+                                        <div className="flex items-center gap-3 rounded-lg bg-white/[0.06] px-3 py-2 backdrop-blur-sm">
+                                            <svg viewBox="0 0 64 64" className="h-8 w-8 shrink-0" aria-label="GDPR">
+                                                <circle cx="32" cy="32" r="29" fill="#1e3a8a" stroke="#3b82f6" strokeWidth="1.5" />
+                                                {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => {
+                                                    const rad = (deg * Math.PI) / 180
+                                                    const cx = Number((32 + 21 * Math.cos(rad)).toFixed(4))
+                                                    const cy = Number((32 + 21 * Math.sin(rad)).toFixed(4))
+                                                    return <circle key={deg} cx={cx} cy={cy} r="1.7" fill="#facc15" />
+                                                })}
+                                                <path
+                                                    d="M25 30v-3.5a7 7 0 0 1 14 0V30"
+                                                    fill="none"
+                                                    stroke="#ffffff"
+                                                    strokeWidth="2.5"
+                                                    strokeLinecap="round"
+                                                />
+                                                <rect x="22" y="30" width="20" height="14" rx="3" fill="#ffffff" />
+                                                <circle cx="32" cy="36.5" r="2" fill="#1e3a8a" />
+                                                <rect x="31" y="37.5" width="2" height="3.5" rx="1" fill="#1e3a8a" />
+                                            </svg>
+                                            <div className="min-w-0">
+                                                <p className="text-xs font-semibold leading-tight text-white">GDPR</p>
+                                                <p className="mt-0.5 text-[11px] leading-tight text-slate-300">
+                                                    Data Protection &amp; Privacy
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        {/* 4. CCPA */}
+                                        <div className="flex items-center gap-3 rounded-lg bg-white/[0.06] px-3 py-2 backdrop-blur-sm">
+                                            <svg viewBox="0 0 64 64" className="h-8 w-8 shrink-0" aria-label="CCPA">
+                                                <path
+                                                    d="M32 6L12 14v15c0 13.5 8.5 24.5 20 29 11.5-4.5 20-15.5 20-29V14L32 6z"
+                                                    fill="rgba(132, 204, 22, 0.14)"
+                                                    stroke="#84cc16"
+                                                    strokeWidth="2.5"
+                                                    strokeLinejoin="round"
+                                                />
+                                                <path
+                                                    d="M23 32l6 6 12-13"
+                                                    fill="none"
+                                                    stroke="#a3e635"
+                                                    strokeWidth="3.5"
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                />
+                                            </svg>
+                                            <div className="min-w-0">
+                                                <p className="text-xs font-semibold leading-tight text-white">CCPA</p>
+                                                <p className="mt-0.5 text-[11px] leading-tight text-slate-300">
+                                                    Consumer Privacy Protection
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        {/* 5. Data Security */}
+                                        <div className="flex items-center gap-3 rounded-lg bg-white/[0.06] px-3 py-2 backdrop-blur-sm">
+                                            <svg viewBox="0 0 64 64" className="h-8 w-8 shrink-0" aria-label="Data Security">
+                                                <path
+                                                    d="M32 6L12 14v15c0 13.5 8.5 24.5 20 29 11.5-4.5 20-15.5 20-29V14L32 6z"
+                                                    fill="rgba(248, 113, 113, 0.14)"
+                                                    stroke="#f87171"
+                                                    strokeWidth="2.5"
+                                                    strokeLinejoin="round"
+                                                />
+                                                <path
+                                                    d="M23 32l6 6 12-13"
+                                                    fill="none"
+                                                    stroke="#fca5a5"
+                                                    strokeWidth="3.5"
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                />
+                                            </svg>
+                                            <div className="min-w-0">
+                                                <p className="text-xs font-semibold leading-tight text-white">Data Security</p>
+                                                <p className="mt-0.5 text-[11px] leading-tight text-slate-300">
+                                                    Enterprise Grade Protection
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>

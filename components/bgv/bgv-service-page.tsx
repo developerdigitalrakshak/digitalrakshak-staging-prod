@@ -2,7 +2,6 @@
 
 import React from "react";
 import Image from "next/image";
-import { ShieldCheck } from "lucide-react";
 import {
   BgvHero,
   BgvWhyImportant,
@@ -28,46 +27,54 @@ function BgvClientSideSection({
   subtitle,
   componentsHeading = "Verification Components:",
   items,
-  showcaseImage,
 }: BgvClientSideProps) {
   return (
-    <section id="client-side" className="relative w-full py-10 sm:py-12 md:py-14 overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+    <section
+      id="client-side"
+      className="relative w-full py-10 sm:py-12 md:py-16 overflow-hidden"
+    >
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left Text + Components */}
           <div className="lg:col-span-6 flex flex-col justify-center">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[44px] font-bold text-white leading-tight mb-5 tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-white leading-[1.35] sm:leading-[1.35] lg:leading-[1.36] mb-5">
               {title}
             </h2>
-            <p className="text-base sm:text-lg lg:text-[18px] font-normal sm:font-medium text-white/80 leading-relaxed mb-8">
+            <p className="text-base sm:text-lg font-medium text-white/85 leading-[1.5] mb-6">
               {subtitle}
             </p>
-            <h3 className="text-xl sm:text-2xl font-semibold text-[#b0daff] mb-5">
-              {componentsHeading}
-            </h3>
-            <div className="flex flex-col gap-5">
-              {items.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="p-5 rounded-[18px] bg-white/[0.04] border border-white/10 hover:border-[#b0daff]/40 transition-colors"
-                >
-                  <h4 className="text-lg sm:text-xl font-semibold text-white mb-1.5">
-                    {item.title}
-                  </h4>
-                  <p className="text-sm sm:text-base text-white/80 leading-relaxed">
-                    {item.description}
-                  </p>
+            {items.length > 0 && (
+              <>
+                <h3 className="text-lg sm:text-xl font-semibold text-[#b0daff] mb-3.5">
+                  {componentsHeading}
+                </h3>
+                <div className="flex flex-col gap-3">
+                  {items.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="p-4 rounded-[14px] bg-white/[0.04] border border-white/10 hover:border-[#b0daff]/40 transition-colors"
+                    >
+                      <h4 className="text-base sm:text-lg font-semibold text-white mb-1">
+                        {item.title}
+                      </h4>
+                      <p className="text-sm text-white/80 leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </>
+            )}
           </div>
 
+          {/* Right Dashboard Image */}
           <div className="lg:col-span-6 flex justify-center">
-            <div className="relative w-full max-w-[705px] aspect-[705/697] rounded-[24px] overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.85)] border border-white/20 transition-transform duration-500 hover:scale-[1.01]">
+            <div className="relative w-full max-w-[726px] aspect-[726/322] rounded-[18px] overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.85)] border border-white/15 transition-transform duration-500 hover:scale-[1.01]">
               <Image
-                src={showcaseImage}
+                src="/images/bgv-v2/client-dashboard.png"
                 alt={title}
                 fill
-                className="object-cover"
+                className="object-cover opacity-95"
               />
             </div>
           </div>
@@ -84,42 +91,47 @@ function BgvEndUserSideSection({
   showcaseImage,
 }: BgvEndUserSideProps) {
   return (
-    <section id="end-user-side" className="relative w-full py-10 sm:py-12 md:py-14 overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+    <section
+      id="end-user-side"
+      className="relative w-full py-10 sm:py-12 md:py-16 overflow-hidden"
+    >
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left Visual Showcase */}
           <div className="lg:col-span-6 flex justify-center order-2 lg:order-1">
-            <div className="relative w-full max-w-[705px] aspect-[705/506] rounded-[24px] overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.85)] border border-white/20 transition-transform duration-500 hover:scale-[1.01]">
-              <Image
-                src={showcaseImage}
-                alt={title}
-                fill
-                className="object-cover"
-              />
+            <div className="relative w-full max-w-[784px] aspect-[784/424] rounded-[18px] overflow-hidden bg-[#d9d9d9]/95 shadow-[0_25px_60px_rgba(0,0,0,0.85)] border border-white/15">
+              {showcaseImage ? (
+                <Image
+                  src={showcaseImage}
+                  alt={title}
+                  fill
+                  className="object-cover"
+                />
+              ) : null}
             </div>
           </div>
 
+          {/* Right Text + Supporting Points */}
           <div className="lg:col-span-6 flex flex-col justify-center order-1 lg:order-2">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[44px] font-bold text-white leading-tight mb-5 tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-white leading-[1.35] sm:leading-[1.35] lg:leading-[1.36] mb-5">
               {title}
             </h2>
-            <p className="text-base sm:text-lg lg:text-[18px] font-normal sm:font-medium text-white/80 leading-relaxed mb-8">
+            <p className="text-base sm:text-lg font-medium text-white/85 leading-[1.5] mb-6">
               {subtitle}
             </p>
-            <ol className="flex flex-col gap-4 sm:gap-5">
+            <ul className="flex flex-col gap-3">
               {points.map((point, index) => (
                 <li
                   key={index}
-                  className="flex items-center gap-4 text-white/90 group transition-all duration-200 hover:translate-x-1.5"
+                  className="flex items-start gap-3 text-white/90"
                 >
-                  <span className="flex items-center justify-center size-8 sm:size-9 rounded-full bg-white/10 border border-white/20 text-white font-semibold text-sm sm:text-base shrink-0 group-hover:bg-[#b0daff] group-hover:text-black transition-colors">
-                    {index + 1}
-                  </span>
-                  <span className="text-base sm:text-lg lg:text-[20px] font-medium leading-snug text-white">
+                  <span className="mt-2 size-2 rounded-full bg-[#b0daff] shrink-0 shadow-[0_0_8px_#b0daff]" />
+                  <span className="text-base sm:text-[17px] font-medium leading-relaxed text-white">
                     {point}
                   </span>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
         </div>
       </div>
@@ -127,25 +139,40 @@ function BgvEndUserSideSection({
   );
 }
 
-function BgvCertificationSection({ title, subtitle, note }: BgvCertificationProps) {
+function BgvCertificationSection({ title, subtitle }: BgvCertificationProps) {
   return (
-    <section id="certification" className="relative w-full py-10 sm:py-12 md:py-14 overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
-        <div className="max-w-[1120px] mx-auto text-center p-8 sm:p-10 rounded-[24px] bg-white/[0.03] border border-white/15">
-          <div className="inline-flex items-center justify-center size-14 rounded-full bg-[#b0daff]/15 border border-[#b0daff]/30 text-[#b0daff] mb-5">
-            <ShieldCheck className="size-7" />
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-white leading-tight mb-4 tracking-tight">
+    <section
+      id="certification"
+      className="relative w-full py-10 sm:py-12 md:py-16 overflow-hidden"
+    >
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-8">
+        <div className="max-w-[1080px] mx-auto text-center">
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-white leading-[1.35] sm:leading-[1.35] lg:leading-[1.36] mb-4">
             {title}
           </h2>
-          <p className="text-base sm:text-lg lg:text-[18px] font-normal sm:font-medium text-white/80 leading-relaxed max-w-[880px] mx-auto">
+          <p className="text-base sm:text-lg lg:text-[20px] font-medium text-white/85 leading-[1.5] max-w-[920px] mx-auto">
             {subtitle}
           </p>
-          {note && (
-            <p className="mt-6 text-xs sm:text-sm font-medium text-[#b0daff]/80 tracking-wide uppercase">
-              {note}
-            </p>
-          )}
+
+          {/* Certification Logos (ISO 27001 & AICPA SOC 2 TYPE II) */}
+          <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12 mt-10 sm:mt-12">
+            <div className="relative h-[120px] sm:h-[150px] md:h-[181px] w-[116px] sm:w-[145px] md:w-[174px]">
+              <Image
+                src="/images/bgv-v2/iso-27001.svg"
+                alt="ISO 27001 Information Security Certified"
+                fill
+                className="object-contain"
+              />
+            </div>
+            <div className="relative h-[120px] sm:h-[150px] md:h-[181px] w-[225px] sm:w-[280px] md:w-[339px]">
+              <Image
+                src="/images/bgv-v2/soc2-certified.svg"
+                alt="AICPA SOC 2 Type II Certified"
+                fill
+                className="object-contain"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -205,6 +232,26 @@ export default function BgvServicePage({ data }: BgvServicePageProps) {
 
   return (
     <div className="min-h-screen bg-black text-white relative overflow-x-hidden selection:bg-[#b0daff] selection:text-black">
+      {/* Ambient Radial Glows (Figma 1:126, 1:127, 1:128) */}
+      <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
+        <div className="hidden lg:block absolute right-[-200px] top-[22%] w-[760px] h-[760px] opacity-25 mix-blend-screen">
+          <Image
+            src="/images/bgv-v2/ellipse-glow.png"
+            alt=""
+            fill
+            className="object-contain"
+          />
+        </div>
+        <div className="hidden lg:block absolute left-[-220px] top-[52%] w-[760px] h-[760px] opacity-25 mix-blend-screen">
+          <Image
+            src="/images/bgv-v2/ellipse-glow.png"
+            alt=""
+            fill
+            className="object-contain"
+          />
+        </div>
+      </div>
+
       <main className="relative z-10 flex flex-col">
         {/* Hero Section */}
         <div id="hero">

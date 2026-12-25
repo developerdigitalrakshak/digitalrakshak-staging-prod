@@ -37,12 +37,12 @@ const PrivacyPolicy = () => {
         {/* Ambient glows */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-b from-blue-600/15 via-purple-600/10 to-transparent rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute top-10 right-[10%] w-[320px] h-[320px] bg-cyan-600/10 rounded-full blur-[120px] pointer-events-none" />
-        
+
         {/* Subtle grid pattern overlay */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
 
         <div className="relative z-10 max-w-8xl mx-auto px-6 sm:px-8 md:px-[10%]">
-          
+
           {/* 1. DESKTOP LAYOUT */}
           <div className="hidden md:flex items-stretch gap-8">
             {/* Logo — 20%, right-aligned */}
@@ -96,7 +96,7 @@ const PrivacyPolicy = () => {
             </p>
 
             <div className="w-full grid grid-cols-1 xs:grid-cols-2 gap-2 mt-4">
-              
+
               {/* Card 1: Effective */}
               <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.04] border border-white/10 backdrop-blur-md shadow-sm">
                 <div className="p-1.5 rounded-lg bg-blue-500/20 text-[#76bbf8] flex-shrink-0">
@@ -379,7 +379,7 @@ const PrivacyPolicy = () => {
                 </p>
                 <p className="flex items-center gap-2.5">
                   <Mail className="w-4 h-4 text-[#76bbf8] shrink-0" />
-                  <a href="mailto:support@DigitalRakshak.com" className="hover:text-[#76bbf8] transition-colors">support@DigitalRakshak.com</a>
+                  <a href="mailto:support@DigitalRakshak.com" className="hover:text-[#76bbf8] transition-colors">grievance@digitalrakshak.com</a>
                 </p>
               </div>
             </div>

@@ -270,7 +270,7 @@ export default function HomePage() {
               href="#solutions"
               className="group relative flex h-[48px] w-[119px] items-center justify-center rounded-[18px] bg-white px-[35px] py-[12px] font-medium text-[18px] leading-[24px] text-[#1e1e1e] shadow-[2px_2px_5.7px_0px_rgba(0,0,0,0.25)] transition-all duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#dfc6ff] active:scale-[0.98]"
             >
-              <span className="relative z-10">Api</span>
+              <span className="relative z-10">API</span>
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_5px_-2px_8.7px_0px_rgba(0,132,255,0.42)] transition-shadow duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:shadow-[inset_5px_-2px_8.7px_0px_rgba(136,64,230,1)]"
@@ -610,10 +610,10 @@ export default function HomePage() {
       </section>
 
       {/* ================= 7. BUILT WITH TRUST. SECURED BY COMPLIANCE. ================= */}
-      <section className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[60px] py-10 sm:py-12 lg:py-14">
-        <div className="mx-auto max-w-[1280px] rounded-2xl border border-white/10 bg-[#0b1020]/70 backdrop-blur-xl px-5 py-8 sm:px-8 sm:py-10">
+      <section className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[60px] py-8 sm:py-10 lg:py-12">
+        <div className="mx-auto max-w-[1280px] rounded-2xl border border-white/10 bg-[#0b1020]/70 backdrop-blur-xl px-4 py-6 sm:px-6 sm:py-7">
           {/* Header with side lines */}
-          <div className="flex items-center gap-4 sm:gap-6 mb-8 sm:mb-10">
+          <div className="flex items-center gap-4 sm:gap-6 mb-5 sm:mb-6">
             <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/25 to-white/25" />
             <h2 className="text-center text-lg sm:text-xl lg:text-2xl font-bold tracking-tight text-white shrink-0">
               Built with Trust. Secured by Compliance.
@@ -624,12 +624,12 @@ export default function HomePage() {
           {/* 5 Compliance Badges */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-white/10">
             {/* 1. ISO 27001 */}
-            <div className="flex flex-col items-center text-center px-4 py-5 lg:py-2">
-              <div className="mb-3.5 flex h-14 w-14 items-center justify-center">
+            <div className="flex flex-col items-center text-center px-3 py-3 lg:py-1">
+              <div className="mb-2.5 flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center">
                 <img
                   src="/images/home-figma/iso-27001.svg"
                   alt="ISO 27001"
-                  className="h-14 w-14 object-contain"
+                  className="h-20 w-20 sm:h-24 sm:w-24 object-contain"
                 />
               </div>
               <h3 className="text-base font-bold text-white">ISO 27001</h3>
@@ -639,9 +639,9 @@ export default function HomePage() {
             </div>
 
             {/* 2. SOC 2 Type II */}
-            <div className="flex flex-col items-center text-center px-4 py-5 lg:py-2">
-              <div className="mb-3.5 flex h-14 w-14 items-center justify-center">
-                <svg viewBox="0 0 64 64" className="h-14 w-14" aria-label="SOC 2 Type II">
+            <div className="flex flex-col items-center text-center px-3 py-3 lg:py-1">
+              <div className="mb-2.5 flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center">
+                <svg viewBox="0 0 64 64" className="h-20 w-20 sm:h-24 sm:w-24" aria-label="SOC 2 Type II">
                   <defs>
                     <linearGradient id="socGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stopColor="#60a5fa" />
@@ -666,9 +666,9 @@ export default function HomePage() {
             </div>
 
             {/* 3. GDPR */}
-            <div className="flex flex-col items-center text-center px-4 py-5 lg:py-2">
-              <div className="mb-3.5 flex h-14 w-14 items-center justify-center">
-                <svg viewBox="0 0 64 64" className="h-14 w-14" aria-label="GDPR">
+            <div className="flex flex-col items-center text-center px-3 py-3 lg:py-1">
+              <div className="mb-2.5 flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center">
+                <svg viewBox="0 0 64 64" className="h-20 w-20 sm:h-24 sm:w-24" aria-label="GDPR">
                   <circle cx="32" cy="32" r="29" fill="#1e3a8a" stroke="#3b82f6" strokeWidth="1.5" />
                   {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => {
                     const rad = (deg * Math.PI) / 180
@@ -695,9 +695,9 @@ export default function HomePage() {
             </div>
 
             {/* 4. CCPA */}
-            <div className="flex flex-col items-center text-center px-4 py-5 lg:py-2">
-              <div className="mb-3.5 flex h-14 w-14 items-center justify-center">
-                <svg viewBox="0 0 64 64" className="h-14 w-14" aria-label="CCPA">
+            <div className="flex flex-col items-center text-center px-3 py-3 lg:py-1">
+              <div className="mb-2.5 flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center">
+                <svg viewBox="0 0 64 64" className="h-20 w-20 sm:h-24 sm:w-24" aria-label="CCPA">
                   <path
                     d="M32 6L12 14v15c0 13.5 8.5 24.5 20 29 11.5-4.5 20-15.5 20-29V14L32 6z"
                     fill="rgba(132, 204, 22, 0.12)"
@@ -722,9 +722,9 @@ export default function HomePage() {
             </div>
 
             {/* 5. Data Security */}
-            <div className="col-span-2 sm:col-span-1 flex flex-col items-center text-center px-4 py-5 lg:py-2">
-              <div className="mb-3.5 flex h-14 w-14 items-center justify-center">
-                <svg viewBox="0 0 64 64" className="h-14 w-14" aria-label="Data Security">
+            <div className="col-span-2 sm:col-span-1 flex flex-col items-center text-center px-3 py-3 lg:py-1">
+              <div className="mb-2.5 flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center">
+                <svg viewBox="0 0 64 64" className="h-20 w-20 sm:h-24 sm:w-24" aria-label="Data Security">
                   <path
                     d="M32 6L12 14v15c0 13.5 8.5 24.5 20 29 11.5-4.5 20-15.5 20-29V14L32 6z"
                     fill="rgba(248, 113, 113, 0.12)"

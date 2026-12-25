@@ -7,83 +7,106 @@ import { BgvHowItWorksProps } from "./types";
 export default function BgvHowItWorks({
   title = "How It Works?",
   subtitle,
-  illustrationImage = "/images/bgv/49dd1.png",
   steps = [
     {
       stepNumber: 1,
-      title: "Submit Employee Details",
-      description:
-        "Provide the employee's name, email address and mobile number to initiate verification.",
+      title: "Information Collection",
+      description: "Submit employee details to initiate verification.",
     },
     {
       stepNumber: 2,
-      title: "Complete Verification",
-      description:
-        "With applicant consent, the required background checks are conducted through the verification process.",
+      title: "Verification",
+      description: "Background checks are conducted with applicant consent.",
     },
     {
       stepNumber: 3,
-      title: "Receive Verified Reports",
-      description:
-        "Access consolidated verification reports to support informed recruitment decisions.",
+      title: "Review",
+      description: "Review verification findings and status updates.",
+    },
+    {
+      stepNumber: 4,
+      title: "Report",
+      description: "Access consolidated verification reports.",
     },
   ],
 }: BgvHowItWorksProps) {
+  const gridColsClass =
+    steps.length === 4
+      ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+      : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
+
   return (
-    <section className="relative w-full py-10 sm:py-12 md:py-14 overflow-hidden">
-      {/* Background Glow */}
-      <div className="absolute top-1/2 -translate-y-1/2 left-[-250px] w-[600px] md:w-[848px] h-[600px] md:h-[848px] pointer-events-none opacity-30 mix-blend-screen -z-10">
-        <Image
-          src="/images/bgv/4b12c.png"
-          alt=""
-          fill
-          className="object-contain"
-        />
-      </div>
+    <section className="relative w-full py-10 sm:py-12 md:py-16 overflow-hidden">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-8">
+        {/* Centered Header */}
+        <div className="flex flex-col items-center text-center max-w-[980px] mx-auto mb-10 sm:mb-14">
+          <span className="text-sm sm:text-[18px] font-medium uppercase tracking-wider text-white/80 mb-3">
+            HOW WE WORK
+          </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-white leading-[1.35] sm:leading-[1.35] lg:leading-[1.36] mb-4">
+            {title}
+          </h2>
+          {subtitle && (
+            <p className="text-base sm:text-lg lg:text-[20px] font-medium text-white/85 leading-relaxed max-w-[860px]">
+              {subtitle}
+            </p>
+          )}
+        </div>
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Column: Graphic Illustration */}
-          <div className="lg:col-span-6 flex justify-center order-2 lg:order-1">
-            <div className="relative w-full max-w-[705px] aspect-[705/506] rounded-[24px] overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.85)] border border-white/20 transition-transform duration-500 hover:scale-[1.01]">
-              <Image
-                src={illustrationImage}
-                alt="How DigitalRakshak BGV Works"
-                fill
-                className="object-cover"
-              />
-            </div>
-          </div>
+        {/* Steps Grid with Glowing Circular Badges + Arrows */}
+        <div className={`grid ${gridColsClass} gap-x-6 gap-y-12 items-start`}>
+          {steps.map((step, idx) => {
+            const isLastInRow =
+              steps.length === 4 ? (idx + 1) % 4 === 0 : (idx + 1) % 3 === 0;
+            const showArrow = idx < steps.length - 1 && !isLastInRow;
 
-          {/* Right Column: Title + Vertical Process Timeline */}
-          <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col justify-center">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[44px] font-bold text-white leading-tight mb-4 tracking-tight">
-              {title}
-            </h2>
-            {subtitle && (
-              <p className="text-base sm:text-lg lg:text-[18px] font-normal sm:font-medium text-white/80 leading-relaxed mb-8 max-w-[640px]">
-                {subtitle}
-              </p>
-            )}
-            {!subtitle && <div className="mb-6" />}
-
-            {/* Steps with Timeline */}
-            <div className="relative pl-6 sm:pl-8 border-l-2 border-white/30 flex flex-col gap-7 sm:gap-8">
-              {steps.map((step, idx) => (
-                <div key={idx} className="relative group">
-                  {/* Timeline Node Dot */}
-                  <div className="absolute -left-[32px] sm:-left-[41px] top-1.5 size-3.5 sm:size-4 rounded-full bg-[#b0daff] shadow-[0_0_12px_#b0daff] group-hover:scale-125 transition-transform" />
-
-                  <h3 className="text-xl sm:text-2xl lg:text-[26px] font-bold text-white leading-snug mb-1.5">
-                    {step.title.replace(/^\d+\.\s+/, "")}
-                  </h3>
-                  <p className="text-sm sm:text-base lg:text-[17px] font-normal text-white/80 leading-relaxed max-w-[580px]">
-                    {step.description}
-                  </p>
+            return (
+              <div
+                key={idx}
+                className="relative flex flex-col items-center text-center px-2 group"
+              >
+                {/* Glowing Circle + Icon (exact Figma inset-[-10.42%_-17.92%_-15.42%_-7.92%]) */}
+                <div className="relative size-[104px] sm:size-[120px] flex items-center justify-center mb-6">
+                  <div className="absolute inset-0 rounded-full bg-blue-500/25 blur-2xl pointer-events-none transition-opacity duration-300 group-hover:opacity-100 opacity-80" />
+                  <div className="absolute inset-[-10.42%_-17.92%_-15.42%_-7.92%] pointer-events-none">
+                    <Image
+                      src="/images/bgv-v2/step-circle-glow.svg"
+                      alt=""
+                      fill
+                      className="object-contain transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="relative z-10 size-[44px] sm:size-[52.8px]">
+                    <Image
+                      src="/images/bgv-v2/step-icon.svg"
+                      alt=""
+                      fill
+                      className="object-contain"
+                    />
+                  </div>
                 </div>
-              ))}
-            </div>
-          </div>
+
+                {/* Horizontal Arrow Connector on Desktop */}
+                {showArrow && (
+                  <div className="hidden lg:block absolute top-[58px] -right-[14%] w-[24%] h-[12px] pointer-events-none z-20">
+                    <Image
+                      src="/images/bgv-v2/step-arrow.svg"
+                      alt=""
+                      fill
+                      className="object-contain"
+                    />
+                  </div>
+                )}
+
+                <h3 className="text-xl sm:text-2xl lg:text-[26px] font-semibold text-white leading-snug mb-2.5">
+                  {step.title}
+                </h3>
+                <p className="text-sm sm:text-base lg:text-[17px] font-medium text-white/80 leading-relaxed max-w-[340px]">
+                  {step.description}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
