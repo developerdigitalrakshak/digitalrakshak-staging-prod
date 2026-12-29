@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Digital Verification Insights & Guides | DigitalRakshak",
+  title: "DigitalRakshak Blog | Identity, KYC & Verification Insights",
   description:
-    "Explore expert insights on identity verification, KYC, business verification, background checks and digital verification APIs.",
+    "Read DigitalRakshak insights on identity verification, KYC, business validation, background screening, fraud prevention and verification APIs.",
   keywords: [
-    "Digital Verification Blog",
-    "KYC insights",
-    "identity verification guides",
-    "background verification",
-    "business verification",
-    "verification APIs",
+    "DigitalRakshak Blog",
+    "Identity Verification",
+    "KYC Verification",
+    "Business Validation",
+    "Background Screening",
+    "Fraud Prevention",
+    "Verification APIs",
   ],
   alternates: {
     canonical: "/resources/blog",
   },
   openGraph: {
-    title: "Digital Verification Insights & Guides | DigitalRakshak",
+    title: "DigitalRakshak Blog | Identity, KYC & Verification Insights",
     description:
-      "Explore expert insights on identity verification, KYC, business verification, background checks and digital verification APIs.",
+      "Read DigitalRakshak insights on identity verification, KYC, business validation, background screening, fraud prevention and verification APIs.",
     url: "https://digitalrakshak.com/resources/blog",
     siteName: "DigitalRakshak",
     type: "website",
@@ -35,9 +36,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Digital Verification Insights & Guides | DigitalRakshak",
+    title: "DigitalRakshak Blog | Identity, KYC & Verification Insights",
     description:
-      "Explore expert insights on identity verification, KYC, business verification, background checks and digital verification APIs.",
+      "Read DigitalRakshak insights on identity verification, KYC, business validation, background screening, fraud prevention and verification APIs.",
   },
 };
 
