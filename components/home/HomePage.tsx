@@ -53,24 +53,41 @@ const INDUSTRIES = [
 
 const SOLUTIONS = [
   {
-    id: 'kyc-1',
+    id: 'products-api-saas',
     image: '/images/home-figma/solution-1.png',
-    title: 'IDENTITY & KYC VERIFICATION',
-    description: 'Verify identities and streamline digital customer onboarding.',
+    title: 'PRODUCTS (API & SaaS)',
+    description: 'Digital verification tools for startups and developers.',
+    points: [
+      'Instant Identity & e-KYC',
+      'AI Document Intelligence',
+      'KYB Corporate Verification',
+      'Digital e-Stamping',
+    ],
     flipped: false,
   },
   {
-    id: 'bgv',
+    id: 'enterprise-services',
     image: '/images/home-figma/solution-2.png',
-    title: 'BACKGROUND VERIFICATION',
-    description: 'Make informed hiring and business decisions through structured verification processes.',
+    title: 'ENTERPRISE SERVICES',
+    description: 'Verification support for HR, operations and GIDC factories.',
+    points: [
+      'Workforce Background Screening (BGV)',
+      'Institutional & Financial Due Diligence',
+      'On-Ground Physical Audits',
+      'Commercial Asset & Vehicle Tracing',
+    ],
     flipped: false,
   },
   {
-    id: 'tech-security',
+    id: 'who-we-serve',
     image: '/images/home-figma/solution-3.png',
-    title: 'TECHNOLOGY & SECURITY',
-    description: 'Build, secure and improve digital business operations through technology solutions.',
+    title: 'WHO WE SERVE',
+    description: 'Solutions shaped around your type of business.',
+    points: [
+      'Tech Startups Suite: Self-serve APIs and instant sandboxes',
+      'Enterprise & Compliance: Keka and Zoho integrations, SLAs and tools to scale',
+      'GIDC Industrial Estates: Physical checks, factory staff vetting and contract stamping',
+    ],
     flipped: true,
   },
 ];
@@ -362,7 +379,7 @@ export default function HomePage() {
             Solutions That Power Your Business.
           </h2>
           <p className="font-medium text-[17px] leading-[1.5] sm:text-[20px] lg:text-[22px] lg:leading-[28px] text-white/90">
-            Explore integrated verification, business intelligence and technology capabilities designed around your operational requirements.
+            From instant API checks to on-ground verification, choose what fits the way you work.
           </p>
         </div>
 
@@ -378,13 +395,21 @@ export default function HomePage() {
                   }`}
                 />
               </div>
-              <div className="mt-5 lg:mt-6 flex max-w-[325px] flex-col items-center gap-3 lg:gap-4">
-                <h3 className="font-semibold text-[22px] sm:text-[25px] lg:text-[28px] leading-[34px] text-white">
+              <div className="mt-5 lg:mt-6 flex w-full max-w-[390px] flex-col items-center gap-3">
+                <h3 className="font-semibold text-[22px] sm:text-[25px] lg:text-[26px] leading-[32px] text-white">
                   {item.title}
                 </h3>
-                <p className="font-medium text-[16px] sm:text-[17px] lg:text-[18px] leading-[24px] text-white/90">
+                <p className="font-medium text-[15px] sm:text-[16px] lg:text-[17px] leading-[24px] text-white/90">
                   {item.description}
                 </p>
+                <ul className="mt-1 space-y-2 text-left text-sm sm:text-[15px] text-white/80 leading-snug w-full">
+                  {item.points.map((point) => (
+                    <li key={point} className="flex items-start gap-2.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#76bbf8] shrink-0 mt-2" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           ))}
