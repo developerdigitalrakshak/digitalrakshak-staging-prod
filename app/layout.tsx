@@ -4,6 +4,7 @@ import { Inter } from "next/font/google"
 import { Toaster } from "@/components/ui/toaster"
 import "./globals.css"
 import ClientLayout from "./client-layout"
+import { siteRobots } from "@/lib/site"
 
 const inter = Inter({ 
     subsets: ["latin"],
@@ -18,7 +19,8 @@ export const metadata: Metadata = {
     icons: {
         icon: "/images/logo.png",
     },
-    generator: 'v0.app'
+    generator: 'v0.app',
+    robots: siteRobots,
 }
 
 export default function RootLayout({
