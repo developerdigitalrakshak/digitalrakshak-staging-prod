@@ -39,7 +39,7 @@ export default function CareersPage() {
       department: "Engineering",
       type: "Full-Time",
       location: "Bengaluru (Hybrid)",
-      desc: "Design end-to-end regression suites, mock third-party regulatory sandboxes, and ensure 99.99% system reliability.",
+      desc: "Design end-to-end regression suites, mock third-party regulatory sandboxes, and improve system reliability.",
     },
     {
       title: "DevOps & Security Engineers",
@@ -129,8 +129,8 @@ export default function CareersPage() {
               {/* High impact badges */}
               <div className="pt-6 grid grid-cols-3 gap-4 border-t border-white/10 max-w-lg">
                 <div>
-                  <div className="text-xl sm:text-2xl font-black text-white">50M+</div>
-                  <div className="text-xs text-white/50">Verifications Run</div>
+                  <div className="text-xl sm:text-2xl font-black text-white">API-First</div>
+                  <div className="text-xs text-white/50">Engineering Culture</div>
                 </div>
                 <div>
                   <div className="text-xl sm:text-2xl font-black text-white">Zero Trust</div>
@@ -217,7 +217,7 @@ export default function CareersPage() {
                   At DigitalRakshak, we are tackling a massive, messy problem: the lack of trust in the digital economy. Businesses lose time and money every day to identity fraud, fragmented data sources, and confusing regulatory laws.
                 </p>
                 <p>
-                  We are fixing this by building a clean, reliable, and secure infrastructure layer for verification and compliance. We help companies onboard users instantly, verify identities with data-backed confidence, and keep their business fully compliant by default.
+                  We are fixing this by building a clean, reliable, and secure infrastructure layer for verification and compliance. We help companies onboard users instantly, verify identities with data-backed confidence, and meet their compliance duties.
                 </p>
               </div>
             </div>

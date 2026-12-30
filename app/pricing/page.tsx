@@ -123,7 +123,7 @@ export default function PricingPage() {
                         "Automated document data extraction & MRZ parser",
                         "Central Govt database direct sync (live e-filing)",
                         "Monthly rollover of unused API credits",
-                        "Priority developer support (4h SLA resolution)",
+                        "Priority developer support",
                     ],
                     buttonText: "Get Started Monthly",
                     href: "/register",
@@ -146,8 +146,8 @@ export default function PricingPage() {
                         "Custom workflow orchestration & multi-agent routing",
                         "Rate limit up to 10,000 queries per minute (QPM)",
                         "Dedicated Slack & WhatsApp technical war-room",
-                        "Guaranteed 99.95% API uptime SLA commitment",
-                        "Sub-300ms ultra-low latency response guarantee",
+                        "Service levels agreed for your plan",
+                        "Fast automated API responses",
                     ],
                     buttonText: "Contact Sales",
                     href: "/register",
@@ -196,7 +196,7 @@ export default function PricingPage() {
                         "Automated retry fallback routing across govt gateways",
                         "Dedicated Technical Account Manager (TAM)",
                         "Free annual security & regulatory compliance audit",
-                        "Guaranteed 99.99% uptime with 1-hour priority support SLA",
+                        "Priority support with service levels agreed for your plan",
                     ],
                     buttonText: "Claim Annual Savings",
                     href: "/register",
@@ -207,7 +207,7 @@ export default function PricingPage() {
                 },
                 {
                     name: "Enterprise",
-                    tagline: "Wholesale Enterprise SLA",
+                    tagline: "Wholesale Enterprise Plan",
                     description: "Bespoke annual infrastructure for banks & top financial institutions",
                     price: "Custom",
                     billingPeriod: "Annual Contract",
@@ -215,12 +215,12 @@ export default function PricingPage() {
                     subPrice: "Starting at 500,000+ API checks / year",
                     features: [
                         "500,000+ custom annual verification volume tier",
-                        "Lowest guaranteed tier-1 wholesale pricing per API hit",
+                        "Wholesale pricing per API hit",
                         "Dedicated private API cluster & dedicated egress IP pool",
                         "On-premise / hybrid cloud compliance deployment option",
                         "Custom bespoke integrations & localized compliance workflows",
                         "24/7 dedicated War Room, phone & VIP Slack channel",
-                        "Formal 99.999% SLA with regulatory penalty backing",
+                        "Service level terms written into your contract",
                     ],
                     buttonText: "Contact Enterprise Sales",
                     href: "/register",
@@ -249,16 +249,16 @@ export default function PricingPage() {
                         { name: "Postman Collections & Official SDKs", start: true, grow: true, enterprise: true },
                         { name: "Automated Gateway Fallback Routing", start: false, grow: true, enterprise: true },
                         { name: "Dedicated Private API Cluster", start: false, grow: false, enterprise: true },
-                        { name: "Sub-300ms SLA Latency", start: false, grow: true, enterprise: true },
+                        { name: "Fast Automated Responses", start: false, grow: true, enterprise: true },
                     ],
                 },
                 {
-                    category: "Support & SLA",
+                    category: "Support & Service",
                     items: [
                         { name: "Sandbox Testing Environment", start: true, grow: true, enterprise: true },
                         { name: "Dedicated Technical Account Manager (TAM)", start: false, grow: true, enterprise: true },
                         { name: "24/7 Dedicated Slack War Room", start: false, grow: false, enterprise: true },
-                        { name: "99.99% Uptime Financial Guarantee", start: false, grow: true, enterprise: true },
+                        { name: "Agreed Service Levels", start: false, grow: true, enterprise: true },
                     ],
                 },
             ],
@@ -331,7 +331,7 @@ export default function PricingPage() {
                         "Global sanctions, Interpol & regulatory watchlist screening",
                         "Credit bureau score (CIBIL/Equifax) validation",
                         "Custom white-labeled candidate experience & branding",
-                        "Guaranteed turnaround: Under 8 hours",
+                        "Target turnaround: Under 8 hours",
                     ],
                     buttonText: "Contact BGV Specialist",
                     href: "/register",
@@ -379,7 +379,7 @@ export default function PricingPage() {
                         "Full HRMS API sync (Darwinbox, Workday, Keka)",
                         "Dedicated verification operations team lead",
                         "Free quarterly hiring compliance & fake degree audit",
-                        "Fast-track 6-hour express turnaround guarantee",
+                        "Fast-track express turnaround option",
                     ],
                     buttonText: "Claim Annual BGV Savings",
                     href: "/register",
@@ -394,15 +394,15 @@ export default function PricingPage() {
                     description: "End-to-end background verification partner for 5,000+ checks/year",
                     price: "Custom",
                     billingPeriod: "Annual Contract",
-                    billedAnnuallyNote: "Bespoke annual corporate SLA",
+                    billedAnnuallyNote: "Bespoke annual corporate plan",
                     subPrice: "Volume starting at 5,000+ candidates / year",
                     features: [
                         "5,000+ candidate checks with customized check matrices",
                         "Pan-India physical field verification network",
                         "Direct ATS & SAP SuccessFactors deep integration",
                         "Dedicated on-site or dedicated operations pod",
-                        "Zero-liability compliance warranty & legal assistance",
-                        "Complete ISO 27001 & SOC 2 Type II audit readiness",
+                        "Assistance with verification paperwork",
+                        "Check reports and activity records for your own audits",
                     ],
                     buttonText: "Talk to BGV Leadership",
                     href: "/register",
@@ -486,11 +486,11 @@ export default function PricingPage() {
                     subPrice: "Includes 7,500 risk checks (₹3.50/extra)",
                     features: [
                         "7,500 comprehensive trust & risk checks / month",
-                        "Active + Passive 3D liveness (iBeta Level 2 certified)",
+                        "Active + Passive 3D liveness checks",
                         "Global AML, PEP sanction & court adverse media scan",
                         "Device fingerprinting, SIM swap & IP proxy detection",
                         "Configurable fraud rule engine & custom threshold scoring",
-                        "Priority risk analyst review & 99.95% uptime SLA",
+                        "Priority risk analyst review",
                     ],
                     buttonText: "Deploy Trust Shield",
                     href: "/register",
@@ -535,7 +535,7 @@ export default function PricingPage() {
                     features: [
                         "20,000 annual pooled biometric checks (zero expiry)",
                         "AI Face match with photo tamper protection",
-                        "Certified passive liveness anti-spoofing engine",
+                        "Passive liveness anti-spoofing engine",
                         "Real-time fraud incident analytics dashboard",
                         "Standard webhook integration & developer support",
                         "Complete data privacy & zero biometric storage",
@@ -561,7 +561,7 @@ export default function PricingPage() {
                         "Deepfake biometric detector & document forgery scanner",
                         "Dedicated Risk Architect & customized rule engine",
                         "Free semi-annual fraud penetration report",
-                        "99.99% uptime SLA with sub-250ms latency guarantee",
+                        "Service levels agreed for your plan",
                     ],
                     buttonText: "Claim Trust Savings",
                     href: "/register",
@@ -584,7 +584,7 @@ export default function PricingPage() {
                         "On-premise / isolated VPC biometric data deployment",
                         "Real-time syndicate fraud ring visual graph mapping",
                         "24/7 dedicated SOC & incident mitigation team",
-                        "Regulatory compliance certification support (RBI, SEBI)",
+                        "Reports to support your own regulatory reviews",
                     ],
                     buttonText: "Talk to Chief Risk Officer",
                     href: "/register",
@@ -599,7 +599,7 @@ export default function PricingPage() {
                     category: "Biometrics & Spoof Defense",
                     items: [
                         { name: "1:1 AI Face Match (Selfie vs ID)", start: true, grow: true, enterprise: true },
-                        { name: "iBeta Level 2 Passive 3D Liveness", start: true, grow: true, enterprise: true },
+                        { name: "Passive 3D Liveness", start: true, grow: true, enterprise: true },
                         { name: "Generative AI & Deepfake Video Detection", start: false, grow: true, enterprise: true },
                         { name: "Printed Photo & Screen Replay Spoof Protection", start: true, grow: true, enterprise: true },
                         { name: "Biometric Duplicate & Identity Tamper Scan", start: false, grow: true, enterprise: true },
@@ -650,7 +650,7 @@ export default function PricingPage() {
         },
         {
             q: "What support channels and SLAs are included?",
-            a: "Start plans include developer ticketing; Grow and Enterprise tiers include 24/7 dedicated Slack/WhatsApp channels, a designated Account Manager, and guaranteed uptime SLAs up to 99.999%.",
+            a: "Start plans include developer ticketing; Grow and Enterprise tiers include 24/7 dedicated Slack/WhatsApp channels, and a designated Account Manager. Service levels are agreed for your plan.",
         },
     ];
 
@@ -749,7 +749,7 @@ export default function PricingPage() {
                     </div>
 
                     <p className="text-white/50 text-xs">
-                        All {currentProduct.label} tiers include bank-grade 256-bit encryption &amp; ISO 27001 certified infrastructure.
+                        All {currentProduct.label} tiers include encrypted connections and role-based access.
                     </p>
                 </div>
             </section>
@@ -977,23 +977,23 @@ export default function PricingPage() {
                     {[
                         {
                             icon: Clock,
-                            title: "< 300ms SLA Latency",
+                            title: "Fast Automated Checks",
                             desc: "Sub-second verification responses across PAN, GST, Bank, RC, and DL APIs.",
                         },
                         {
                             icon: Database,
-                            title: "100% Official Registries",
+                            title: "Official Registries",
                             desc: "Direct synchronization with official Government e-filing & regulatory databases.",
                         },
                         {
                             icon: ShieldCheck,
-                            title: "99.99% Uptime Guarantee",
-                            desc: "Enterprise redundant infrastructure with 24/7 automated health monitoring.",
+                            title: "Service Monitoring",
+                            desc: "Automated health monitoring, with service levels agreed for your plan.",
                         },
                         {
                             icon: Lock,
-                            title: "ISO 27001 Certified",
-                            desc: "Bank-grade 256-bit encryption with complete audit trail and zero data leakage.",
+                            title: "Encrypted in Transit",
+                            desc: "Every page and API call uses HTTPS, with role-based access to results.",
                         },
                     ].map((pillar, idx) => (
                         <div

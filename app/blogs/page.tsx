@@ -1,5 +1,7 @@
 "use client";
 
+import { InquiryStatus } from "@/components/inquiry-status";
+import { useNewsletterForm } from "@/hooks/use-inquiry-form";
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -65,10 +67,16 @@ export default function BlogPage() {
   const [visibleCount, setVisibleCount] = useState<number>(6);
 
   // Newsletter state
-  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const {
+    email: newsletterEmail,
+    setEmail: setNewsletterEmail,
+    subscribed: newsletterSuccess,
+    sending,
+    error,
+    subscribe,
+  } = useNewsletterForm();
   const [newsletterConsent, setNewsletterConsent] = useState(false);
   const [newsletterError, setNewsletterError] = useState("");
-  const [newsletterSuccess, setNewsletterSuccess] = useState(false);
 
   const latestBlog = useMemo(
     () => BLOG_ARTICLES.find((a) => a.isLatest) ?? BLOG_ARTICLES[0],
@@ -132,8 +140,7 @@ export default function BlogPage() {
       setNewsletterError("Please agree to receive email updates from DigitalRakshak.");
       return;
     }
-    setNewsletterSuccess(true);
-    setNewsletterEmail("");
+    void subscribe(e);
   };
 
   return (
@@ -536,7 +543,7 @@ export default function BlogPage() {
               <div className="mt-6 p-5 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 flex items-center justify-center gap-2.5 text-sm font-medium">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
                 <span>
-                  Thank you for subscribing! You will receive DigitalRakshak verification insights and updates.
+                  Thank you. Your email address is saved for our newsletter.
                 </span>
               </div>
             ) : (
@@ -560,7 +567,8 @@ export default function BlogPage() {
                   />
                   <button
                     type="submit"
-                    className="h-12 px-8 rounded-[14px] bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-bold text-sm transition-all cursor-pointer shrink-0"
+                    disabled={sending}
+                    className="h-12 px-8 rounded-[14px] bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-bold text-sm transition-all cursor-pointer shrink-0 disabled:opacity-60"
                   >
                     Subscribe
                   </button>
@@ -584,9 +592,7 @@ export default function BlogPage() {
                   </span>
                 </label>
 
-                {newsletterError && (
-                  <p className="text-xs text-red-400 font-medium">{newsletterError}</p>
-                )}
+                <InquiryStatus sending={sending} error={newsletterError || error} className="text-red-400" />
               </form>
             )}
           </div>

@@ -1,9 +1,6 @@
 import { useState, useEffect } from "react"
-import { Country, InquiryOption, InquiryPayload, ApiResponse, InquiryData } from "@/lib/types/front-api"
+import { Country, InquiryOption, ApiResponse } from "@/lib/types/front-api"
 import {
-  API_ENDPOINTS,
-  getFullApiUrl,
-  getAuthHeaders,
   FALLBACK_COUNTRIES,
   FALLBACK_INQUIRY_OPTIONS,
 } from "@/lib/api/config"
@@ -18,9 +15,8 @@ export function getFlagEmoji(iso2: string | null | undefined): string {
 }
 
 /**
- * Hook to fetch active countries and inquiry options directly from:
- * https://api.digitalrakshak.com/api/v1/front/countries
- * https://api.digitalrakshak.com/api/v1/front/inquiry-options
+ * Hook to fetch active countries and inquiry options through this site's own routes,
+ * which add the API token on the server (see lib/api/server.ts).
  */
 export function useFrontApiData(platform: "com" | "io" = "com", inquiryType?: string) {
   const [countries, setCountries] = useState<Country[]>([])
@@ -33,11 +29,10 @@ export function useFrontApiData(platform: "com" | "io" = "com", inquiryType?: st
     let isMounted = true
 
     async function loadCountries() {
-      const url = getFullApiUrl(API_ENDPOINTS.COUNTRIES)
+      const url = "/api/countries"
       try {
         const res = await fetch(url, {
           method: "GET",
-          headers: getAuthHeaders(),
         })
 
         const json: ApiResponse<Country[]> = await res.json()
@@ -60,7 +55,7 @@ export function useFrontApiData(platform: "com" | "io" = "com", inquiryType?: st
           setDefaultCountryId(2)
         }
       } catch (err) {
-        console.warn(`Direct fetch to ${url} encountered an issue, using fallback list:`, err)
+        console.warn(`Request to ${url} encountered an issue, using fallback list:`, err)
         if (isMounted) {
           setCountries(FALLBACK_COUNTRIES)
           setDefaultCountryId(2)
@@ -86,11 +81,10 @@ export function useFrontApiData(platform: "com" | "io" = "com", inquiryType?: st
       if (inquiryType) {
         params.set("type", inquiryType)
       }
-      const url = `${getFullApiUrl(API_ENDPOINTS.INQUIRY_OPTIONS)}?${params.toString()}`
+      const url = `/api/inquiry-options?${params.toString()}`
       try {
         const res = await fetch(url, {
           method: "GET",
-          headers: getAuthHeaders(),
         })
 
         const json: ApiResponse<InquiryOption[]> = await res.json()
@@ -105,7 +99,7 @@ export function useFrontApiData(platform: "com" | "io" = "com", inquiryType?: st
           setInquiryOptions(FALLBACK_INQUIRY_OPTIONS)
         }
       } catch (err) {
-        console.warn(`Direct fetch to ${url} encountered an issue, using fallback list:`, err)
+        console.warn(`Request to ${url} encountered an issue, using fallback list:`, err)
         if (isMounted) {
           setInquiryOptions(FALLBACK_INQUIRY_OPTIONS)
         }
@@ -130,75 +124,4 @@ export function useFrontApiData(platform: "com" | "io" = "com", inquiryType?: st
   }
 }
 
-/**
- * Submit inquiry directly to:
- * https://api.digitalrakshak.com/api/v1/front/inquiries
- */
-export async function submitInquiry(payload: InquiryPayload): Promise<{
-  success: boolean
-  status: number
-  data?: InquiryData
-  message: string
-  errors?: Record<string, string[]>
-}> {
-  const url = getFullApiUrl(API_ENDPOINTS.INQUIRIES)
-
-  try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: getAuthHeaders({
-        "Content-Type": "application/json",
-      }),
-      body: JSON.stringify(payload),
-    })
-
-    let result: any
-    try {
-      result = await res.json()
-    } catch (parseErr) {
-      result = {
-        status: false,
-        message: `Response parse error: ${res.statusText}`,
-      }
-    }
-
-    if ((res.status === 200 || res.status === 201) && result.status) {
-      return {
-        success: true,
-        status: res.status,
-        data: result.data,
-        message: result.message || "Inquiry submitted successfully.",
-      }
-    }
-
-    if (res.status === 422) {
-      return {
-        success: false,
-        status: 422,
-        message: result.message || "Validation error",
-        errors: result.errors || {},
-      }
-    }
-
-    if (res.status === 401) {
-      return {
-        success: false,
-        status: 401,
-        message: result.message || "Unauthenticated. Invalid or missing X-API-TOKEN.",
-      }
-    }
-
-    return {
-      success: false,
-      status: res.status,
-      message: result.message || `Request failed with status ${res.status}`,
-      errors: result.errors,
-    }
-  } catch (error: any) {
-    return {
-      success: false,
-      status: 500,
-      message: error?.message || "Failed to connect to https://api.digitalrakshak.com/api/v1/front/inquiries",
-    }
-  }
-}
+export { submitInquiry } from "@/lib/api/submit-form"

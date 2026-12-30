@@ -87,6 +87,8 @@ export interface BgvStatsProps {
   heading: string;
   subheading: string;
   stats: StatItem[];
+  /** Where the figures come from. The section is shown only when this is filled in. */
+  source?: string;
 }
 
 export interface BgvContactCtaProps {
@@ -96,7 +98,6 @@ export interface BgvContactCtaProps {
   emailPlaceholder?: string;
   companyPlaceholder?: string;
   buttonText?: string;
-  onSubmit?: (data: { email: string; company: string }) => void;
 }
 
 export interface FooterLinkItem {

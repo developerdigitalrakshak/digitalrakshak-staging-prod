@@ -74,8 +74,8 @@ export default function TANVerificationPage() {
             <div className="bg-background/80 backdrop-blur-xl rounded-[23px] p-6 md:p-8 grid grid-cols-2 md:grid-cols-4 gap-6">
               {[
                 { stat: "< 300ms", label: "Response Latency", badge: "Sub-Second", icon: Clock, color: "from-blue-500 to-cyan-500" },
-                { stat: "100%", label: "ITD Portal Sync", badge: "Live Sync", icon: Database, color: "from-green-500 to-emerald-500" },
-                { stat: "99.99%", label: "Uptime SLA", badge: "Bank-Grade", icon: ShieldCheck, color: "from-purple-500 to-indigo-500" },
+                { stat: "Live", label: "ITD Portal Sync", badge: "Live Sync", icon: Database, color: "from-green-500 to-emerald-500" },
+                { stat: "HTTPS", label: "Encrypted in Transit", badge: "Security", icon: ShieldCheck, color: "from-purple-500 to-indigo-500" },
                 { stat: "PAN-India", label: "TAN Registry", badge: "All AO Codes", icon: Building2, color: "from-amber-500 to-rose-500" },
               ].map((item, idx) => (
                 <div key={idx} className="flex flex-col items-center text-center group">
@@ -331,7 +331,7 @@ export default function TANVerificationPage() {
                 title: "Corporate Vendor Onboarding & Procurement",
                 desc: "Automate vendor TAN verification during vendor registration to ensure accurate TDS deduction rates, correct invoicing, and seamless Form 16A generation.",
                 icon: Briefcase,
-                metrics: "100% TDS Compliance",
+                metrics: "TDS Check",
                 tag: "Vendor Procurement",
                 points: ["Vendor TAN status verification", "Accurate TDS rate calculation", "Form 16A pre-validation"]
               },
@@ -339,7 +339,7 @@ export default function TANVerificationPage() {
                 title: "Accounting & ERP Software Integrations",
                 desc: "Pre-validate deductor TAN numbers inside ERP and billing software before issuing tax invoices or submitting TDS returns (Form 26Q / 27Q).",
                 icon: FileCheck,
-                metrics: "Zero Invoicing Error",
+                metrics: "Invoice Detail Check",
                 tag: "ERP Integration",
                 points: ["Automated ERP TAN lookup", "Form 26Q return accuracy", "Invalid TAN error reduction"]
               },
@@ -347,7 +347,7 @@ export default function TANVerificationPage() {
                 title: "Financial Due Diligence & M&A Audits",
                 desc: "Verify corporate tax compliance, deductor entity structure, and jurisdictional Assessing Officer (AO) codes during M&A financial audits.",
                 icon: Landmark,
-                metrics: "100% Tax Audit Accuracy",
+                metrics: "Tax Audit Support",
                 tag: "Corporate Due Diligence",
                 points: ["Corporate tax status audit", "AO jurisdiction verification", "Entity legal name match"]
               },
@@ -390,7 +390,7 @@ export default function TANVerificationPage() {
                   </div>
 
                   <div className="md:border-l md:border-border/60 md:pl-8 flex flex-col justify-center shrink-0">
-                    <span className="text-xs font-semibold text-muted-foreground">Impact SLA</span>
+                    <span className="text-xs font-semibold text-muted-foreground">Impact</span>
                     <span className="text-xl font-extrabold text-blue-600 mt-0.5">{useCase.metrics}</span>
                   </div>
                 </div>
@@ -427,8 +427,8 @@ export default function TANVerificationPage() {
                 a: "The API extracts AO code, AO type, range code, area code, AO number, and jurisdictional Income Tax Commissioner charge."
               },
               {
-                q: "What is the response latency and SLA?",
-                a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by enterprise redundant infrastructure."
+                q: "What is the response time and service level?",
+                a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume."
               },
               {
                 q: "What parameters are returned in the TAN API output?",

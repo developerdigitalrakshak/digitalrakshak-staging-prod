@@ -1,4 +1,6 @@
 "use client";
+import { ContactPersonFields, InquiryStatus } from "@/components/inquiry-status";
+import { useInquiryForm } from "@/hooks/use-inquiry-form";
 import { openGlobalRegisterModal } from "@/components/register-modal-provider"
 
 import { useState } from "react";
@@ -181,7 +183,7 @@ function HeroSection() {
                                         <span className="font-semibold text-white/95">Live OCR Scanner Active</span>
                                     </div>
                                     <span className="text-[#76bbf8] font-mono text-[11px] bg-blue-500/20 px-2 py-0.5 rounded-full">
-                                        99.8% Accuracy
+                                        Automated Extraction
                                     </span>
                                 </div>
                             </div>
@@ -1190,6 +1192,9 @@ function CTASection() {
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const [email, setEmail] = useState("");
     const [company, setCompany] = useState("");
+    const [name, setName] = useState("");
+    const [phone, setPhone] = useState("");
+    const { sending, error, send } = useInquiryForm();
     const [submitted, setSubmitted] = useState(false);
 
     const isAllSelected = selectedApis.length === apiOptions.length;
@@ -1210,12 +1215,16 @@ function CTASection() {
         }
     };
 
-    const handleSubmit = (actionType: "demo" | "meeting") => {
-        if (!email) {
-            alert("Please enter your work email.");
-            return;
-        }
-        setSubmitted(true);
+    const handleSubmit = async (actionType: "demo" | "meeting") => {
+        const sent = await send({
+            name,
+            email,
+            phone,
+            company,
+            subject: actionType === "demo" ? "API access request" : "Meeting request",
+            interests: selectedApis,
+        });
+        if (sent) setSubmitted(true);
     };
 
     return (
@@ -1316,6 +1325,8 @@ function CTASection() {
                                         )}
                                     </div>
 
+                                    <ContactPersonFields name={name} phone={phone} onNameChange={setName} onPhoneChange={setPhone} />
+
                                     {/* Work Email */}
                                     <div>
                                         <label className="block text-white/90 text-[13.5px] font-medium mb-1.5">
@@ -1344,12 +1355,15 @@ function CTASection() {
                                         />
                                     </div>
 
+                                    <InquiryStatus sending={sending} error={error} className="text-red-300" />
+
                                     {/* CTAs */}
                                     <div className="pt-2 grid sm:grid-cols-2 gap-3.5">
                                         <button
                                             type="button"
                                             onClick={() => handleSubmit("demo")}
-                                            className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-bold text-[14px] sm:text-[15px] py-3.5 px-5 rounded-[16px] shadow-lg transition-all flex flex-col items-center justify-center text-center"
+                                            disabled={sending}
+                                            className="disabled:opacity-60 bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-bold text-[14px] sm:text-[15px] py-3.5 px-5 rounded-[16px] shadow-lg transition-all flex flex-col items-center justify-center text-center"
                                         >
                                             <span>Get API Access</span>
                                             <span className="text-[11px] font-normal text-[#0a1e36]/80 mt-0.5">
@@ -1360,7 +1374,8 @@ function CTASection() {
                                         <button
                                             type="button"
                                             onClick={() => handleSubmit("meeting")}
-                                            className="bg-white/10 hover:bg-white/20 text-white font-bold text-[14px] sm:text-[15px] py-3.5 px-5 rounded-[16px] border border-white/20 transition-all flex flex-col items-center justify-center text-center"
+                                            disabled={sending}
+                                            className="disabled:opacity-60 bg-white/10 hover:bg-white/20 text-white font-bold text-[14px] sm:text-[15px] py-3.5 px-5 rounded-[16px] border border-white/20 transition-all flex flex-col items-center justify-center text-center"
                                         >
                                             <span>Book a Meeting</span>
                                             <span className="text-[11px] font-normal text-white/70 mt-0.5">

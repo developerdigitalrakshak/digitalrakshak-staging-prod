@@ -88,7 +88,7 @@ export const serviceData: BgvServicePageData = {
       },
       {
         stepNumber: 3,
-        title: "Certified Legal Due Diligence Report",
+        title: "Legal Due Diligence Report",
         description:
           "Receive a human-curated legal report distinguishing false-positive name similarities from real cases.",
       },

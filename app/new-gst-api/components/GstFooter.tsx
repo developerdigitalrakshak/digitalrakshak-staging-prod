@@ -192,7 +192,7 @@ export default function GstFooter() {
           <div className="flex items-center gap-4 text-gray-400">
             <span className="flex items-center gap-1">
               <Shield className="w-3.5 h-3.5 text-emerald-400" />
-              256-Bit TLS Secured
+              Secured with HTTPS
             </span>
             <span>•</span>
             <span>GST Suvidha Provider (GSP) Partner</span>

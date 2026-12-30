@@ -300,7 +300,7 @@ const PrivacyPolicy = () => {
               <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">7. Our Security Practices</h2>
             </div>
             <div className="bg-red-500/10 border-l-4 border-red-500 border-y border-r border-red-500/20 rounded-r-2xl p-6 text-red-100/90 leading-relaxed shadow-sm">
-              <p>DigitalRakshak has appropriate security procedures, certified to protect information from unauthorized loss, misuse, alteration, or destruction. Access is limited to those with a need to know. However, security cannot be absolutely guaranteed.</p>
+              <p>DigitalRakshak has appropriate security procedures to protect information from unauthorized loss, misuse, alteration, or destruction. Access is limited to those with a need to know. However, security cannot be absolutely guaranteed.</p>
             </div>
           </section>
 

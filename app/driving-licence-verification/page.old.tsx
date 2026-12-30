@@ -72,8 +72,8 @@ export default function DrivingLicenceVerificationPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-6 border-t border-border/40">
             {[
               { label: "Latency", value: "< 300ms", desc: "Sub-second response" },
-              { label: "Data Source", value: "100% Sarathi Sync", desc: "Direct RTO database query" },
-              { label: "Uptime SLA", value: "99.99%", desc: "Bank-grade infrastructure" },
+              { label: "Data Source", value: "Sarathi Sync", desc: "Direct RTO database query" },
+              { label: "Connection", value: "HTTPS", desc: "Encrypted in transit" },
               { label: "Coverage", value: "PAN-India", desc: "All State RTO Offices" },
             ].map((metric, i) => (
               <div key={i} className="p-4 rounded-2xl bg-background/60 backdrop-blur-md border border-border/50 shadow-sm">
@@ -403,8 +403,8 @@ export default function DrivingLicenceVerificationPage() {
                   { feature: "Live Sarathi RTO Sync", us: "Direct Real-time Sync", manual: "Manual Captcha", scraper: "Cached / Fragile" },
                   { feature: "Vehicle Class Data Output", us: "Complete Class & Badges", manual: "Limited View", scraper: "Unreliable" },
                   { feature: "Bulk Processing", us: "Up to 50,000 / min", manual: "One by One", scraper: "Blocked Easily" },
-                  { feature: "Enterprise SLA Uptime", us: "99.99% Guaranteed", manual: "N/A", scraper: "Frequent Downtime" },
-                  { feature: "Data Encryption & Security", us: "ISO 27001 / AES-256", manual: "No Audit Trail", scraper: "Unsecured" },
+                  { feature: "API Availability", us: "On-Demand API Access", manual: "N/A", scraper: "Frequent Downtime" },
+                  { feature: "Data Encryption & Security", us: "Encrypted in Transit", manual: "No Audit Trail", scraper: "Unsecured" },
                 ].map((row, i) => (
                   <tr key={i} className="hover:bg-muted/30 transition-colors">
                     <td className="p-4 font-semibold text-foreground">{row.feature}</td>
@@ -446,8 +446,8 @@ export default function DrivingLicenceVerificationPage() {
                 a: "By querying official MoRTH Sarathi RTO databases, our API cross-verifies whether the DL number exists, is active, non-expired, and matches the driver's legal name and Date of Birth."
               },
               {
-                q: "What is the response latency and SLA?",
-                a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by bank-grade redundant infrastructure."
+                q: "What is the response time and service level?",
+                a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume."
               },
               {
                 q: "What parameters are returned in the DL API output?",

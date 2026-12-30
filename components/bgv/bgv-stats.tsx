@@ -5,25 +5,9 @@ import Image from "next/image";
 import { BgvStatsProps } from "./types";
 
 export default function BgvStats({
-  heading = "Key Verification Statistics",
-  subheading = "Proven impact in minimizing organizational risk and hiring discrepancies.",
-  stats = [
-    {
-      value: "95%",
-      title: "Completion Rate",
-      description: "Structured verification completion",
-    },
-    {
-      value: "500+",
-      title: "Records Verified",
-      description: "Consistent screening operations",
-    },
-    {
-      value: "12 Hours",
-      title: "Average Turnaround",
-      description: "Fast verification processing",
-    },
-  ],
+  heading,
+  subheading,
+  stats = [],
 }: BgvStatsProps) {
   return (
     <section className="relative w-full py-10 sm:py-12 md:py-16 overflow-hidden">

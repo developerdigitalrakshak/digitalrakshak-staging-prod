@@ -12,8 +12,8 @@ const highlights = [
     },
     {
         icon: ShieldCheck,
-        title: "Enterprise-Grade Compliance",
-        description: "ISO 27001, SOC 2 Type II, GDPR, and CCPA aligned infrastructure built for scale.",
+        title: "Security Built In",
+        description: "Encrypted connections, role-based access, and consent-based checks from the start.",
     },
     {
         icon: HeadphonesIcon,

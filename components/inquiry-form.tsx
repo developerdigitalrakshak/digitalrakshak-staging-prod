@@ -5,7 +5,7 @@ import { useState, useEffect, useRef } from "react"
 import { useRouter } from "next/navigation"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import * as z from "zod"
+import { z } from "@/lib/zod"
 import {
     ArrowRight,
     ChevronDown,
@@ -54,13 +54,13 @@ const businessSchema = z.object({
             { message: "Please use your corporate/business email address. Personal email domains are not allowed." }
         ),
     companyName: z.string().min(1, { message: "Company name is required" }),
-    countryId: z.coerce.number().min(1, { message: "Please select a country" }),
+    countryId: z.coerce.number<number>().min(1, { message: "Please select a country" }),
     phoneNumber: z
         .string()
         .min(1, { message: "Phone number is required" })
         .regex(/^\d{7,15}$/, { message: "Phone number must be between 7 and 15 digits (numbers only)" }),
     gstNo: z.string().optional(),
-    optionId: z.coerce.number().min(1, { message: "Please select an inquiry option" }),
+    optionId: z.coerce.number<number>().min(1, { message: "Please select an inquiry option" }),
     agreeToTerms: z
         .boolean()
         .refine((val) => val === true, { message: "You must consent to the privacy policy and terms to proceed" }),
@@ -76,12 +76,12 @@ const professionalSchema = z.object({
         .string()
         .min(1, { message: "Email is required" })
         .email({ message: "Please enter a valid email address" }),
-    countryId: z.coerce.number().min(1, { message: "Please select a country" }),
+    countryId: z.coerce.number<number>().min(1, { message: "Please select a country" }),
     phoneNumber: z
         .string()
         .min(1, { message: "Phone number is required" })
         .regex(/^\d{7,15}$/, { message: "Phone number must be between 7 and 15 digits (numbers only)" }),
-    optionId: z.coerce.number().min(1, { message: "Please select an inquiry option" }),
+    optionId: z.coerce.number<number>().min(1, { message: "Please select an inquiry option" }),
     agreeToTerms: z
         .boolean()
         .refine((val) => val === true, { message: "You must consent to the privacy policy and terms to proceed" }),

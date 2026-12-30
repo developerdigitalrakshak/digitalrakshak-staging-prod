@@ -1,4 +1,6 @@
 'use client'
+import { ContactPersonFields, InquiryStatus } from '@/components/inquiry-status'
+import { useInquiryForm } from '@/hooks/use-inquiry-form'
 import { openGlobalRegisterModal } from "@/components/register-modal-provider"
 
 import React, { useState } from 'react'
@@ -61,6 +63,9 @@ export default function EStampAndESignPage() {
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const [email, setEmail] = useState('')
   const [company, setCompany] = useState('')
+  const [name, setName] = useState('')
+  const [phone, setPhone] = useState('')
+  const { sending, error, send } = useInquiryForm()
   const [submitted, setSubmitted] = useState(false)
 
   const isAllSelected = selectedServices.length === ctaOptions.length
@@ -81,13 +86,17 @@ export default function EStampAndESignPage() {
     }
   }
 
-  const handleCtaSubmit = (e: React.FormEvent) => {
+  const handleCtaSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!email) {
-      alert('Please enter your work email.')
-      return
-    }
-    setSubmitted(true)
+    const sent = await send({
+      name,
+      email,
+      phone,
+      company,
+      subject: 'E-Stamp and E-Sign inquiry',
+      interests: selectedServices,
+    })
+    if (sent) setSubmitted(true)
   }
 
   const documentTypes = [
@@ -161,8 +170,8 @@ export default function EStampAndESignPage() {
     },
     {
       icon: Lock,
-      title: 'Bank-Grade Encryption & Audit Trail',
-      description: '256-bit SHA encryption, precise time-stamping, and detailed audit trails ensuring non-repudiation in court.'
+      title: 'Encrypted Connections & Audit Trail',
+      description: 'Encrypted connections, time stamps and a detailed audit trail for every document.'
     },
     {
       icon: Zap,
@@ -342,7 +351,7 @@ export default function EStampAndESignPage() {
                       <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
                       <span className="text-xs font-semibold text-white">Digital Stamp Verified</span>
                     </div>
-                    <span className="text-[11px] text-gray-300 font-mono">100% Admissible</span>
+                    <span className="text-[11px] text-gray-300 font-mono">Digitally Signed</span>
                   </div>
                 </div>
 
@@ -385,7 +394,7 @@ export default function EStampAndESignPage() {
               Why Choose DigitalRakshak E-Stamp &amp; E-Sign?
             </h2>
             <p className="text-gray-300 text-base md:text-lg mt-4 leading-relaxed">
-              Streamline document lifecycles with bank-grade security, instant state stamp duty processing, and 100% legal admissibility under Indian law.
+              Streamline document lifecycles with encrypted connections, instant state stamp duty processing, and a clear record of every signature.
             </p>
           </div>
 
@@ -685,7 +694,7 @@ export default function EStampAndESignPage() {
               How E-Stamping &amp; E-Sign Work
             </h2>
             <p className="text-gray-300 text-base md:text-lg mt-4 leading-relaxed">
-              Execute fully compliant legal contracts in 4 simple automated steps.
+              Execute legal contracts in 4 simple automated steps.
             </p>
           </div>
 
@@ -902,6 +911,8 @@ export default function EStampAndESignPage() {
                       )}
                     </div>
 
+                    <ContactPersonFields name={name} phone={phone} onNameChange={setName} onPhoneChange={setPhone} />
+
                     {/* Email Input */}
                     <div>
                       <label className="block text-white/90 text-[13.5px] font-medium mb-1.5">
@@ -931,11 +942,14 @@ export default function EStampAndESignPage() {
                       />
                     </div>
 
+                    <InquiryStatus sending={sending} error={error} className="text-red-300" />
+
                     {/* Action Buttons */}
                     <div className="pt-2 flex flex-col sm:flex-row gap-3">
                       <button
                         type="submit"
-                        className="flex-1 bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14.5px] py-3.5 px-6 rounded-[16px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center justify-center gap-2 group"
+                        disabled={sending}
+                        className="disabled:opacity-60 flex-1 bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14.5px] py-3.5 px-6 rounded-[16px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center justify-center gap-2 group"
                       >
                         <span>Contact US Now</span>
                         <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -955,7 +969,7 @@ export default function EStampAndESignPage() {
 
               <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between text-white/60 text-xs">
                 <span>⚡ Sub-second execution speeds</span>
-                <span>🔒 256-Bit SHA Encryption</span>
+                <span>🔒 Encrypted Connection</span>
               </div>
             </div>
 
@@ -1023,7 +1037,7 @@ export default function EStampAndESignPage() {
                   <CheckCircle2 className="w-4 h-4 text-[#76bbf8]" />
                   Dedicated Technical Support
                 </span>
-                <span className="font-mono text-[#76bbf8]">99.9% API Uptime</span>
+                <span className="font-mono text-[#76bbf8]">Encrypted API</span>
               </div>
             </div>
           </div>

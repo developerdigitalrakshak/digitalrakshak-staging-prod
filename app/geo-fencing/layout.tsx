@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteRobots } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Geo-Fencing BGV API – Workforce Location Verification",
@@ -23,16 +24,7 @@ export const metadata: Metadata = {
     siteName: "DigitalRakshak",
     type: "website",
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  robots: siteRobots,
   twitter: {
     card: "summary_large_image",
     title: "Geo-Fencing BGV API – Workforce Location Verification",

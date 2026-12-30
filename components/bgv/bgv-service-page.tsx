@@ -1,5 +1,6 @@
 "use client";
 
+import { BgvTrustBadges } from "@/components/trust-badges";
 import React from "react";
 import Image from "next/image";
 import {
@@ -154,25 +155,7 @@ function BgvCertificationSection({ title, subtitle }: BgvCertificationProps) {
             {subtitle}
           </p>
 
-          {/* Certification Logos (ISO 27001 & AICPA SOC 2 TYPE II) */}
-          <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12 mt-10 sm:mt-12">
-            <div className="relative h-[120px] sm:h-[150px] md:h-[181px] w-[116px] sm:w-[145px] md:w-[174px]">
-              <Image
-                src="/images/bgv-v2/iso-27001.svg"
-                alt="ISO 27001 Information Security Certified"
-                fill
-                className="object-contain"
-              />
-            </div>
-            <div className="relative h-[120px] sm:h-[150px] md:h-[181px] w-[225px] sm:w-[280px] md:w-[339px]">
-              <Image
-                src="/images/bgv-v2/soc2-certified.svg"
-                alt="AICPA SOC 2 Type II Certified"
-                fill
-                className="object-contain"
-              />
-            </div>
-          </div>
+          <BgvTrustBadges />
         </div>
       </div>
     </section>
@@ -222,7 +205,8 @@ export default function BgvServicePage({ data }: BgvServicePageProps) {
           </div>
         );
       case "stats":
-        return (
+        // Figures stay hidden until the page data names where they come from.
+        return !data.stats.source ? null : (
           <div key="stats" id="stats">
             <BgvStats {...data.stats} />
           </div>

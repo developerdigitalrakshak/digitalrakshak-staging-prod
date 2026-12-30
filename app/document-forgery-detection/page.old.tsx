@@ -74,8 +74,8 @@ export default function DocumentForgeryDetectionPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-6 border-t border-border/40">
             {[
               { label: "Latency", value: "< 300ms", desc: "Sub-second response" },
-              { label: "Accuracy", value: "99.8%", desc: "Computer vision AI engine" },
-              { label: "Uptime SLA", value: "99.99%", desc: "Bank-grade infrastructure" },
+              { label: "Method", value: "AI Review", desc: "Computer vision engine" },
+              { label: "Connection", value: "HTTPS", desc: "Encrypted in transit" },
               { label: "Forensics", value: "Multi-Layer", desc: "Pixel, font & EXIF audit" },
             ].map((metric, i) => (
               <div key={i} className="p-4 rounded-2xl bg-background/60 backdrop-blur-md border border-border/50 shadow-sm">
@@ -390,7 +390,7 @@ export default function DocumentForgeryDetectionPage() {
                   { feature: "Font Baseline Forensic", us: "Sub-pixel Alignment Check", manual: "Human Eyeball Only", scraper: "Text Extraction Only" },
                   { feature: "EXIF & Software Metadata", us: "Full Camera & Software Audit", manual: "Requires Expert Tools", scraper: "Ignored" },
                   { feature: "Bulk Processing Capacity", us: "Up to 50,000 / min", manual: "Slow / High Cost", scraper: "Limited Rate" },
-                  { feature: "Data Security & Privacy", us: "ISO 27001 / Encrypted", manual: "Manual Data Risk", scraper: "Unsecured" },
+                  { feature: "Data Security & Privacy", us: "Encrypted in Transit", manual: "Manual Data Risk", scraper: "Unsecured" },
                 ].map((row, i) => (
                   <tr key={i} className="hover:bg-muted/30 transition-colors">
                     <td className="p-4 font-semibold text-foreground">{row.feature}</td>
@@ -432,8 +432,8 @@ export default function DocumentForgeryDetectionPage() {
                 a: "The API analyzes pixel compression anomalies, localized blur patterns, color channel inconsistencies, and metadata signatures left by editing software like Photoshop, Canva, or MS Paint."
               },
               {
-                q: "What is the response latency and SLA?",
-                a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by enterprise redundant infrastructure."
+                q: "What is the response time and service level?",
+                a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume."
               },
               {
                 q: "What parameters are returned in the Forgery API output?",

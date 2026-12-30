@@ -90,7 +90,7 @@ export default function ExperianCreditBureauPage() {
                 "Experian Credit Score & Rank: Retrieve consumer credit score (300-900) and commercial credit risk ranks.",
                 "Active Trade Lines & Loan Breakdown: Access detailed active, closed, secured, and unsecured loan accounts.",
                 "DPD Delinquency Tracking: Detect 30/60/90+ DPD overdue flags, write-offs, and willful defaulter records.",
-                "Direct Experian Bureau Sync: Bank-grade integration with official Experian credit bureau registries."
+                "Direct Experian Bureau Sync: Integration with Experian credit bureau data."
               ].map((item, i) => (
                 <li key={i} className="flex items-start gap-3 text-foreground font-medium text-base">
                   <CheckCircle className="text-blue-500 w-5 h-5 flex-shrink-0 mt-0.5" />
@@ -306,7 +306,7 @@ export default function ExperianCreditBureauPage() {
                   </div>
 
                   <div className="md:border-l md:border-border/60 md:pl-8 flex flex-col justify-center shrink-0">
-                    <span className="text-xs font-semibold text-muted-foreground">Impact SLA</span>
+                    <span className="text-xs font-semibold text-muted-foreground">Impact</span>
                     <span className="text-xl font-extrabold text-blue-600 mt-0.5">{useCase.metrics}</span>
                   </div>
                 </div>
@@ -340,8 +340,8 @@ export default function ExperianCreditBureauPage() {
                   a: "Yes! Our API supports pulling individual consumer credit reports (300-900 score) as well as commercial business credit reports and CMR ranks."
                 },
                 {
-                  q: "What is the response latency and SLA?",
-                  a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by enterprise redundant infrastructure."
+                  q: "What is the response time and service level?",
+                  a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume."
                 },
                 {
                   q: "What parameters are returned in the Experian API output?",

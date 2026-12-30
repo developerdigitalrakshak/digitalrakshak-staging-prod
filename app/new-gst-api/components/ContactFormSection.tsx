@@ -1,5 +1,7 @@
 'use client'
 
+import { InquiryStatus } from '@/components/inquiry-status'
+import { useInquiryForm } from '@/hooks/use-inquiry-form'
 import React, { useState } from 'react'
 import {
   Mail,
@@ -19,25 +21,25 @@ export default function ContactFormSection() {
     email: '',
     phone: '',
     company: '',
-    volume: '10,000 - 50,000 / month',
+    volume: '5,000 - 25,000 / month',
     message: ''
   })
   const [submitted, setSubmitted] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const { sending, error, send } = useInquiryForm()
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setSubmitted(true)
-    setTimeout(() => {
-      setSubmitted(false)
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        company: '',
-        volume: '10,000 - 50,000 / month',
-        message: ''
-      })
-    }, 4000)
+    const sent = await send({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      company: formData.company,
+      subject: 'GST API sandbox and demo request',
+      details: { 'Estimated monthly API calls': formData.volume },
+      message: formData.message
+    })
+    if (sent) setSubmitted(true)
   }
 
   return (
@@ -54,14 +56,14 @@ export default function ContactFormSection() {
           <div className="lg:col-span-7 bg-white text-gray-900 rounded-3xl p-8 sm:p-10 shadow-[0_25px_60px_rgba(0,0,0,0.9)] relative">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold mb-4">
               <Sparkles className="w-3.5 h-3.5 text-purple-600" />
-              <span>INSTANT SANDBOX ACCESS</span>
+              <span>SANDBOX ACCESS</span>
             </div>
 
             <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-950 tracking-tight mb-2">
               Ready to Automate Your GST Verification?
             </h3>
             <p className="text-gray-600 text-sm mb-8 leading-relaxed">
-              Fill out the form below and our API solutions engineering team will provision your sandbox credentials within 15 minutes.
+              Fill out the form below and our API solutions engineering team will contact you about sandbox access.
             </p>
 
             {submitted ? (
@@ -69,7 +71,7 @@ export default function ContactFormSection() {
                 <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
                 <h4 className="text-xl font-bold text-emerald-900">Request Received!</h4>
                 <p className="text-sm text-emerald-700">
-                  Our developer relations team is generating your sandbox credentials. Check your inbox shortly.
+                  Our team has your details and will contact you about sandbox access.
                 </p>
               </div>
             ) : (
@@ -163,9 +165,12 @@ export default function ContactFormSection() {
                   />
                 </div>
 
+                <InquiryStatus sending={sending} error={error} />
+
                 <button
                   type="submit"
-                  className="w-full py-4 px-6 text-base font-bold text-white bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 hover:opacity-95 rounded-xl shadow-[0_10px_25px_rgba(124,58,237,0.35)] transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
+                  disabled={sending}
+                  className="disabled:opacity-60 w-full py-4 px-6 text-base font-bold text-white bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 hover:opacity-95 rounded-xl shadow-[0_10px_25px_rgba(124,58,237,0.35)] transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
                 >
                   <span>Request Sandbox &amp; Schedule Demo</span>
                   <ArrowRight className="w-4 h-4" />
@@ -181,7 +186,7 @@ export default function ContactFormSection() {
                 Talk Directly With Our Solutions Engineers
               </h4>
               <p className="text-gray-400 text-sm leading-relaxed">
-                Whether you need assistance with rate limits, custom SLA terms, or enterprise on-prem deployment, our team is available 24/7.
+                Whether you need assistance with rate limits, service terms, or enterprise on-prem deployment, our team is available 24/7.
               </p>
             </div>
 
@@ -222,11 +227,11 @@ export default function ContactFormSection() {
             <div className="grid grid-cols-2 gap-3 pt-4 border-t border-white/10">
               <div className="flex items-center gap-2 text-xs text-gray-300">
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>ISO 27001 Certified</span>
+                <span>Encrypted in Transit</span>
               </div>
               <div className="flex items-center gap-2 text-xs text-gray-300">
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>SOC-2 Type II</span>
+                <span>Role-Based Access</span>
               </div>
               <div className="flex items-center gap-2 text-xs text-gray-300">
                 <Clock className="w-4 h-4 text-cyan-400 shrink-0" />
@@ -234,7 +239,7 @@ export default function ContactFormSection() {
               </div>
               <div className="flex items-center gap-2 text-xs text-gray-300">
                 <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0" />
-                <span>99.99% SLA Uptime</span>
+                <span>Encrypted in Transit</span>
               </div>
             </div>
 

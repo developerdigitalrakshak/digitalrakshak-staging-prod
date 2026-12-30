@@ -2,10 +2,10 @@ import Link from 'next/link'
 import Image from 'next/image'
 
 const stats = [
-  { value: '13+', label: 'Years Experience' },
-  { value: '500+', label: 'Projects Delivered' },
-  { value: '98%', label: 'Client Retention' },
-  { value: '150+', label: 'Tech Experts' },
+  { value: 'Weekly', label: 'Progress Reports' },
+  { value: 'Agile', label: 'Short Sprints' },
+  { value: 'Flexible', label: 'Fixed Price or T&M' },
+  { value: 'Yours', label: 'Source Code and IP' },
 ]
 
 export default function HeroSection() {
@@ -149,8 +149,8 @@ export default function HeroSection() {
                   </svg>
                 </div>
                 <div>
-                  <div className="font-display font-bold text-sm text-gray-900">99.9%</div>
-                  <div className="text-gray-500 text-xs">Uptime SLA</div>
+                  <div className="font-display font-bold text-sm text-gray-900">HTTPS</div>
+                  <div className="text-gray-500 text-xs">Encrypted</div>
                 </div>
               </div>
 
@@ -161,7 +161,7 @@ export default function HeroSection() {
                   </svg>
                 </div>
                 <div>
-                  <div className="font-display font-bold text-sm text-gray-900">10x Faster</div>
+                  <div className="font-display font-bold text-sm text-gray-900">Tuned</div>
                   <div className="text-gray-500 text-xs">Performance</div>
                 </div>
               </div>

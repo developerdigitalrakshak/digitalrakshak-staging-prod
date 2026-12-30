@@ -75,8 +75,8 @@ export default function IFSCCheckPage() {
             <div className="bg-background/80 backdrop-blur-xl rounded-[23px] p-6 md:p-8 grid grid-cols-2 md:grid-cols-4 gap-6">
               {[
                 { stat: "< 300ms", label: "Response Latency", badge: "Sub-Second", icon: Clock, color: "from-blue-500 to-cyan-500" },
-                { stat: "100%", label: "RBI Master Sync", badge: "Live Sync", icon: Database, color: "from-green-500 to-emerald-500" },
-                { stat: "99.99%", label: "Uptime SLA", badge: "Bank-Grade", icon: ShieldCheck, color: "from-purple-500 to-indigo-500" },
+                { stat: "Live", label: "RBI Master Sync", badge: "Live Sync", icon: Database, color: "from-green-500 to-emerald-500" },
+                { stat: "HTTPS", label: "Encrypted in Transit", badge: "Security", icon: ShieldCheck, color: "from-purple-500 to-indigo-500" },
                 { stat: "150,000+", label: "Branches Covered", badge: "PAN-India", icon: Building2, color: "from-amber-500 to-rose-500" },
               ].map((item, idx) => (
                 <div key={idx} className="flex flex-col items-center text-center group">
@@ -343,15 +343,15 @@ export default function IFSCCheckPage() {
                 title: "Fintech & Instant Payout Platforms",
                 desc: "Pre-validate vendor and merchant bank IFSC details before triggering automated IMPS or NEFT payouts to eliminate payment bounces and gateway retry costs.",
                 icon: CreditCard,
-                metrics: "Zero Payout Bounces",
+                metrics: "Payout Account Check",
                 tag: "Payout Automation",
                 points: ["Vendor bank account pre-validation", "Instant IMPS readiness check", "Reduced payment retry costs"]
               },
               {
                 title: "Payroll & HR Management Systems",
-                desc: "Validate employee salary account IFSC codes during onboarding to guarantee smooth monthly salary disbursements without transaction failures.",
+                desc: "Validate employee salary account IFSC codes during onboarding to support smooth monthly salary disbursements without transaction failures.",
                 icon: Users,
-                metrics: "100% On-Time Salary",
+                metrics: "Salary Account Check",
                 tag: "Payroll Intelligence",
                 points: ["Employee bank account onboarding", "MICR & IFSC cross-check", "Disbursement success audit"]
               },
@@ -402,7 +402,7 @@ export default function IFSCCheckPage() {
                   </div>
 
                   <div className="md:border-l md:border-border/60 md:pl-8 flex flex-col justify-center shrink-0">
-                    <span className="text-xs font-semibold text-muted-foreground">Impact SLA</span>
+                    <span className="text-xs font-semibold text-muted-foreground">Impact</span>
                     <span className="text-xl font-extrabold text-blue-600 mt-0.5">{useCase.metrics}</span>
                   </div>
                 </div>
@@ -439,8 +439,8 @@ export default function IFSCCheckPage() {
                 a: "Yes! Our API database covers over 150,000+ public, private, regional rural (RRB), and cooperative bank branches across India."
               },
               {
-                q: "What is the response latency and SLA?",
-                a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by enterprise redundant infrastructure."
+                q: "What is the response time and service level?",
+                a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume."
               },
               {
                 q: "What parameters are returned in the IFSC API output?",

@@ -134,9 +134,9 @@ export default function GSTINVerifyPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-6 border-t border-border/40">
             {[
               { label: "Latency", value: "< 300ms", desc: "Sub-second response" },
-              { label: "Uptime SLA", value: "99.99%", desc: "Bank-grade infrastructure" },
+              { label: "Connection", value: "HTTPS", desc: "Encrypted in transit" },
               { label: "Data Source", value: "Real-time GSTN", desc: "Direct Govt tax portal sync" },
-              { label: "Compliance", value: "100% Audit Ready", desc: "GSTR-1 & 3B verification" },
+              { label: "Compliance", value: "Return Status", desc: "GSTR-1 & 3B filings" },
             ].map((metric, i) => (
               <div key={i} className="p-4 rounded-2xl bg-background/60 backdrop-blur-md border border-border/50 shadow-sm">
                 <div className="text-2xl md:text-3xl font-extrabold text-blue-600">{metric.value}</div>
@@ -168,7 +168,7 @@ export default function GSTINVerifyPage() {
             <ul className="space-y-4 mb-6">
               {[
                 "Prevent Fraudulent Invoices: Detect fake GST numbers & bogus billing entities before payout.",
-                "Ensure Input Tax Credit (ITC): Confirm vendor GSTR-1 and GSTR-3B filings to guarantee ITC eligibility.",
+                "Ensure Input Tax Credit (ITC): Confirm vendor GSTR-1 and GSTR-3B filings to check ITC eligibility.",
                 "Real-Time Taxpayer Profiling: Fetch legal name, trade name, state jurisdiction, and business type.",
                 "Streamline Merchant Onboarding: Automate B2B partner registration in sub-seconds."
               ].map((item, i) => (
@@ -207,7 +207,7 @@ export default function GSTINVerifyPage() {
                 border: "border-green-500/20"
               },
               {
-                title: "Audit Readiness & SLA",
+                title: "Audit Readiness & Support",
                 desc: "Maintain complete digital compliance trails for tax audits with sub-second API speeds.",
                 icon: Zap,
                 color: "text-amber-500",
@@ -523,8 +523,8 @@ export default function GSTINVerifyPage() {
                   { feature: "Live GSTN Govt Sync", us: "Direct Real-time Sync", manual: "Manual Captcha", scraper: "Cached / Fragile" },
                   { feature: "GSTR Filing Status", us: "Complete GSTR-1 & 3B", manual: "Limited View", scraper: "Unreliable" },
                   { feature: "Bulk Processing", us: "Up to 50,000 / min", manual: "1 by 1 Manual", scraper: "Blocked easily" },
-                  { feature: "Enterprise SLA Uptime", us: "99.99% Guaranteed", manual: "N/A", scraper: "Frequent downtime" },
-                  { feature: "Data Encryption & Security", us: "AES-256 / ISO 27001", manual: "No Audit Trail", scraper: "Unsecured" },
+                  { feature: "API Availability", us: "On-Demand API Access", manual: "N/A", scraper: "Frequent downtime" },
+                  { feature: "Data Encryption & Security", us: "Encrypted in Transit", manual: "No Audit Trail", scraper: "Unsecured" },
                 ].map((row, i) => (
                   <tr key={i} className="hover:bg-muted/30 transition-colors">
                     <td className="p-4 font-semibold text-foreground">{row.feature}</td>
@@ -570,8 +570,8 @@ export default function GSTINVerifyPage() {
                 a: "The response includes taxpayer legal name, trade name, active/suspended status, taxpayer category, business constitution, principal registered address, state tax jurisdiction, business activities, and past GSTR filing history."
               },
               {
-                q: "What is the SLA and uptime of DigitalRakshak GST API?",
-                a: "DigitalRakshak guarantees 99.99% uptime with sub-300ms API response latency, backed by enterprise SLA agreements and 24/7 dedicated technical support."
+                q: "What is the service level of DigitalRakshak GST API?",
+                a: "DigitalRakshak is built for fast, automated checks. Ask our team about current performance, support hours and service levels for your volume."
               },
               {
                 q: "How do I integrate the GST Verification API?",

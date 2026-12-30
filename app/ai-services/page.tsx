@@ -1,8 +1,5 @@
 import Banner from '@/components/ai-services/Banner'
 import BenefitsSection from '@/components/ai-services/BenefitsSection'
-import CaseStudiesSection from '@/components/ai-services/CaseStudiesSection'
-import ClientReview from '@/components/ai-services/ClientReview'
-import ClientReviewSuccessRate from '@/components/ai-services/ClientReviewSuccessRate'
 import CTASection from '@/components/ai-services/CTASection'
 import Services from '@/components/ai-services/Services'
 import OverviewSection from '@/components/ai-services/OverviewSection'
@@ -16,13 +13,10 @@ const page = () => {
         <>
             <Banner />
             <OverviewSection />
-            <ClientReview />
-            <ClientReviewSuccessRate />
             <Services />
             <DifferentiateSection />
             <SectorsWeServeSection />
             <BenefitsSection />
-            <CaseStudiesSection />
             <ContactUsSection />
             <CTASection />
         </>

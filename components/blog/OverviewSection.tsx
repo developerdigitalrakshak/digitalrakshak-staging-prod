@@ -60,7 +60,7 @@ export default function OverviewSection() {
                 
                 <h3 className="text-xl font-bold font-display mb-2">Our Writing Standard</h3>
                 <p className="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6">
-                  Each article undergoes thorough technical review by our engineering and legal teams to guarantee accuracy, code safety, and compliant system architecture patterns.
+                  Each article undergoes thorough technical review by our engineering and legal teams to check accuracy, code safety, and system architecture patterns.
                 </p>
               </div>
 
@@ -87,8 +87,8 @@ export default function OverviewSection() {
                   <span className="text-lg">📈</span>
                 </div>
                 <div>
-                  <div className="font-bold text-gray-900 text-sm">5,000+ Readers</div>
-                  <div className="text-[10px] text-gray-400 font-medium">Active Subscribers</div>
+                  <div className="font-bold text-gray-900 text-sm">For Practitioners</div>
+                  <div className="text-[10px] text-gray-400 font-medium">Written for daily work</div>
                 </div>
               </div>
             </div>

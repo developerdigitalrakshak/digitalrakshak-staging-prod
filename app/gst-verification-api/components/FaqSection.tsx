@@ -18,8 +18,8 @@ export default function FaqSection() {
       a: 'Public GSTIN verification validates real-time active registration status, legal/trade business names, state code, and constitution without requiring customer OTPs. Consent-based verification uses OTP authorization to pull confidential tax compliance records, 24+ months of GSTR-1 and GSTR-3B filings, turnover brackets, and ITC reconciliation data for deep financial auditing.'
     },
     {
-      q: 'How fast is the API response time and what is the uptime SLA?',
-      a: 'Our API delivers sub-150ms roundtrip response times (average ~118ms) backed by a 99.99% enterprise uptime SLA. We maintain redundant connections across multiple GST Suvidha Provider (GSP) nodes with automatic failover to prevent downtime during peak government portal traffic.'
+      q: 'How fast is the API response time and what is the service level?',
+      a: 'Most lookups return in a short time, but the speed also depends on the GST source, especially during peak filing periods. Ask our team about current performance and service levels for your volume.'
     },
     {
       q: 'Can our finance team verify GSTIN records in bulk?',
@@ -27,7 +27,7 @@ export default function FaqSection() {
     },
     {
       q: 'Is DigitalRakshak compliant with data privacy and security standards?',
-      a: 'Yes, completely. DigitalRakshak is ISO 27001 and SOC-2 Type II certified. All API communications are secured with bank-grade 256-bit TLS encryption. No sensitive payload data is stored unnecessarily, ensuring complete compliance with the Digital Personal Data Protection Act (DPDPA).'
+      a: 'API traffic is encrypted in transit with TLS, access to results is limited by role, and checks are designed around consent. Our privacy policy explains what is collected and how to ask about your data. Contact our team if you need security documents for your own review.'
     },
     {
       q: 'Which ERPs and software frameworks are supported?',

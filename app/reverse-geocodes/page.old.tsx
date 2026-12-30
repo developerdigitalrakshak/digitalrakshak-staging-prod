@@ -199,7 +199,7 @@ export default function ReverseGeoCodePage() {
           </div>
           <h2 className="text-3xl md:text-4xl font-bold mb-6 text-foreground">Save Massive Operational Costs</h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Run a digital Reverse Geo-Code check first. It ensures that if you do need to dispatch a field executive for a physical verification later, you are sending them to a 100% verified, reachable physical location.
+            Run a digital Reverse Geo-Code check first. It ensures that if you do need to dispatch a field executive for a physical verification later, you are sending them to a location that was checked first.
           </p>
           <div className="mt-8">
             <p className="text-lg font-semibold text-foreground">

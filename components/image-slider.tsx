@@ -39,7 +39,7 @@ const slides: Slide[] = [
     //   title: "Advanced VAPT Services",
     //   subtitle: "Comprehensive Security Testing",
     //   description:
-    //     "From web applications to mobile apps and network infrastructure - our certified experts identify vulnerabilities before attackers do. OWASP-compliant testing methodologies.",
+    //     "From web applications to mobile apps and network infrastructure - our experts identify vulnerabilities before attackers do. OWASP-compliant testing methodologies.",
     //   image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&auto=format&fit=crop",
     //   imageAlt: "Security testing laboratory with multiple screens showing vulnerability assessments",
     //   ctaText: "Schedule VAPT Assessment",
@@ -150,24 +150,6 @@ export default function ImageSlider() {
                                             </Button>
                                         )}
                                     </div>
-
-                                    {/* Statistics - only show on first slide */}
-                                    {index === 0 && (
-                                        <div className="flex items-center gap-8 pt-4">
-                                            <div className="text-center">
-                                                <div className="text-2xl font-bold">1000+</div>
-                                                <div className="text-sm text-gray-400">Security Assessments</div>
-                                            </div>
-                                            <div className="text-center">
-                                                <div className="text-2xl font-bold">10+</div>
-                                                <div className="text-sm text-gray-400">Years Experience</div>
-                                            </div>
-                                            <div className="text-center">
-                                                <div className="text-2xl font-bold">99%</div>
-                                                <div className="text-sm text-gray-400">Client Satisfaction</div>
-                                            </div>
-                                        </div>
-                                    )}
                                 </div>
 
                                 {/* Image */}

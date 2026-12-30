@@ -1,4 +1,6 @@
 "use client";
+import { InquiryStatus } from "@/components/inquiry-status";
+import { useInquiryForm } from "@/hooks/use-inquiry-form";
 import { useState } from "react";
 import { BadgeCheck } from "lucide-react";
 import { openGlobalRegisterModal } from "@/components/register-modal-provider"
@@ -491,7 +493,7 @@ function HowItWorksSection() {
             <div>a. Borrower and taxpayer consent authentication</div>
             <div>b. Automated OTP generation and verification</div>
             <div>c. End-to-end encrypted audit trails</div>
-            <div>d. ISO 27001 & SOC-2 compliant data protection</div>
+            <div>d. Encrypted connections and role-based access</div>
           </div>
         </div>
       ),
@@ -856,7 +858,23 @@ function FAQSection() {
   );
 }
 
+const CTA_FIELDS = [
+  { field: "name", type: "text", label: "Enter your name", autoComplete: "name" },
+  { field: "email", type: "email", label: "Enter your work email", autoComplete: "email" },
+  { field: "phone", type: "tel", label: "Enter your phone number", autoComplete: "tel" },
+  { field: "company", type: "text", label: "Enter your company name", autoComplete: "organization" },
+] as const;
+
 function CTASection() {
+  const [fields, setFields] = useState({ name: "", email: "", phone: "", company: "" });
+  const [submitted, setSubmitted] = useState(false);
+  const { sending, error, send } = useInquiryForm();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (await send({ ...fields, subject: "GST verification API inquiry" })) setSubmitted(true);
+  };
+
   return (
     <section id="contact" className="relative py-12 sm:py-16 px-[5%] lg:px-[6%]">
       <div className="max-w-[1400px] mx-auto">
@@ -871,19 +889,36 @@ function CTASection() {
               integration for GST-related workflows, we can discuss your
               business requirements.
             </p>
-            <input
-              type="email"
-              placeholder="Enter your work email"
-              className="bg-[#f6f6f6] text-[#7a7979] text-[15px] sm:text-[16px] lg:text-[18px] font-normal rounded-[18px] px-4 py-3.5 sm:py-4 outline-none w-full max-w-md"
-            />
-            <input
-              type="text"
-              placeholder="Enter your company name"
-              className="bg-[#f6f6f6] text-[#7a7979] text-[15px] sm:text-[16px] lg:text-[18px] font-normal rounded-[18px] px-4 py-3.5 sm:py-4 outline-none w-full max-w-md"
-            />
-            <button className="bg-[#7a7979] text-white text-[18px] sm:text-[20px] lg:text-[24px] font-normal rounded-[18px] px-8 py-3.5 sm:py-4 w-full max-w-md hover:bg-[#666] transition-colors">
-              Get Started
-            </button>
+            {submitted ? (
+              <p role="status" className="text-[#2d2e2e] text-[17px] lg:text-[20px] font-medium max-w-md">
+                Thank you. We have received your details and will get back to you shortly.
+              </p>
+            ) : (
+              <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+                {CTA_FIELDS.map(({ field, type, label, autoComplete }) => (
+                  <input
+                    key={field}
+                    type={type}
+                    required
+                    maxLength={field === "phone" ? 50 : 255}
+                    autoComplete={autoComplete}
+                    value={fields[field]}
+                    onChange={(e) => setFields({ ...fields, [field]: e.target.value })}
+                    placeholder={label}
+                    aria-label={label}
+                    className="bg-[#f6f6f6] text-[#2d2e2e] placeholder-[#7a7979] text-[15px] sm:text-[16px] lg:text-[18px] font-normal rounded-[18px] px-4 py-3.5 sm:py-4 outline-none w-full max-w-md focus:ring-2 focus:ring-[#0084ff]/50"
+                  />
+                ))}
+                <InquiryStatus sending={sending} error={error} />
+                <button
+                  type="submit"
+                  disabled={sending}
+                  className="disabled:opacity-60 bg-[#7a7979] text-white text-[18px] sm:text-[20px] lg:text-[24px] font-normal rounded-[18px] px-8 py-3.5 sm:py-4 w-full max-w-md hover:bg-[#666] transition-colors"
+                >
+                  Get Started
+                </button>
+              </form>
+            )}
           </div>
           {/* Right image */}
           <div className="hidden md:block">

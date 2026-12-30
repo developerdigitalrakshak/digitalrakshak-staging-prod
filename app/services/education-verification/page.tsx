@@ -25,8 +25,8 @@ export default function EducationVerificationPage() {
                                 Instantly
                             </h1>
                             <p className="text-xl text-emerald-100 mb-8 leading-relaxed">
-                                Authenticate degrees, certificates, and academic qualifications from 10,000+ institutions worldwide with
-                                99.9% accuracy.
+                                Authenticate degrees, certificates, and academic qualifications with the issuing institution,
+                                checked against the source.
                             </p>
                             <div className="flex flex-col sm:flex-row gap-4 mb-8">
                                 <Button
@@ -47,11 +47,11 @@ export default function EducationVerificationPage() {
                             <div className="flex items-center gap-6 text-sm text-emerald-200">
                                 <div className="flex items-center gap-2">
                                     <CheckCircle className="h-4 w-4 text-green-400" />
-                                    <span>99.9% Accuracy</span>
+                                    <span>Source-Checked</span>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <CheckCircle className="h-4 w-4 text-green-400" />
-                                    <span>10,000+ Institutions</span>
+                                    <span>Institution Records</span>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <CheckCircle className="h-4 w-4 text-green-400" />
@@ -90,18 +90,12 @@ export default function EducationVerificationPage() {
             <section className="py-12 bg-white border-b">
                 <div className="container mx-auto px-4">
                     <div className="text-center mb-8">
-                        <p className="text-gray-600 font-medium">Trusted by leading educational institutions and employers</p>
+                        <p className="text-gray-600 font-medium">Built for teams in</p>
                     </div>
                     <div className="grid grid-cols-3 md:grid-cols-6 gap-8 items-center">
-                        {["Harvard", "MIT", "Stanford", "Oxford", "Cambridge", "IIT"].map((institution) => (
-                            <div key={institution} className="text-center opacity-60 hover:opacity-100 transition-opacity">
-                                <Image
-                                    src={`/enerate an image based on the text provided in the query parameters.png?height=40&width=120&text=${institution}`}
-                                    alt={`${institution} logo`}
-                                    width={120}
-                                    height={40}
-                                    className="mx-auto grayscale hover:grayscale-0 transition-all"
-                                />
+                        {["Universities", "Colleges", "Employers", "Staffing", "Healthcare", "Technology"].map((sector) => (
+                            <div key={sector} className="text-center">
+                                <span className="text-lg font-semibold text-gray-600">{sector}</span>
                             </div>
                         ))}
                     </div>
@@ -127,15 +121,15 @@ export default function EducationVerificationPage() {
                             <div className="bg-gradient-to-br from-emerald-500 to-teal-500 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4">
                                 <Zap className="h-10 w-10 text-white" />
                             </div>
-                            <div className="text-3xl font-bold text-gray-900 mb-2">99.9%</div>
-                            <div className="text-gray-600">Verification Accuracy</div>
+                            <div className="text-3xl font-bold text-gray-900 mb-2">Direct</div>
+                            <div className="text-gray-600">Source Verification</div>
                         </div>
                         <div className="text-center">
                             <div className="bg-gradient-to-br from-blue-500 to-cyan-500 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4">
                                 <Globe className="h-10 w-10 text-white" />
                             </div>
-                            <div className="text-3xl font-bold text-gray-900 mb-2">10,000+</div>
-                            <div className="text-gray-600">Institutions Connected</div>
+                            <div className="text-3xl font-bold text-gray-900 mb-2">Institution</div>
+                            <div className="text-gray-600">Record Checks</div>
                         </div>
                         <div className="text-center">
                             <div className="bg-gradient-to-br from-purple-500 to-pink-500 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4">
@@ -148,8 +142,8 @@ export default function EducationVerificationPage() {
                             <div className="bg-gradient-to-br from-orange-500 to-red-500 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4">
                                 <BookOpen className="h-10 w-10 text-white" />
                             </div>
-                            <div className="text-3xl font-bold text-gray-900 mb-2">50M+</div>
-                            <div className="text-gray-600">Credentials Verified</div>
+                            <div className="text-3xl font-bold text-gray-900 mb-2">Degrees</div>
+                            <div className="text-gray-600">and Certificates</div>
                         </div>
                     </div>
                 </div>
@@ -162,11 +156,11 @@ export default function EducationVerificationPage() {
                         <div>
                             <Badge className="bg-purple-100 text-purple-800 mb-4">OUR ADVANCED SYSTEM</Badge>
                             <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-6">
-                                Direct Institution Verification with Blockchain Security
+                                Verification with the Issuing Institution
                             </h2>
                             <p className="text-lg text-gray-600 mb-8">
                                 Our proprietary system connects directly with educational institutions, government databases, and
-                                accreditation bodies to provide authentic verification with blockchain-secured records.
+                                accreditation bodies to provide clear verification with a recorded result.
                             </p>
                             <div className="space-y-4">
                                 <div className="flex items-start gap-3">
@@ -179,15 +173,15 @@ export default function EducationVerificationPage() {
                                 <div className="flex items-start gap-3">
                                     <CheckCircle className="h-6 w-6 text-green-500 mt-1 flex-shrink-0" />
                                     <div>
-                                        <h4 className="font-semibold text-gray-900">Blockchain Security</h4>
-                                        <p className="text-gray-600">Tamper-proof verification records</p>
+                                        <h4 className="font-semibold text-gray-900">Recorded Results</h4>
+                                        <p className="text-gray-600">Each check keeps its source and outcome</p>
                                     </div>
                                 </div>
                                 <div className="flex items-start gap-3">
                                     <CheckCircle className="h-6 w-6 text-green-500 mt-1 flex-shrink-0" />
                                     <div>
                                         <h4 className="font-semibold text-gray-900">Global Coverage</h4>
-                                        <p className="text-gray-600">Institutions from 195+ countries</p>
+                                        <p className="text-gray-600">Coverage confirmed for each country</p>
                                     </div>
                                 </div>
                             </div>
@@ -245,16 +239,6 @@ export default function EducationVerificationPage() {
                                 against various types of fraudulent activities including fake degrees, diploma mills, and forged
                                 certificates.
                             </p>
-                            <div className="grid grid-cols-2 gap-6">
-                                <div className="text-center p-6 bg-white rounded-2xl shadow-lg">
-                                    <div className="text-3xl font-bold text-red-600 mb-2">95%</div>
-                                    <div className="text-gray-600">Fraud Detection Rate</div>
-                                </div>
-                                <div className="text-center p-6 bg-white rounded-2xl shadow-lg">
-                                    <div className="text-3xl font-bold text-green-600 mb-2">0.1%</div>
-                                    <div className="text-gray-600">False Positive Rate</div>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -269,7 +253,7 @@ export default function EducationVerificationPage() {
                         </Badge>
                         <h2 className="text-3xl lg:text-4xl font-bold mb-4">Connect to Educational Institutions Worldwide!</h2>
                         <p className="text-xl text-emerald-100 max-w-3xl mx-auto">
-                            Access verification from universities, colleges, and educational institutions across 195+ countries in
+                            Access verification from universities, colleges, and educational institutions in India and abroad in
                             real-time!
                         </p>
                     </div>
@@ -287,88 +271,36 @@ export default function EducationVerificationPage() {
                 </div>
             </section>
 
-            {/* Customer Stories Section */}
-            <section className="py-20">
+            {/* Use Cases Section */}
+            <section className="py-20 bg-white">
                 <div className="container mx-auto px-4">
                     <div className="text-center mb-16">
-                        <Badge className="bg-green-100 text-green-800 mb-4">CUSTOMER STORIES</Badge>
-                        <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-                            Learn How We Help Organizations Hire Better!
-                        </h2>
+                        <Badge className="bg-green-100 text-green-800 mb-4">USE CASES</Badge>
+                        <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Where Teams Use This Check</h2>
                     </div>
                     <div className="grid md:grid-cols-3 gap-8">
                         <Card className="hover:shadow-xl transition-shadow">
                             <CardHeader>
-                                <div className="flex items-center gap-4 mb-4">
-                                    <Image
-                                        src="/placeholder.svg?height=60&width=120&text=TCS"
-                                        alt="TCS logo"
-                                        width={120}
-                                        height={60}
-                                        className="rounded-lg"
-                                    />
-                                </div>
-                                <CardTitle className="text-xl">TCS</CardTitle>
+                                <CardTitle className="text-xl">Campus and graduate hiring</CardTitle>
                             </CardHeader>
                             <CardContent>
-                                <p className="text-gray-600 mb-4">
-                                    "Reduced hiring fraud by 85% and improved candidate quality significantly with DigitalRakshak's
-                                    education verification."
-                                </p>
-                                <div className="flex items-center gap-1">
-                                    {[...Array(5)].map((_, i) => (
-                                        <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                                    ))}
-                                </div>
+                                <p className="text-gray-600">Check degrees and marksheets before an offer is confirmed.</p>
                             </CardContent>
                         </Card>
                         <Card className="hover:shadow-xl transition-shadow">
                             <CardHeader>
-                                <div className="flex items-center gap-4 mb-4">
-                                    <Image
-                                        src="/placeholder.svg?height=60&width=120&text=Infosys"
-                                        alt="Infosys logo"
-                                        width={120}
-                                        height={60}
-                                        className="rounded-lg"
-                                    />
-                                </div>
-                                <CardTitle className="text-xl">Infosys</CardTitle>
+                                <CardTitle className="text-xl">Regulated professions</CardTitle>
                             </CardHeader>
                             <CardContent>
-                                <p className="text-gray-600 mb-4">
-                                    "Streamlined our global hiring process by verifying 100,000+ candidates across 50+ countries
-                                    efficiently."
-                                </p>
-                                <div className="flex items-center gap-1">
-                                    {[...Array(5)].map((_, i) => (
-                                        <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                                    ))}
-                                </div>
+                                <p className="text-gray-600">Review professional qualifications with the body that issued them.</p>
                             </CardContent>
                         </Card>
                         <Card className="hover:shadow-xl transition-shadow">
                             <CardHeader>
-                                <div className="flex items-center gap-4 mb-4">
-                                    <Image
-                                        src="/placeholder.svg?height=60&width=120&text=Wipro"
-                                        alt="Wipro logo"
-                                        width={120}
-                                        height={60}
-                                        className="rounded-lg"
-                                    />
-                                </div>
-                                <CardTitle className="text-xl">Wipro</CardTitle>
+                                <CardTitle className="text-xl">Universities and colleges</CardTitle>
                             </CardHeader>
                             <CardContent>
-                                <p className="text-gray-600 mb-4">
-                                    "Cut verification time from weeks to hours while maintaining 99.9% accuracy in credential validation."
-                                </p>
-                                <div className="flex items-center gap-1">
-                                    {[...Array(5)].map((_, i) => (
-                                        <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                                    ))}
-                                </div>
+                                <p className="text-gray-600">Check earlier qualifications before a student is admitted.</p>
                             </CardContent>
                         </Card>
                     </div>
@@ -389,8 +321,8 @@ export default function EducationVerificationPage() {
                             </CardHeader>
                             <CardContent>
                                 <p className="text-gray-600">
-                                    We have direct connections with 10,000+ educational institutions worldwide and work with government
-                                    databases and accreditation bodies for authentic verification.
+                                    We contact the issuing institution or its published records, and use official databases
+                                    where they are available. Time and coverage depend on the country.
                                 </p>
                             </CardContent>
                         </Card>
@@ -440,11 +372,11 @@ export default function EducationVerificationPage() {
                     <div className="flex items-center justify-center gap-8 mt-8 text-sm text-emerald-200">
                         <div className="flex items-center gap-2">
                             <CheckCircle className="h-4 w-4" />
-                            <span>10,000+ Institutions</span>
+                            <span>Institution Records</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <CheckCircle className="h-4 w-4" />
-                            <span>99.9% Accuracy</span>
+                            <span>Source-Checked</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <CheckCircle className="h-4 w-4" />

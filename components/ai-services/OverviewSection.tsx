@@ -55,8 +55,8 @@ export default function OverviewSection() {
                   <span className="text-2xl">🚀</span>
                 </div>
                 <div>
-                  <div className="font-bold text-gray-900 text-lg">10x</div>
-                  <div className="text-sm text-gray-500 font-medium">Faster Delivery</div>
+                  <div className="font-bold text-gray-900 text-lg">AI</div>
+                  <div className="text-sm text-gray-500 font-medium">Assisted Delivery</div>
                 </div>
               </div>
             </div>

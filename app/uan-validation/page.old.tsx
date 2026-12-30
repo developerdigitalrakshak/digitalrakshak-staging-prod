@@ -164,7 +164,7 @@ export default function UANVerificationPage() {
               <tbody className="divide-y divide-border">
                 {[
                   { feature: "Turnaround Time", traditional: "5 to 7 business days", digital: "Near-Instant / Seconds", digitalHighlight: true },
-                  { feature: "Data Accuracy", traditional: "Subject to fake reference bias", digital: "100% Tamper-proof government source data", digitalHighlight: true },
+                  { feature: "Data Accuracy", traditional: "Subject to fake reference bias", digital: "Read from the official record", digitalHighlight: true },
                   { feature: "Candidate Experience", traditional: "Chasing ex-bosses for emails", digital: "1-click secure authorization", digitalHighlight: true },
                   { feature: "Risk Mitigation", traditional: "High chance of missing moonlighting", digital: "Complete view of overlapping employment", digitalHighlight: true },
                   //   { feature: "Cost per Verification", traditional: "High operational costs", digital: "Cost-effective automated solution", digitalHighlight: false },
@@ -190,7 +190,7 @@ export default function UANVerificationPage() {
         <div className="max-w-6xl mx-auto relative z-10">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-4 text-foreground">Enterprise-Grade Security & Features</h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">DigitalRakshak uses bank-level encryption and is fully compliant with data privacy mandates</p>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">DigitalRakshak uses encrypted connections and asks for consent before a check</p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             <Card className="relative overflow-hidden p-8 border border-border/50 hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-500 group bg-background/50 backdrop-blur-sm">
@@ -198,8 +198,8 @@ export default function UANVerificationPage() {
               <div className="w-14 h-14 rounded-2xl bg-blue-500/10 flex items-center justify-center mb-6 group-hover:-translate-y-1 transition-transform">
                 <Lock className="w-7 h-7 text-blue-500" />
               </div>
-              <h3 className="text-2xl font-bold mb-3 text-foreground">256-Bit Encryption</h3>
-              <p className="text-muted-foreground">Your candidate data is always safe, encrypted, and accessible only to authorized stakeholders.</p>
+              <h3 className="text-2xl font-bold mb-3 text-foreground">Encrypted Connections</h3>
+              <p className="text-muted-foreground">Your candidate data is encrypted in transit and accessible only to authorized people.</p>
             </Card>
 
             <Card className="relative overflow-hidden p-8 border border-border/50 hover:shadow-2xl hover:shadow-green-500/10 transition-all duration-500 group bg-background/50 backdrop-blur-sm">
@@ -207,8 +207,8 @@ export default function UANVerificationPage() {
               <div className="w-14 h-14 rounded-2xl bg-green-500/10 flex items-center justify-center mb-6 group-hover:-translate-y-1 transition-transform">
                 <Scale className="w-7 h-7 text-green-500" />
               </div>
-              <h3 className="text-2xl font-bold mb-3 text-foreground">Fully Compliant</h3>
-              <p className="text-muted-foreground">Adheres to national data localization and privacy mandates. No credentials are ever stored.</p>
+              <h3 className="text-2xl font-bold mb-3 text-foreground">Data Privacy</h3>
+              <p className="text-muted-foreground">Candidate details are used only for the check they agreed to.</p>
             </Card>
 
             <Card className="relative overflow-hidden p-8 border border-border/50 hover:shadow-2xl hover:shadow-purple-500/10 transition-all duration-500 group bg-background/50 backdrop-blur-sm">
@@ -261,7 +261,7 @@ export default function UANVerificationPage() {
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-6 text-white">Who Benefits from UAN Verification?</h2>
-            <p className="text-slate-300 text-xl max-w-2xl mx-auto">Trusted by HR teams and recruiters across industries</p>
+            <p className="text-slate-300 text-xl max-w-2xl mx-auto">For HR teams and recruiters across industries</p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {[
@@ -305,7 +305,7 @@ export default function UANVerificationPage() {
             {[
               {
                 q: "Is my UAN data safe with DigitalRakshak?",
-                a: "Absolutely. Safety is our top priority. DigitalRakshak utilizes enterprise-grade 256-bit encryption to protect all candidate information. We never store your credentials, and your data is processed through highly secure, encrypted channels."
+                a: "Absolutely. Safety is our top priority. DigitalRakshak sends all candidate information over encrypted connections, and only people whose role needs it can open the results."
               },
               {
                 q: "Does DigitalRakshak check my UAN without my permission?",

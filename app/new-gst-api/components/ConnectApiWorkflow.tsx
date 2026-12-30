@@ -143,12 +143,12 @@ print(response.json())`
               <div className="flex items-center gap-3">
                 <Shield className="w-5 h-5 text-emerald-400" />
                 <div>
-                  <div className="text-xs font-bold text-white">ISO 27001 & SOC-2 Certified</div>
-                  <div className="text-[11px] text-gray-400">256-Bit TLS End-to-End Encryption</div>
+                  <div className="text-xs font-bold text-white">Encrypted & Access Controlled</div>
+                  <div className="text-[11px] text-gray-400">TLS encryption in transit</div>
                 </div>
               </div>
               <span className="text-[11px] font-mono text-emerald-400 font-bold bg-emerald-950/80 px-2.5 py-1 rounded border border-emerald-500/30">
-                100% SECURE
+                TLS
               </span>
             </div>
           </div>

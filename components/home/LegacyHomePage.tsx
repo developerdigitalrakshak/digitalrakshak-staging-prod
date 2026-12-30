@@ -33,7 +33,7 @@ export default function HomePage() {
             accentColor: "blue",
             review: "DigitalRakshak delivered way more than what was expected. Their KYC verification suite helped us onboard 3x more users with zero compliance issues. Couldn't have asked for more comprehensive security solutions.",
             rating: 5,
-            metric: "3x faster onboarding",
+            metric: "Onboarding",
         },
         {
             id: 2,
@@ -45,7 +45,7 @@ export default function HomePage() {
             accentColor: "purple",
             review: "We integrated DigitalRakshak's fraud detection APIs in under 4 hours. The real-time alerts and detailed analytics dashboard are incredibly intuitive. Our fraud rate dropped by 68% within the first month.",
             rating: 5,
-            metric: "68% drop in fraud",
+            metric: "Fraud checks",
         },
         {
             id: 3,
@@ -55,9 +55,9 @@ export default function HomePage() {
             avatar: "AM",
             avatarColor: "from-emerald-500 to-teal-600",
             accentColor: "emerald",
-            review: "The geo-fencing and identity eKYC modules are best-in-class. DigitalRakshak's team was incredibly responsive and helped us stay 100% GDPR and DPDP compliant during a critical audit cycle.",
+            review: "The geo-fencing and identity eKYC modules are best-in-class. DigitalRakshak's team was incredibly responsive and helped us stay organised during a critical audit cycle.",
             rating: 5,
-            metric: "100% audit compliance",
+            metric: "Audit records",
         },
         {
             id: 4,
@@ -69,7 +69,7 @@ export default function HomePage() {
             accentColor: "orange",
             review: "Exceptional developer experience! The API documentation is crystal clear, sandbox testing was seamless, and the support team is truly 24/7. We went live with UAN validation and eKYC in record time.",
             rating: 5,
-            metric: "4-hour go-live",
+            metric: "Integration",
         },
         {
             id: 5,
@@ -81,7 +81,7 @@ export default function HomePage() {
             accentColor: "cyan",
             review: "DigitalRakshak is not just a vendor — they're a strategic security partner. Their business verification and shop-establishment checks have saved us millions in due-diligence costs and eliminated manual processes entirely.",
             rating: 5,
-            metric: "₹2Cr+ saved in costs",
+            metric: "Cost control",
         },
     ]
 
@@ -245,7 +245,7 @@ export default function HomePage() {
         {
             icon: Shield,
             title: "Compliance and Data Security",
-            description: "ISO certified paperless platform for end-to-end security with enterprise-grade protection",
+            description: "Paperless platform with encrypted connections and role-based access",
             color: "from-green-500 to-emerald-500",
         },
         {
@@ -264,7 +264,7 @@ export default function HomePage() {
         {
             icon: Award,
             title: "Precision and Accuracy",
-            description: "Trusted by 3000+ organizations across 25+ industries. ISO compliant audit-ready reports",
+            description: "Clear reports for organizations across many industries",
             color: "from-pink-500 to-purple-500",
         },
     ]
@@ -416,7 +416,7 @@ export default function HomePage() {
                 <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
                     <div className="text-center mb-10 sm:mb-12">
                         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-3">
-                            Security implementation success rate with DigitalRakshak
+                            Why teams choose DigitalRakshak
                         </h2>
                     </div>
 
@@ -463,7 +463,7 @@ export default function HomePage() {
                                 <div className="bg-blue-500/15 border border-blue-400/30 rounded-full w-28 h-28 sm:w-36 sm:h-36 flex items-center justify-center mx-auto mb-4 sm:mb-6 shadow-[0_0_30px_rgba(59,130,246,0.3)]">
                                     <TrendingUp className="h-14 w-14 sm:h-18 sm:w-18 text-[#76bbf8]" />
                                 </div>
-                                <p className="text-xl sm:text-2xl font-bold text-white mb-1.5">23% higher success rate</p>
+                                <p className="text-xl sm:text-2xl font-bold text-white mb-1.5">Fewer manual steps</p>
                                 <p className="text-sm sm:text-base text-white/60">Industry-leading performance</p>
                             </div>
                         </div>
@@ -656,7 +656,7 @@ export default function HomePage() {
                             </p>
                             <div className="bg-[#070d1e]/90 border border-white/10 rounded-2xl p-5 sm:p-8 shadow-xl">
                                 <p className="text-sm text-white/70 mb-4 sm:mb-6 font-medium">
-                                    See the average security implementation success rate in your target country
+                                    Ask which checks are available in your target country
                                 </p>
                                 <div className="flex flex-col sm:flex-row gap-3 mb-4 sm:mb-6">
                                     <input
@@ -1340,7 +1340,7 @@ export default function HomePage() {
                     <div className="text-center mb-12 sm:mb-16">
                         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-4 sm:mb-6 bg-white/[0.06] border border-white/15 backdrop-blur-md">
                             <Star className="h-4 w-4 text-amber-400 fill-current" />
-                            <span className="text-white/80 text-sm font-medium">Trusted by Industry Leaders</span>
+                            <span className="text-white/80 text-sm font-medium">Built for Growing Teams</span>
                         </div>
                         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-3 sm:mb-4 tracking-tight">
                             Customers{" "}
@@ -1512,10 +1512,10 @@ export default function HomePage() {
                     <div className="bg-[#070d1e]/90 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/15">
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-8 items-center">
                             {[
-                                { name: "NIST Framework", logo: "https://cdn.hyperverge.co/wp-content/uploads/2024/05/nsit-1.5.png.webp?height=80&width=80&text=NIST", invert: true },
-                                { name: "SOC 2 Type II", logo: "https://cdn.hyperverge.co/wp-content/uploads/2024/05/aicpa.webp?height=80&width=80&text=SOC2", invert: false },
-                                { name: "ISO 27001", logo: "https://cdn.hyperverge.co/wp-content/uploads/2024/02/iso.webp?height=80&width=80&text=ISO", invert: false },
-                                { name: "GDPR Compliant", logo: "https://cdn.hyperverge.co/wp-content/uploads/2024/02/gdpr.webp?height=80&width=80&text=GDPR", invert: false },
+                                { name: "Recorded Activity", logo: "/placeholder-logo.svg", invert: true },
+                                { name: "Role-Based Access", logo: "/placeholder-logo.svg", invert: true },
+                                { name: "Encrypted in Transit", logo: "/placeholder-logo.svg", invert: true },
+                                { name: "Consent-Based Checks", logo: "/placeholder-logo.svg", invert: true },
                             ].map((cert, index) => (
                                 <div key={index} className="text-center group bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-blue-400/30 rounded-2xl p-4 sm:p-5 transition-all">
                                     <div className="mb-3">

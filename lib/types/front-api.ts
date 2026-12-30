@@ -48,6 +48,11 @@ export interface InquiryPayload {
   mobile_number: string
   country_id?: number
   option_id?: number
+  option?: string
+  subject?: string
+  message?: string
+  source?: string
+  source_page?: string
   consent?: InquiryConsent
 }
 

@@ -75,8 +75,8 @@ export default function VehicleReverseRCPage() {
             <div className="bg-background/80 backdrop-blur-xl rounded-[23px] p-6 md:p-8 grid grid-cols-2 md:grid-cols-4 gap-6">
               {[
                 { stat: "< 300ms", label: "Response Latency", badge: "Sub-Second", icon: Clock, color: "from-blue-500 to-cyan-500" },
-                { stat: "100%", label: "MoRTH Vahan Sync", badge: "Live Sync", icon: Database, color: "from-green-500 to-emerald-500" },
-                { stat: "99.99%", label: "Uptime SLA", badge: "Bank-Grade", icon: ShieldCheck, color: "from-purple-500 to-indigo-500" },
+                { stat: "Live", label: "MoRTH Vahan Sync", badge: "Live Sync", icon: Database, color: "from-green-500 to-emerald-500" },
+                { stat: "HTTPS", label: "Encrypted in Transit", badge: "Security", icon: ShieldCheck, color: "from-purple-500 to-indigo-500" },
                 { stat: "PAN-India", label: "RTO Coverage", badge: "All States", icon: Car, color: "from-amber-500 to-rose-500" },
               ].map((item, idx) => (
                 <div key={idx} className="flex flex-col items-center text-center group">
@@ -332,7 +332,7 @@ export default function VehicleReverseRCPage() {
                 title: "Banks & NBFC Asset Recovery",
                 desc: "Discover hidden vehicle assets owned by loan defaulters using owner name or phone number for loan recovery, hypothecation audit, and repossession action.",
                 icon: Landmark,
-                metrics: "100% Asset Discovery",
+                metrics: "Asset Search",
                 tag: "Asset Repossession",
                 points: ["Defaulter vehicle asset mapping", "Reverse owner lookup", "Hypothecation status check"]
               },
@@ -391,7 +391,7 @@ export default function VehicleReverseRCPage() {
                   </div>
 
                   <div className="md:border-l md:border-border/60 md:pl-8 flex flex-col justify-center shrink-0">
-                    <span className="text-xs font-semibold text-muted-foreground">Impact SLA</span>
+                    <span className="text-xs font-semibold text-muted-foreground">Impact</span>
                     <span className="text-xl font-extrabold text-blue-600 mt-0.5">{useCase.metrics}</span>
                   </div>
                 </div>
@@ -428,8 +428,8 @@ export default function VehicleReverseRCPage() {
                 a: "By searching a loan defaulter's name or mobile number, lenders can discover all vehicles owned by the individual, enabling legal asset recovery and repossession."
               },
               {
-                q: "What is the response latency and SLA?",
-                a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by enterprise redundant infrastructure."
+                q: "What is the response time and service level?",
+                a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume."
               },
               {
                 q: "What parameters are returned in the Reverse RC output?",

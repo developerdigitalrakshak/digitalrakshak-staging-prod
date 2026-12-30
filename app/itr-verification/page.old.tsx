@@ -75,8 +75,8 @@ export default function ITRVerificationPage() {
             <div className="bg-background/80 backdrop-blur-xl rounded-[23px] p-6 md:p-8 grid grid-cols-2 md:grid-cols-4 gap-6">
               {[
                 { stat: "< 300ms", label: "Response Latency", badge: "Sub-Second", icon: Clock, color: "from-blue-500 to-cyan-500" },
-                { stat: "100%", label: "ITD Portal Sync", badge: "Live Sync", icon: Database, color: "from-green-500 to-emerald-500" },
-                { stat: "99.99%", label: "Uptime SLA", badge: "Bank-Grade", icon: ShieldCheck, color: "from-purple-500 to-indigo-500" },
+                { stat: "Live", label: "ITD Portal Sync", badge: "Live Sync", icon: Database, color: "from-green-500 to-emerald-500" },
+                { stat: "HTTPS", label: "Encrypted in Transit", badge: "Security", icon: ShieldCheck, color: "from-purple-500 to-indigo-500" },
                 { stat: "PAN-India", label: "Tax Registry", badge: "All AY Filings", icon: Landmark, color: "from-amber-500 to-rose-500" },
               ].map((item, idx) => (
                 <div key={idx} className="flex flex-col items-center text-center group">
@@ -332,7 +332,7 @@ export default function ITRVerificationPage() {
                 title: "Banks & NBFC Credit Underwriting",
                 desc: "Automate borrower reported income verification for personal loans, home loans, and MSME business credit underwriting to prevent loan default risks.",
                 icon: Landmark,
-                metrics: "Zero Fake Income Fraud",
+                metrics: "Income Fraud Check",
                 tag: "Credit Underwriting",
                 points: ["Borrower gross income validation", "ITR-V acknowledgment check", "Multi-year AY income audit"]
               },
@@ -340,7 +340,7 @@ export default function ITRVerificationPage() {
                 title: "Fintech & Wealth Management",
                 desc: "Verify accredited investor financial status, annual income tier, and tax compliance during digital onboarding for high-ticket investment products.",
                 icon: TrendingUp,
-                metrics: "100% Tax Compliant KYC",
+                metrics: "Tax KYC Check",
                 tag: "Investor Onboarding",
                 points: ["Accredited investor verification", "Annual income tier audit", "Tax compliance check"]
               },
@@ -391,7 +391,7 @@ export default function ITRVerificationPage() {
                   </div>
 
                   <div className="md:border-l md:border-border/60 md:pl-8 flex flex-col justify-center shrink-0">
-                    <span className="text-xs font-semibold text-muted-foreground">Impact SLA</span>
+                    <span className="text-xs font-semibold text-muted-foreground">Impact</span>
                     <span className="text-xl font-extrabold text-blue-600 mt-0.5">{useCase.metrics}</span>
                   </div>
                 </div>
@@ -428,8 +428,8 @@ export default function ITRVerificationPage() {
                 a: "Yes! Our API supports verifying filing history across multiple Assessment Years (e.g. AY 2024-25, AY 2023-24, AY 2022-23)."
               },
               {
-                q: "What is the response latency and SLA?",
-                a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by enterprise redundant infrastructure."
+                q: "What is the response time and service level?",
+                a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume."
               },
               {
                 q: "What parameters are returned in the ITR API output?",

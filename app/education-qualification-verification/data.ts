@@ -110,8 +110,8 @@ export const serviceData: BgvServicePageData = {
         description: "Official institutional confirmation",
       },
       {
-        value: "99.7%",
-        title: "Detection Precision",
+        value: "Multi-Point",
+        title: "Forgery Review",
         description: "Spotting forged marksheets instantly",
       },
     ],

@@ -82,18 +82,18 @@ export default function AboutUsPage() {
                 </Link>
               </div>
 
-              {/* SLA & Highlights strip */}
+              {/* Highlights strip */}
               <div className="pt-6 grid grid-cols-3 gap-4 border-t border-white/10 max-w-lg">
                 <div>
                   <div className="text-xl sm:text-2xl font-black text-white">&lt;300ms</div>
-                  <div className="text-xs text-white/50">API SLA Latency</div>
+                  <div className="text-xs text-white/50">API Latency Target</div>
                 </div>
                 <div>
-                  <div className="text-xl sm:text-2xl font-black text-white">99.99%</div>
-                  <div className="text-xs text-white/50">System Uptime</div>
+                  <div className="text-xl sm:text-2xl font-black text-white">HTTPS</div>
+                  <div className="text-xs text-white/50">Encrypted in Transit</div>
                 </div>
                 <div>
-                  <div className="text-xl sm:text-2xl font-black text-white">100%</div>
+                  <div className="text-xl sm:text-2xl font-black text-white">India</div>
                   <div className="text-xs text-white/50">Official Registries</div>
                 </div>
               </div>
@@ -212,7 +212,7 @@ export default function AboutUsPage() {
                 </div>
                 <div className="bg-[#070e20] border border-white/10 rounded-2xl p-4">
                   <div className="text-2xl font-bold text-white mb-1">Zero Trust</div>
-                  <p className="text-xs text-white/60">Strict 256-bit AES encryption with complete auditability.</p>
+                  <p className="text-xs text-white/60">Encrypted connections and a record of key actions.</p>
                 </div>
               </div>
             </div>

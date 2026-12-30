@@ -167,7 +167,7 @@ export default function NetworkPenetrationTestingPage() {
                     <h2 className="text-3xl lg:text-4xl font-bold mb-4">Secure Your Network Infrastructure</h2>
                     <p className="text-xl mb-8 max-w-2xl mx-auto">
                         Identify network vulnerabilities before attackers do. Get comprehensive network penetration testing from our
-                        certified security experts.
+                        security experts.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <Button size="lg" variant="secondary" asChild>
@@ -182,7 +182,7 @@ export default function NetworkPenetrationTestingPage() {
                             className="border-white text-white hover:bg-white hover:text-blue-600"
                             asChild
                         >
-                            <Link href="tel:+1234567890">Call: (123) 456-7890</Link>
+                            <Link href="tel:+918866611427">Call: +91 88666 11427</Link>
                         </Button>
                     </div>
                 </div>

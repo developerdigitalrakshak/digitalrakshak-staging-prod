@@ -22,7 +22,7 @@ export const serviceData: BgvServicePageData = {
   whyImportant: {
     title: "Why Is Dual Digital & Physical Address Verification Crucial?",
     subtitle:
-      "Prevent fake residential records, absconding risks, and legal service delivery failures with certified physical checks.",
+      "Prevent fake residential records, absconding risks, and legal service delivery failures with documented physical checks.",
     centerImage: "/images/bgv/05f01.png",
     features: {
       topLeft: {
@@ -106,7 +106,7 @@ export const serviceData: BgvServicePageData = {
       },
       {
         value: "24-48h",
-        title: "Digital SLA",
+        title: "Digital Turnaround",
         description: "Rapid turnaround for digital checks",
       },
       {

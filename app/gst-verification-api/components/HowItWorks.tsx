@@ -164,7 +164,7 @@ export default function HowItWorks() {
                       </div>
                       <div className="p-2 bg-white/5 rounded-lg border border-white/5">
                         <div className="text-gray-400">Confidence</div>
-                        <div className="text-purple-300 font-bold font-mono mt-0.5">99.98%</div>
+                        <div className="text-purple-300 font-bold font-mono mt-0.5">High</div>
                       </div>
                       <div className="p-2 bg-white/5 rounded-lg border border-white/5">
                         <div className="text-gray-400">Cache State</div>

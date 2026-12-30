@@ -25,8 +25,8 @@ export default function IdentityAddressVerificationPage() {
                                 Process
                             </h1>
                             <p className="text-xl text-blue-100 mb-8 leading-relaxed">
-                                Reduce user drop-offs with DigitalRakshak: 50M+ verified identities across 195+ countries for unmatched
-                                security and convenience.
+                                Reduce user drop-offs with identity and address checks that are clear for customers and simple for
+                                your team.
                             </p>
                             <div className="flex flex-col sm:flex-row gap-4 mb-8">
                                 <Button
@@ -47,7 +47,7 @@ export default function IdentityAddressVerificationPage() {
                             <div className="flex items-center gap-6 text-sm text-blue-200">
                                 <div className="flex items-center gap-2">
                                     <CheckCircle className="h-4 w-4 text-green-400" />
-                                    <span>99.8% Accuracy Rate</span>
+                                    <span>Source-Checked Results</span>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <CheckCircle className="h-4 w-4 text-green-400" />
@@ -91,18 +91,12 @@ export default function IdentityAddressVerificationPage() {
             {/* <section className="py-12 bg-white border-b">
                 <div className="container mx-auto px-4">
                     <div className="text-center mb-8">
-                        <p className="text-gray-600 font-medium">Trusted by leading organizations worldwide</p>
+                        <p className="text-gray-600 font-medium">Built for teams in</p>
                     </div>
                     <div className="grid grid-cols-3 md:grid-cols-6 gap-8 items-center">
-                        {["Airtel", "Paytm", "PayU", "Flipkart", "OLA", "Zomato"].map((company) => (
-                            <div key={company} className="text-center opacity-60 hover:opacity-100 transition-opacity">
-                                <Image
-                                    src={`/enerate an image based on the text provided in the query parameters.png?height=40&width=120&text=${company}`}
-                                    alt={`${company} logo`}
-                                    width={120}
-                                    height={40}
-                                    className="mx-auto grayscale hover:grayscale-0 transition-all"
-                                />
+                        {["Staffing", "Banking", "Logistics", "Retail", "Healthcare", "Technology"].map((sector) => (
+                            <div key={sector} className="text-center">
+                                <span className="text-lg font-semibold text-gray-600">{sector}</span>
                             </div>
                         ))}
                     </div>
@@ -128,29 +122,29 @@ export default function IdentityAddressVerificationPage() {
                             <div className="bg-gradient-to-br from-blue-500 to-cyan-500 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4">
                                 <Zap className="h-10 w-10 text-white" />
                             </div>
-                            <div className="text-3xl font-bold text-gray-900 mb-2">99.8%</div>
-                            <div className="text-gray-600">Automation Rate</div>
+                            <div className="text-3xl font-bold text-gray-900 mb-2">Automated</div>
+                            <div className="text-gray-600">Verification Flow</div>
                         </div>
                         <div className="text-center">
                             <div className="bg-gradient-to-br from-green-500 to-emerald-500 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4">
                                 <Globe className="h-10 w-10 text-white" />
                             </div>
-                            <div className="text-3xl font-bold text-gray-900 mb-2">195+</div>
-                            <div className="text-gray-600">Countries Supported</div>
+                            <div className="text-3xl font-bold text-gray-900 mb-2">Online</div>
+                            <div className="text-gray-600">Identity Checks</div>
                         </div>
                         <div className="text-center">
                             <div className="bg-gradient-to-br from-purple-500 to-pink-500 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4">
                                 <Clock className="h-10 w-10 text-white" />
                             </div>
-                            <div className="text-3xl font-bold text-gray-900 mb-2">&lt;3sec</div>
-                            <div className="text-gray-600">Avg Time to Complete</div>
+                            <div className="text-3xl font-bold text-gray-900 mb-2">Quick</div>
+                            <div className="text-gray-600">Guided Steps</div>
                         </div>
                         <div className="text-center">
                             <div className="bg-gradient-to-br from-orange-500 to-red-500 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4">
                                 <Users className="h-10 w-10 text-white" />
                             </div>
-                            <div className="text-3xl font-bold text-gray-900 mb-2">+40%</div>
-                            <div className="text-gray-600">Conversion Increase</div>
+                            <div className="text-3xl font-bold text-gray-900 mb-2">Simple</div>
+                            <div className="text-gray-600">Customer Journey</div>
                         </div>
                     </div>
                 </div>
@@ -188,7 +182,7 @@ export default function IdentityAddressVerificationPage() {
                                     <CheckCircle className="h-6 w-6 text-green-500 mt-1 flex-shrink-0" />
                                     <div>
                                         <h4 className="font-semibold text-gray-900">Device Agnostic</h4>
-                                        <p className="text-gray-600">Compatible with 500+ device models</p>
+                                        <p className="text-gray-600">Works on common phones and browsers</p>
                                     </div>
                                 </div>
                             </div>
@@ -263,11 +257,11 @@ export default function IdentityAddressVerificationPage() {
             </section>
 
             {/* Certifications Section */}
-            <section className="py-20">
+            <section className="py-20 bg-white">
                 <div className="container mx-auto px-4">
                     <div className="text-center mb-16">
-                        <Badge className="bg-yellow-100 text-yellow-800 mb-4">CERTIFICATIONS WE HAVE</Badge>
-                        <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Industry-Leading Security Standards</h2>
+                        <Badge className="bg-yellow-100 text-yellow-800 mb-4">HOW WE PROTECT DATA</Badge>
+                        <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Security Built Into Every Check</h2>
                     </div>
                     <div className="grid md:grid-cols-3 gap-8">
                         <Card className="text-center hover:shadow-xl transition-shadow">
@@ -275,8 +269,8 @@ export default function IdentityAddressVerificationPage() {
                                 <div className="bg-gradient-to-br from-blue-500 to-cyan-500 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">
                                     <Award className="h-8 w-8 text-white" />
                                 </div>
-                                <CardTitle>ISO 27001</CardTitle>
-                                <CardDescription>International standard for information security management systems</CardDescription>
+                                <CardTitle>Encrypted in Transit</CardTitle>
+                                <CardDescription>Every page and API call uses HTTPS to protect information on the way</CardDescription>
                             </CardHeader>
                         </Card>
                         <Card className="text-center hover:shadow-xl transition-shadow">
@@ -284,8 +278,8 @@ export default function IdentityAddressVerificationPage() {
                                 <div className="bg-gradient-to-br from-green-500 to-emerald-500 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">
                                     <Shield className="h-8 w-8 text-white" />
                                 </div>
-                                <CardTitle>SOC 2 Type II</CardTitle>
-                                <CardDescription>Comprehensive security and availability compliance certification</CardDescription>
+                                <CardTitle>Role-Based Access</CardTitle>
+                                <CardDescription>People see only the results and records their role needs</CardDescription>
                             </CardHeader>
                         </Card>
                         <Card className="text-center hover:shadow-xl transition-shadow">
@@ -293,8 +287,8 @@ export default function IdentityAddressVerificationPage() {
                                 <div className="bg-gradient-to-br from-purple-500 to-pink-500 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">
                                     <Database className="h-8 w-8 text-white" />
                                 </div>
-                                <CardTitle>GDPR Compliant</CardTitle>
-                                <CardDescription>Full compliance with European data protection regulations</CardDescription>
+                                <CardTitle>Consent-Based Checks</CardTitle>
+                                <CardDescription>Candidate permission is part of the verification process</CardDescription>
                             </CardHeader>
                         </Card>
                     </div>
@@ -325,85 +319,36 @@ export default function IdentityAddressVerificationPage() {
                 </div>
             </section>
 
-            {/* Customer Stories Section */}
-            <section className="py-20">
+            {/* Use Cases Section */}
+            <section className="py-20 bg-white">
                 <div className="container mx-auto px-4">
                     <div className="text-center mb-16">
-                        <Badge className="bg-green-100 text-green-800 mb-4">CUSTOMER STORIES</Badge>
-                        <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Learn How We Supercharge Businesses!</h2>
+                        <Badge className="bg-green-100 text-green-800 mb-4">USE CASES</Badge>
+                        <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Where Teams Use This Check</h2>
                     </div>
                     <div className="grid md:grid-cols-3 gap-8">
                         <Card className="hover:shadow-xl transition-shadow">
                             <CardHeader>
-                                <div className="flex items-center gap-4 mb-4">
-                                    <Image
-                                        src="/placeholder.svg?height=60&width=120&text=Paytm"
-                                        alt="Paytm logo"
-                                        width={120}
-                                        height={60}
-                                        className="rounded-lg"
-                                    />
-                                </div>
-                                <CardTitle className="text-xl">Paytm</CardTitle>
+                                <CardTitle className="text-xl">Banks and lenders</CardTitle>
                             </CardHeader>
                             <CardContent>
-                                <p className="text-gray-600 mb-4">
-                                    "In 1 year, Paytm has been able to onboard 10M+ customers using DigitalRakshak's identity
-                                    verification."
-                                </p>
-                                <div className="flex items-center gap-1">
-                                    {[...Array(5)].map((_, i) => (
-                                        <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                                    ))}
-                                </div>
+                                <p className="text-gray-600">Check identity documents and address details before an account or loan is approved.</p>
                             </CardContent>
                         </Card>
                         <Card className="hover:shadow-xl transition-shadow">
                             <CardHeader>
-                                <div className="flex items-center gap-4 mb-4">
-                                    <Image
-                                        src="/placeholder.svg?height=60&width=120&text=Flipkart"
-                                        alt="Flipkart logo"
-                                        width={120}
-                                        height={60}
-                                        className="rounded-lg"
-                                    />
-                                </div>
-                                <CardTitle className="text-xl">Flipkart</CardTitle>
+                                <CardTitle className="text-xl">Marketplaces and delivery</CardTitle>
                             </CardHeader>
                             <CardContent>
-                                <p className="text-gray-600 mb-4">
-                                    "Reduced cost of onboarding by 90% using DigitalRakshak's advanced verification technology."
-                                </p>
-                                <div className="flex items-center gap-1">
-                                    {[...Array(5)].map((_, i) => (
-                                        <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                                    ))}
-                                </div>
+                                <p className="text-gray-600">Confirm who is joining the platform before partners start work.</p>
                             </CardContent>
                         </Card>
                         <Card className="hover:shadow-xl transition-shadow">
                             <CardHeader>
-                                <div className="flex items-center gap-4 mb-4">
-                                    <Image
-                                        src="/placeholder.svg?height=60&width=120&text=Zomato"
-                                        alt="Zomato logo"
-                                        width={120}
-                                        height={60}
-                                        className="rounded-lg"
-                                    />
-                                </div>
-                                <CardTitle className="text-xl">Zomato</CardTitle>
+                                <CardTitle className="text-xl">Rental and housing</CardTitle>
                             </CardHeader>
                             <CardContent>
-                                <p className="text-gray-600 mb-4">
-                                    "Scaled rapidly to 7M+ customers by using OCR, face-match and single-image liveness technology."
-                                </p>
-                                <div className="flex items-center gap-1">
-                                    {[...Array(5)].map((_, i) => (
-                                        <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                                    ))}
-                                </div>
+                                <p className="text-gray-600">Review identity and address details before an agreement is signed.</p>
                             </CardContent>
                         </Card>
                     </div>
@@ -424,7 +369,7 @@ export default function IdentityAddressVerificationPage() {
                             </CardHeader>
                             <CardContent>
                                 <p className="text-gray-600">
-                                    Our AI-powered system achieves 99.8% accuracy with advanced liveness detection and document
+                                    Our AI-powered system combines liveness detection and document
                                     verification capabilities.
                                 </p>
                             </CardContent>
@@ -435,7 +380,7 @@ export default function IdentityAddressVerificationPage() {
                             </CardHeader>
                             <CardContent>
                                 <p className="text-gray-600">
-                                    We support 3000+ document types from 195+ countries including passports, driver's licenses, national
+                                    We support common identity documents including passports, driving licences, national
                                     IDs, and more.
                                 </p>
                             </CardContent>

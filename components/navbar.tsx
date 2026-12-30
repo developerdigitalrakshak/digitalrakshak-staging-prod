@@ -1127,7 +1127,7 @@ export default function Bar() {
       name: "Securities & Brokerages",
       href: "/industries/securities-brokerages",
       icon: TrendingUp,
-      description: "SEBI-compliant investor onboarding.",
+      description: "Investor onboarding with recorded consent and video.",
     },
   ]
 

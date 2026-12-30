@@ -236,7 +236,7 @@ export const SITE_SEARCH_INDEX: SearchItem[] = [
   {
     id: 'hybrid-bank-account-verification',
     title: 'Hybrid Bank Account Verification API',
-    description: 'Intelligent multi-mode bank account verification combining Penny Drop, Penny-Less, and UPI failover for 100% success rate.',
+    description: 'Intelligent multi-mode bank account verification combining Penny Drop, Penny-Less, and UPI failover.',
     href: '/hybrid-bank-account-verification',
     category: 'Services',
     keywords: ['hybrid bank account', 'bank verification', 'penny drop', 'penny-less', 'upi', 'imps', 'beneficiary', 'payout', 'failover']
