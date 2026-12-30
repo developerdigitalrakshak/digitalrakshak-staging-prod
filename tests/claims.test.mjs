@@ -26,7 +26,7 @@ const claims = [
     ["invented track record figures", /(client|customer) (satisfaction|retention)\b|client success\b|\bsuccess rate\b|our track record|unblemished|\d+\+? years (exp\.?|experience)['"<]/i],
     ["encryption strength the company has not shown", /(128|256)-bit|bank-level|fully compliant/i],
     ["an absolute result", /(?<![-\d])100% (?!Paperless)([A-Z]?[a-z]+|[A-Z]{2,})(?=[ -][A-Za-z])/],
-    ["a promised outcome", /metrics?: *"(Zero|\d)|stat: *"\d+%"|(Detection|False Positive) Rate<|Active Readers|>\d+(\.\d+)?x( Faster)?<|>(100|9\d)(\.\d+)?%<\/div>/],
+    ["a promised outcome", /metrics?: *"(Zero|\d)|stat: *"\d+%"|(Detection|False Positive) Rate<|Active Readers|\d,000\+ (Readers|developers)|>\d+(\.\d+)?x( Faster)?<|>(100|9\d)(\.\d+)?%<\/div>/],
     ["a team member who is not confirmed", /Sarah Johnson|Michael Chen|Emily Rodriguez/],
     ["customers that are not confirmed", /trusted by (leading|top|industry|\d)|\d+\+ (clients|customers|organi[sz]ations)/i],
 ]

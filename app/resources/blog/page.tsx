@@ -322,8 +322,8 @@ export default function BlogPage() {
                     📈
                   </div>
                   <div>
-                    <div className="font-bold text-white text-base">5,000+ Readers</div>
-                    <div className="text-xs text-white/50">Active Industry Subscribers</div>
+                    <div className="font-bold text-white text-base">For Practitioners</div>
+                    <div className="text-xs text-white/50">Written for daily work</div>
                   </div>
                 </div>
               </div>
@@ -432,7 +432,7 @@ export default function BlogPage() {
             </h2>
 
             <p className="text-white/80 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-              Join 5,000+ developers, HR leads, and compliance officers who receive our practical guides and regulatory breakdowns.
+              For developers, HR leads, and compliance officers who want our practical guides and regulatory breakdowns.
             </p>
 
             {/* Email Form */}

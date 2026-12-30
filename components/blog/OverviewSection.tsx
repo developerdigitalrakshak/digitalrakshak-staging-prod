@@ -87,8 +87,8 @@ export default function OverviewSection() {
                   <span className="text-lg">📈</span>
                 </div>
                 <div>
-                  <div className="font-bold text-gray-900 text-sm">5,000+ Readers</div>
-                  <div className="text-[10px] text-gray-400 font-medium">Active Subscribers</div>
+                  <div className="font-bold text-gray-900 text-sm">For Practitioners</div>
+                  <div className="text-[10px] text-gray-400 font-medium">Written for daily work</div>
                 </div>
               </div>
             </div>

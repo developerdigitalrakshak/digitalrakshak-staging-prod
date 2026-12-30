@@ -10,7 +10,7 @@ export default function CTASection() {
           Get Actionable Trust Blueprints In Your Inbox
         </h2>
         <p className="text-blue-100 text-lg mb-10 max-w-2xl mx-auto">
-          Join 5,000+ developers, HR leads, and compliance officers who receive our practical guides and regulatory breakdowns.
+          For developers, HR leads, and compliance officers who want our practical guides and regulatory breakdowns.
         </p>
 
         {/* Input Email Form */}
