@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
-import { API_CONFIG, FALLBACK_INQUIRY_OPTIONS, fetchFromFrontApi } from "@/lib/api/config"
+import { API_ENDPOINTS, FALLBACK_INQUIRY_OPTIONS } from "@/lib/api/config"
+import { fetchFromFrontApi } from "@/lib/api/server"
 import { InquiryOption } from "@/lib/types/front-api"
 
 export const dynamic = "force-dynamic"
@@ -12,8 +13,8 @@ export async function GET(req: NextRequest) {
     if (type) query.set("type", type)
 
     const { status, data } = await fetchFromFrontApi<InquiryOption[]>(
-      `${API_CONFIG.ENDPOINTS.INQUIRY_OPTIONS}?${query.toString()}`,
-      { method: "GET" }
+      `${API_ENDPOINTS.INQUIRY_OPTIONS}?${query.toString()}`,
+      { revalidate: 3600 }
     )
 
     if (status === 200 && data.status && Array.isArray(data.data) && data.data.length > 0) {
@@ -24,15 +25,15 @@ export async function GET(req: NextRequest) {
     return NextResponse.json(
       {
         status: true,
-        message: data.message || "Inquiry options retrieved (fallback list).",
+        message: "Inquiry options retrieved (fallback list).",
         data: FALLBACK_INQUIRY_OPTIONS,
         isFallback: true,
         upstreamStatus: status,
       },
       { status: 200 }
     )
-  } catch (error: any) {
-    console.error("Error fetching inquiry options:", error)
+  } catch (error) {
+    console.error("Error fetching inquiry options:", error instanceof Error ? error.name : "unknown error")
     return NextResponse.json(
       {
         status: true,

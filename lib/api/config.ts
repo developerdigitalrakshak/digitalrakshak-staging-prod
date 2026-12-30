@@ -1,59 +1,14 @@
-import { Country, InquiryOption, ApiResponse } from "@/lib/types/front-api"
+import { Country, InquiryOption } from "@/lib/types/front-api"
 
 /**
- * Global Configuration for DigitalRakshak Front APIs
- * Managed globally via environment variables with fallback to live production URL:
- * https://api.digitalrakshak.com
+ * Shared, browser-safe settings of the front API.
+ * The address and token of the API live in lib/api/server.ts and never reach the browser.
  */
-export const API_BASE_URL = (
-  process.env.NEXT_PUBLIC_API_BASE_URL ||
-  process.env.DIGITALRAKSHAK_API_BASE_URL ||
-  "https://api.digitalrakshak.com"
-).replace(/\/+$/, "")
-
-export const API_TOKEN =
-  process.env.NEXT_PUBLIC_API_TOKEN ||
-  process.env.DIGITALRAKSHAK_API_TOKEN ||
-  ""
-
 export const API_ENDPOINTS = {
   COUNTRIES: "/api/v1/front/countries",
   INQUIRY_OPTIONS: "/api/v1/front/inquiry-options",
   INQUIRIES: "/api/v1/front/inquiries",
 } as const
-
-export const API_CONFIG = {
-  BASE_URL: API_BASE_URL,
-  TOKEN: API_TOKEN,
-  ENDPOINTS: API_ENDPOINTS,
-}
-
-export function getFullApiUrl(endpoint: string): string {
-  const base = (
-    process.env.NEXT_PUBLIC_API_BASE_URL ||
-    process.env.DIGITALRAKSHAK_API_BASE_URL ||
-    "https://api.digitalrakshak.com"
-  ).replace(/\/+$/, "")
-  return `${base}${endpoint}`
-}
-
-export function getAuthHeaders(extraHeaders?: HeadersInit): Record<string, string> {
-  const token =
-    process.env.NEXT_PUBLIC_API_TOKEN ||
-    process.env.DIGITALRAKSHAK_API_TOKEN ||
-    ""
-
-  const headers: Record<string, string> = {
-    Accept: "application/json",
-    ...(extraHeaders as Record<string, string>),
-  }
-
-  if (token) {
-    headers["X-API-TOKEN"] = token
-  }
-
-  return headers
-}
 
 /**
  * Fallback active countries if API token is missing during initial dev setup
@@ -273,36 +228,3 @@ export const FALLBACK_INQUIRY_OPTIONS: InquiryOption[] = [
     deleted_at: null,
   },
 ]
-
-/**
- * Universal fetcher for DigitalRakshak Front APIs
- */
-export async function fetchFromFrontApi<T>(
-  endpoint: string,
-  init?: RequestInit
-): Promise<{ status: number; data: ApiResponse<T> }> {
-  const url = getFullApiUrl(endpoint)
-  const headers = getAuthHeaders(init?.headers)
-
-  const response = await fetch(url, {
-    ...init,
-    headers,
-    cache: "no-store",
-  })
-
-  let responseData: any
-  try {
-    responseData = await response.json()
-  } catch (err) {
-    responseData = {
-      status: false,
-      message: `Failed to parse response: ${response.statusText}`,
-      data: null,
-    }
-  }
-
-  return {
-    status: response.status,
-    data: responseData,
-  }
-}
