@@ -1,11 +1,12 @@
 'use client';
 
-import { InquiryStatus } from '@/components/inquiry-status';
-import { useInquiryForm } from '@/hooks/use-inquiry-form';
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { HomeTrustBadges } from '@/components/trust-badges';
+import { ShieldCheck, Landmark, Cloud, FileCheck2, GraduationCap, Fingerprint } from 'lucide-react';
+import { InquiryStatus } from '@/components/inquiry-status';
 import { useRegisterModal } from '@/components/register-modal-provider';
+import { HomeTrustBadges } from '@/components/trust-badges';
+import { useInquiryForm } from '@/hooks/use-inquiry-form';
 import { useToast } from '@/hooks/use-toast';
 
 const INDUSTRIES = [
@@ -20,59 +21,76 @@ const INDUSTRIES = [
     id: 'fintech',
     titleLines: ['FINTECH & NBFC'],
     fullTitle: 'FINTECH & NBFC',
-    description: 'Fast digital KYC, credit checks and automated onboarding.',
+    description: 'Digital KYC and business verification workflows.',
     icon: '/images/home-figma/industry-fintech.svg',
   },
   {
     id: 'insurance',
     titleLines: ['INSURANCE'],
     fullTitle: 'INSURANCE',
-    description: 'Policyholder verification, fraud prevention and claim checks.',
+    description: 'Identity and customer verification requirements.',
     icon: '/images/home-figma/industry-insurance.svg',
   },
   {
     id: 'retail',
     titleLines: ['RETAIL & E-COMMERCE'],
     fullTitle: 'RETAIL & E-COMMERCE',
-    description: 'Seller onboarding, age verification and fraud screening.',
+    description: 'Business, customer and operational verification.',
     icon: '/images/home-figma/industry-retail.svg',
   },
   {
     id: 'logistics',
     titleLines: ['LOGISTICS & TRANSPORTATION'],
     fullTitle: 'LOGISTICS & TRANSPORTATION',
-    description: 'Driver verification, fleet compliance and identity checks.',
+    description: 'Workforce, identity and location-related solutions.',
     icon: '/images/home-figma/industry-logistics.svg',
   },
   {
     id: 'technology',
     titleLines: ['TECHNOLOGY & IT/ITES'],
     fullTitle: 'TECHNOLOGY & IT/ITES',
-    description: 'Employee background screening and enterprise trust APIs.',
+    description: 'APIs, software development and technology solutions.',
     icon: '/images/home-figma/industry-technology.svg',
   },
 ];
 
 const SOLUTIONS = [
   {
-    id: 'kyc-1',
+    id: 'products-api-saas',
     image: '/images/home-figma/solution-1.png',
-    title: 'IDENTITY & KYC VERIFICATION',
-    description: 'Verify identities and streamline digital customer onboarding.',
+    title: 'PRODUCTS (API & SaaS)',
+    description: 'Digital verification tools for startups and developers.',
+    points: [
+      'Instant Identity & e-KYC',
+      'AI Document Intelligence',
+      'KYB Corporate Verification',
+      'Digital e-Stamping',
+    ],
     flipped: false,
   },
   {
-    id: 'bgv',
+    id: 'enterprise-services',
     image: '/images/home-figma/solution-2.png',
-    title: 'BACKGROUND VERIFICATION',
-    description: 'Make informed hiring and business decisions through structured verification processes.',
+    title: 'ENTERPRISE SERVICES',
+    description: 'Verification support for HR, operations and GIDC factories.',
+    points: [
+      'Workforce Background Screening (BGV)',
+      'Institutional & Financial Due Diligence',
+      'On-Ground Physical Audits',
+      'Commercial Asset & Vehicle Tracing',
+    ],
     flipped: false,
   },
   {
-    id: 'kyc-2',
+    id: 'who-we-serve',
     image: '/images/home-figma/solution-3.png',
-    title: 'IDENTITY & KYC VERIFICATION',
-    description: 'Verify identities and streamline digital customer onboarding.',
+    title: 'WHO WE SERVE',
+    description: 'Solutions shaped around your type of business.',
+    points: [
+      'Tech Startups Suite: Self-serve APIs and instant sandboxes',
+      'Enterprise & Compliance: Keka and Zoho integrations, SLAs and tools to scale',
+      'GIDC Industrial Estates: Physical checks, factory staff vetting and contract stamping',
+    ],
     flipped: true,
   },
 ];
@@ -129,7 +147,7 @@ const WHY_CARDS = [
   },
   {
     id: 'compliance',
-    title: 'COMPLIANCE ORIENTED APPROACH',
+    title: 'COMPLIANCE-ORIENTED APPROACH',
     description: 'Solutions aligned with relevant business, regulatory and compliance requirements.',
     icon: '/images/home-figma/why-icon-3.svg',
     bgClass: 'bg-[#005299]',
@@ -155,26 +173,40 @@ export default function HomePage() {
   const { openRegisterModal } = useRegisterModal();
   const { toast } = useToast();
   const [activeIndustry, setActiveIndustry] = useState(0);
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    company: '',
+    phone: '',
+    service: '',
+    message: '',
+  });
   const { sending: isSubmitting, error, send } = useInquiryForm();
 
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.message.trim()) {
+    if (!formData.name.trim() || !formData.email.trim() || !formData.phone.trim()) {
       toast({
-        title: 'Please fill all fields',
-        description: 'Name, email, phone number and message are required.',
+        title: 'Please fill required fields',
+        description: 'Full Name, Business Email, and Phone Number are required.',
         variant: 'destructive',
       });
       return;
     }
 
-    if (!(await send({ ...formData, subject: 'Home page message', type: 'general' }))) return;
+    const { service, ...fields } = formData;
+    const sent = await send({
+      ...fields,
+      interests: service ? [service] : [],
+      subject: 'Business inquiry',
+      type: 'general',
+    });
+    if (!sent) return;
     toast({
-      title: 'Message sent!',
+      title: 'Business inquiry submitted!',
       description: 'Thank you for reaching out. Our team will contact you shortly.',
     });
-    setFormData({ name: '', email: '', phone: '', message: '' });
+    setFormData({ name: '', email: '', company: '', phone: '', service: '', message: '' });
   };
 
   return (
@@ -234,28 +266,28 @@ export default function HomePage() {
 
           {/* Hero CTAs with Figma Hover Smart Animate (#DFC6FF + #8840E6 inner shadow, 620ms) */}
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-            <button
-              type="button"
-              onClick={openRegisterModal}
-              className="group relative flex h-[48px] w-[119px] items-center justify-center rounded-[18px] bg-[#b0daff] px-[35px] py-[12px] font-medium text-[18px] leading-[24px] text-[#1e1e1e] shadow-[2px_2px_5.7px_0px_rgba(0,0,0,0.25)] transition-all duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#dfc6ff] active:scale-[0.98]"
-            >
-              <span className="relative z-10">Demo</span>
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_5px_-2px_8.7px_0px_rgba(0,132,255,0.42)] transition-shadow duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:shadow-[inset_5px_-2px_8.7px_0px_rgba(136,64,230,1)]"
-              />
-            </button>
-
             <Link
               href="#solutions"
-              className="group relative flex h-[48px] w-[119px] items-center justify-center rounded-[18px] bg-white px-[35px] py-[12px] font-medium text-[18px] leading-[24px] text-[#1e1e1e] shadow-[2px_2px_5.7px_0px_rgba(0,0,0,0.25)] transition-all duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#dfc6ff] active:scale-[0.98]"
+              className="group relative flex h-[48px] items-center justify-center rounded-[18px] bg-[#b0daff] px-7 sm:px-8 py-[12px] font-medium text-[16px] sm:text-[18px] leading-[24px] text-[#1e1e1e] whitespace-nowrap shadow-[2px_2px_5.7px_0px_rgba(0,0,0,0.25)] transition-all duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#dfc6ff] active:scale-[0.98]"
             >
-              <span className="relative z-10">API</span>
+              <span className="relative z-10">Explore Our Solutions</span>
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_5px_-2px_8.7px_0px_rgba(0,132,255,0.42)] transition-shadow duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:shadow-[inset_5px_-2px_8.7px_0px_rgba(136,64,230,1)]"
               />
             </Link>
+
+            <button
+              type="button"
+              onClick={openRegisterModal}
+              className="group relative flex h-[48px] items-center justify-center rounded-[18px] bg-white px-7 sm:px-8 py-[12px] font-medium text-[16px] sm:text-[18px] leading-[24px] text-[#1e1e1e] whitespace-nowrap shadow-[2px_2px_5.7px_0px_rgba(0,0,0,0.25)] transition-all duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#dfc6ff] active:scale-[0.98] cursor-pointer"
+            >
+              <span className="relative z-10">Book a Meeting</span>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_5px_-2px_8.7px_0px_rgba(0,132,255,0.42)] transition-shadow duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:shadow-[inset_5px_-2px_8.7px_0px_rgba(136,64,230,1)]"
+              />
+            </button>
           </div>
 
           {/* Hero Visual Card (899 x 561) */}
@@ -300,10 +332,10 @@ export default function HomePage() {
                 className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_-11px_-11px_14px_0px_rgba(0,132,255,0.42),inset_19px_14px_22.3px_0px_rgba(0,132,255,0.42)]"
               />
               <p className="relative font-semibold text-[22px] sm:text-[26px] lg:text-[28px] leading-[34px]">
-                Lorem Ipsum
+                Digital Trust Shield
               </p>
               <p className="relative mt-2 font-medium text-[15px] sm:text-[17px] lg:text-[18px] leading-[24px]">
-                Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                Identity verification, compliance, and technology infrastructure built for modern businesses.
               </p>
             </div>
           </div>
@@ -311,7 +343,7 @@ export default function HomePage() {
           {/* Right Text Content */}
           <div className="lg:col-span-7 flex flex-col gap-[14px] text-white lg:pt-[2px]">
             <p className="font-medium text-[16px] sm:text-[18px] leading-[24px] text-white">
-              About Digital Rakshak
+              ABOUT DIGITALRAKSHAK
             </p>
             <h2 className="font-bold text-[30px] leading-[1.25] sm:text-[38px] sm:leading-[1.25] lg:text-[44px] lg:leading-[60px] text-white">
               A Technology Partner for Verification, Compliance and Business Operations.
@@ -334,7 +366,7 @@ export default function HomePage() {
             Solutions That Power Your Business.
           </h2>
           <p className="font-medium text-[17px] leading-[1.5] sm:text-[20px] lg:text-[22px] lg:leading-[28px] text-white/90">
-            Explore integrated verification, business intelligence and technology capabilities designed around your operational requirements.
+            From instant API checks to on-ground verification, choose what fits the way you work.
           </p>
         </div>
 
@@ -350,13 +382,21 @@ export default function HomePage() {
                   }`}
                 />
               </div>
-              <div className="mt-5 lg:mt-6 flex max-w-[325px] flex-col items-center gap-3 lg:gap-4">
-                <h3 className="font-semibold text-[22px] sm:text-[25px] lg:text-[28px] leading-[34px] text-white">
+              <div className="mt-5 lg:mt-6 flex w-full max-w-[390px] flex-col items-center gap-3">
+                <h3 className="font-semibold text-[22px] sm:text-[25px] lg:text-[26px] leading-[32px] text-white">
                   {item.title}
                 </h3>
-                <p className="font-medium text-[16px] sm:text-[17px] lg:text-[18px] leading-[24px] text-white/90">
+                <p className="font-medium text-[15px] sm:text-[16px] lg:text-[17px] leading-[24px] text-white/90">
                   {item.description}
                 </p>
+                <ul className="mt-1 space-y-2 text-left text-sm sm:text-[15px] text-white/80 leading-snug w-full">
+                  {item.points.map((point) => (
+                    <li key={point} className="flex items-start gap-2.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#76bbf8] shrink-0 mt-2" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           ))}
@@ -589,7 +629,48 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ================= 7. BUILT WITH TRUST. SECURED BY COMPLIANCE. ================= */}
+      {/* ================= 7. OUR PARTNERS ================= */}
+      <section className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[60px] py-10 sm:py-12 lg:py-14">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-[14px] text-center text-white">
+          <p className="font-medium text-[16px] sm:text-[18px] leading-[24px]">
+            OUR PARTNERS
+          </p>
+          <h2 className="font-bold text-[30px] leading-[1.25] sm:text-[38px] sm:leading-[1.25] lg:text-[44px] lg:leading-[60px]">
+            Building Connections Through Collaboration.
+          </h2>
+          <p className="font-medium text-[17px] leading-[1.5] sm:text-[20px] lg:text-[22px] lg:leading-[28px] text-white/90 max-w-[960px]">
+            Working with relevant technology and business partners to support our digital trust and technology ecosystem.
+          </p>
+        </div>
+
+        <div className="mt-8 lg:mt-10 mx-auto max-w-[1280px] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          {[
+            { name: 'Identity & e-KYC Ecosystem', icon: Fingerprint },
+            { name: 'Banking & Financial Rails', icon: Landmark },
+            { name: 'Cloud & Security Infrastructure', icon: Cloud },
+            { name: 'Enterprise Compliance Network', icon: ShieldCheck },
+            { name: 'Academic & Employment Registries', icon: GraduationCap },
+            { name: 'Digital Trust & e-Sign', icon: FileCheck2 },
+          ].map((partner) => {
+            const Icon = partner.icon;
+            return (
+              <div
+                key={partner.name}
+                className="group flex flex-col items-center justify-center text-center rounded-[18px] border border-white/10 bg-[#0b1020]/70 hover:bg-[#111830] hover:border-[#76bbf8]/40 px-4 py-6 transition-all duration-300"
+              >
+                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#b0daff]/15 border border-[#b0daff]/30 text-[#76bbf8] group-hover:scale-105 transition-transform">
+                  <Icon className="h-6 w-6" />
+                </div>
+                <span className="text-xs sm:text-sm font-semibold text-white/90 leading-snug">
+                  {partner.name}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ================= 8. BUILT WITH TRUST. SECURED BY DESIGN. ================= */}
       <section className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[60px] py-8 sm:py-10 lg:py-12">
         <div className="mx-auto max-w-[1280px] rounded-2xl border border-white/10 bg-[#0b1020]/70 backdrop-blur-xl px-4 py-6 sm:px-6 sm:py-7">
           {/* Header with side lines */}
@@ -605,7 +686,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ================= 8. CONTACT FORM SECTION ================= */}
+      {/* ================= 8. BUSINESS INQUIRY SECTION ================= */}
       <section className="relative z-10 pt-6 pb-12 lg:pt-8 lg:pb-16">
         <div
           aria-hidden="true"
@@ -618,82 +699,118 @@ export default function HomePage() {
           />
         </div>
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[66px]">
-        <div className="rounded-[18px] bg-[#e6f3ff] px-5 py-8 sm:px-10 sm:py-12 lg:px-[40px] lg:py-[63px]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-[44px] items-stretch">
-            {/* Left Image (624 x 589) */}
-            <div className="lg:col-span-6 overflow-hidden rounded-[18px]">
-              <img
-                src="/images/home-figma/contact-visual.png"
-                alt="Contact DigitalRakshak"
-                className="h-[260px] sm:h-[380px] lg:h-[589px] w-full object-cover rounded-[18px]"
-              />
-            </div>
+          <div className="mx-auto mb-8 lg:mb-10 flex max-w-[1050px] flex-col items-center gap-[12px] text-center text-white">
+            <p className="font-medium text-[16px] sm:text-[18px] leading-[24px]">
+              BUSINESS INQUIRY
+            </p>
+            <h2 className="font-bold text-[30px] leading-[1.25] sm:text-[38px] sm:leading-[1.25] lg:text-[44px] lg:leading-[56px]">
+              Let&apos;s Discuss Your Business Requirements.
+            </h2>
+            <p className="font-medium text-[16px] leading-[1.5] sm:text-[18px] lg:text-[20px] lg:leading-[28px] text-white/90">
+              Looking for verification services, API integration, technology solutions or business support? Connect with DigitalRakshak to explore the right approach for your organisation.
+            </p>
+          </div>
 
-            {/* Right Form */}
-            <form
-              onSubmit={handleContactSubmit}
-              className="lg:col-span-6 flex flex-col justify-between gap-5 lg:gap-[30px]"
-            >
-              <div className="flex flex-col gap-5 lg:gap-[30px]">
-                <input
-                  type="text"
-                  placeholder="Name"
-                  maxLength={255}
-                  autoComplete="name"
-                  aria-label="Name"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="h-[72px] sm:h-[88px] lg:h-[105px] w-full rounded-[18px] border border-[#003059] bg-[#f5f5f5] px-6 sm:px-[44px] font-medium text-[17px] sm:text-[18px] leading-[24px] text-[#1e1e1e] placeholder:text-[#7a7979] shadow-[inset_2px_5px_4px_0px_rgba(0,0,0,0.25)] focus:outline-none focus:ring-2 focus:ring-[#007ae6]"
+          <div className="rounded-[18px] bg-[#e6f3ff] px-5 py-8 sm:px-10 sm:py-10 lg:px-[40px] lg:py-[48px]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-[44px] items-stretch">
+              {/* Left Image (624 x 589) */}
+              <div className="lg:col-span-6 overflow-hidden rounded-[18px]">
+                <img
+                  src="/images/home-figma/contact-visual.png"
+                  alt="Contact DigitalRakshak"
+                  className="h-[260px] sm:h-[380px] lg:h-full lg:min-h-[560px] w-full object-cover rounded-[18px]"
                 />
+              </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-[20px]">
+              {/* Right Form */}
+              <form
+                onSubmit={handleContactSubmit}
+                className="lg:col-span-6 flex flex-col justify-between gap-4 lg:gap-5"
+              >
+                <h3 className="font-bold text-[24px] sm:text-[28px] leading-tight text-[#0a1e36]">
+                  Tell Us What You Need.
+                </h3>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <input
+                    type="text"
+                    required
+                    placeholder="Full Name*"
+                    aria-label="Full Name"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className="h-[58px] w-full rounded-[14px] border border-[#003059] bg-[#f5f5f5] px-5 font-medium text-[15px] sm:text-[16px] text-[#1e1e1e] placeholder:text-[#7a7979] shadow-[inset_2px_4px_4px_0px_rgba(0,0,0,0.18)] focus:outline-none focus:ring-2 focus:ring-[#007ae6]"
+                  />
+
                   <input
                     type="email"
-                    maxLength={255}
-                    autoComplete="email"
-                    placeholder="Email"
-                    aria-label="Email"
+                    required
+                    placeholder="Business Email*"
+                    aria-label="Business Email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="h-[72px] sm:h-[88px] lg:h-[105px] w-full min-w-0 rounded-[18px] border border-[#003059] bg-[#f5f5f5] px-6 sm:px-[32px] font-medium text-[17px] sm:text-[18px] leading-[24px] text-[#1e1e1e] placeholder:text-[#7a7979] shadow-[inset_2px_5px_4px_0px_rgba(0,0,0,0.25)] focus:outline-none focus:ring-2 focus:ring-[#007ae6]"
+                    className="h-[58px] w-full rounded-[14px] border border-[#003059] bg-[#f5f5f5] px-5 font-medium text-[15px] sm:text-[16px] text-[#1e1e1e] placeholder:text-[#7a7979] shadow-[inset_2px_4px_4px_0px_rgba(0,0,0,0.18)] focus:outline-none focus:ring-2 focus:ring-[#007ae6]"
                   />
+
+                  <input
+                    type="text"
+                    placeholder="Company Name"
+                    aria-label="Company Name"
+                    value={formData.company}
+                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                    className="h-[58px] w-full rounded-[14px] border border-[#003059] bg-[#f5f5f5] px-5 font-medium text-[15px] sm:text-[16px] text-[#1e1e1e] placeholder:text-[#7a7979] shadow-[inset_2px_4px_4px_0px_rgba(0,0,0,0.18)] focus:outline-none focus:ring-2 focus:ring-[#007ae6]"
+                  />
+
                   <input
                     type="tel"
-                    maxLength={50}
-                    autoComplete="tel"
-                    placeholder="Phone number"
-                    aria-label="Phone number"
+                    required
+                    placeholder="Phone Number*"
+                    aria-label="Phone Number"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="h-[72px] sm:h-[88px] lg:h-[105px] w-full min-w-0 rounded-[18px] border border-[#003059] bg-[#f5f5f5] px-6 sm:px-[32px] font-medium text-[17px] sm:text-[18px] leading-[24px] text-[#1e1e1e] placeholder:text-[#7a7979] shadow-[inset_2px_5px_4px_0px_rgba(0,0,0,0.25)] focus:outline-none focus:ring-2 focus:ring-[#007ae6]"
+                    className="h-[58px] w-full rounded-[14px] border border-[#003059] bg-[#f5f5f5] px-5 font-medium text-[15px] sm:text-[16px] text-[#1e1e1e] placeholder:text-[#7a7979] shadow-[inset_2px_4px_4px_0px_rgba(0,0,0,0.18)] focus:outline-none focus:ring-2 focus:ring-[#007ae6]"
                   />
                 </div>
 
+                <select
+                  aria-label="Service of Interest"
+                  value={formData.service}
+                  onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+                  className="h-[58px] w-full rounded-[14px] border border-[#003059] bg-[#f5f5f5] px-5 font-medium text-[15px] sm:text-[16px] text-[#1e1e1e] shadow-[inset_2px_4px_4px_0px_rgba(0,0,0,0.18)] focus:outline-none focus:ring-2 focus:ring-[#007ae6]"
+                >
+                  <option value="">Service of Interest</option>
+                  <option value="Identity & KYC Verification">Identity &amp; KYC Verification</option>
+                  <option value="Background Verification (BGV)">Background Verification (BGV)</option>
+                  <option value="API Integration & Marketplace">API Integration &amp; Marketplace</option>
+                  <option value="Technology & Security Solutions">Technology &amp; Security Solutions</option>
+                  <option value="Digital Transformation Services">Digital Transformation Services</option>
+                  <option value="Other">Other</option>
+                </select>
+
                 <textarea
-                  placeholder="Message"
-                  maxLength={4000}
-                  aria-label="Message"
+                  placeholder="Your Message"
+                  aria-label="Your Message"
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="h-[160px] sm:h-[190px] lg:h-[227px] w-full resize-none rounded-[18px] border border-[#003059] bg-[#f5f5f5] px-6 py-6 sm:px-[49px] sm:py-[36px] font-medium text-[17px] sm:text-[18px] leading-[24px] text-[#1e1e1e] placeholder:text-[#7a7979] shadow-[inset_2px_5px_4px_0px_rgba(0,0,0,0.25)] focus:outline-none focus:ring-2 focus:ring-[#007ae6]"
+                  className="h-[140px] sm:h-[160px] w-full resize-none rounded-[14px] border border-[#003059] bg-[#f5f5f5] px-5 py-4 font-medium text-[15px] sm:text-[16px] text-[#1e1e1e] placeholder:text-[#7a7979] shadow-[inset_2px_4px_4px_0px_rgba(0,0,0,0.18)] focus:outline-none focus:ring-2 focus:ring-[#007ae6]"
                 />
-                <InquiryStatus sending={isSubmitting} error={error} className="text-red-700" />
-              </div>
 
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="relative flex h-[48px] w-full items-center justify-center rounded-[18px] bg-[#b0daff] px-[35px] py-[12px] font-medium text-[18px] leading-[24px] text-[#1e1e1e] shadow-[2px_2px_5.7px_0px_rgba(0,0,0,0.25)] transition-transform duration-200 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-70"
-              >
-                <span>{isSubmitting ? 'Submitting...' : 'Submit'}</span>
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_5px_-2px_8.7px_0px_rgba(0,132,255,0.42)]"
-                />
-              </button>
-            </form>
+                <InquiryStatus sending={isSubmitting} error={error} className="text-red-700" />
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="relative flex h-[52px] w-full items-center justify-center rounded-[14px] bg-[#b0daff] px-[35px] py-[12px] font-semibold text-[17px] sm:text-[18px] leading-[24px] text-[#1e1e1e] shadow-[2px_2px_5.7px_0px_rgba(0,0,0,0.25)] transition-transform duration-200 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-70 cursor-pointer"
+                >
+                  <span>{isSubmitting ? 'Submitting...' : 'Submit Business Inquiry →'}</span>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_5px_-2px_8.7px_0px_rgba(0,132,255,0.42)]"
+                  />
+                </button>
+              </form>
+            </div>
           </div>
-        </div>
         </div>
       </section>
     </div>
