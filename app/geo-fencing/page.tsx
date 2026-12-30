@@ -1,1230 +1,247 @@
-"use client";
-import { openGlobalRegisterModal } from "@/components/register-modal-provider"
-
-import { useState } from "react";
-import {
-    MapPin,
-    ArrowRight,
-    CheckCircle2,
-    Check,
-    ChevronDown,
-    ShieldCheck,
-    Globe,
-    Zap,
-    Lock,
-    Users,
-    AlertTriangle,
-    Wifi,
-    Eye,
-    Database,
-    Smartphone,
-    BarChart3,
-} from "lucide-react";
-
-const assetPathPrefix = "/assets";
-
-const imgSvgRepoIconCarrier = `${assetPathPrefix}/e8dc9.svg`;
-const imgFrame19 = `${assetPathPrefix}/643e6.png`;
-const imgFrame20 = `${assetPathPrefix}/Frame 20.png`;
-const imgFrame22 = `${assetPathPrefix}/Frame 22.png`;
-const imgFrame77 = `${assetPathPrefix}/Frame 77.png`;
-const imgRectangle6 = `${assetPathPrefix}/Rectangle 6.png`;
-const imgRectangle7 = `${assetPathPrefix}/Rectangle 7.png`;
-const imgEllipse21 = `${assetPathPrefix}/Ellipse 21.png`;
-const imgEllipse19 = `${assetPathPrefix}/Ellipse 19.png`;
-const imgEllipse22 = `${assetPathPrefix}/e2585.svg`;
-const imgSvgRepoIconCarrier6 = `${assetPathPrefix}/52ecf.svg`;
-const imgVector2 = `${assetPathPrefix}/50101.svg`;
-
-const faqItems = [
-    {
-        q: "1. How does DigitalRakshak prevent candidates from using VPNs or mock location apps to cheat the check?",
-        a: "Our system is built with robust anti-spoofing technology. The DigitalRakshak API does not just look at raw latitude and longitude coordinates; it actively analyzes the network routing and device environment. It automatically detects and flags active VPN connections, proxy servers, residential proxies, and Android/iOS mock location emulators, preventing candidates from faking their location.",
-    },
-    {
-        q: "2. Does this service track employees 24/7? How is candidate privacy protected?",
-        a: "Absolutely not. DigitalRakshak strictly respects user privacy and complies with data protection frameworks. The geo-fencing location check is entirely event-driven or shift-bound. Location data is only requested and processed during designated parametersâ€”such as at the exact moment of a background check submission, or exclusively during active shift login hours. Continuous 24/7 tracking is never performed.",
-    },
-    {
-        q: "3. How does candidate consent work for geo-fenced verification?",
-        a: "Transparency is core to our process. We never pull location data silently. Candidates must explicitly grant location permissions on their device through a secure browser prompt or dedicated mobile integration web-link. If a candidate denies consent, the system logs it, and the HR/recruiting team is immediately notified to handle the compliance step manually.",
-    },
-    {
-        q: "4. What types of remote hiring fraud does this service actively stop?",
-        a: "This service specifically eliminates two major remote work risks:\n\n1. Proxy Hiring Fraud: Where a highly qualified candidate clears the interview, but an entirely different person logs in from a different location to do the day-to-day job.\n\n2. Geographical Moonlighting / Compliance Violations: Where employees process sensitive corporate or client data outside of their contractually agreed-upon secure home address (e.g., working from an unauthorized offshore country, a public cafe, or an unapproved state with different tax/regulatory laws).",
-    },
-    {
-        q: "5. Can Geo-Fencing BGV integrate into existing HRMS and ATS platforms?",
-        a: "Yes. DigitalRakshak offers developer-friendly REST APIs and webhooks that integrate smoothly into Workday, SAP SuccessFactors, Darwinbox, Zoho People, and custom in-house HRMS and background verification portals.",
-    },
-    {
-        q: "6. What is the response latency and SLA for location verification?",
-        a: "DigitalRakshak guarantees sub-300ms verification response latency with a 99.99% uptime SLA backed by enterprise redundant cloud infrastructure.",
-    },
-];
-
-/* â”€â”€ 1. HERO SECTION (Identical visual design to gst-verification-api) â”€â”€ */
-function HeroSection() {
-    return (
-        <section className="relative min-h-0 lg:min-h-[100dvh] overflow-hidden px-[5%] lg:px-[6%] flex flex-col justify-between pt-24 sm:pt-28 lg:pt-24 pb-12 sm:pb-16">
-            {/* Background Video with instant poster and gradient overlay */}
-            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-                <video
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    poster="/bg-frame-poster.jpg"
-                    className="w-full h-full object-cover object-bottom"
-                >
-                    <source src="/bg-frame.webm" type="video/webm" />
-                    <source src="/bg-frame.mp4" type="video/mp4" />
-                </video>
-                <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/40 to-black/90 lg:to-transparent" />
-            </div>
-
-            {/* Center Hero content - fits on screen */}
-            <div className="relative z-10 flex-1 flex items-center py-4 lg:py-8">
-                <div className="w-full max-w-[1400px] mx-auto grid lg:grid-cols-12 gap-8 xl:gap-12 items-center">
-                    {/* Left content */}
-                    <div className="lg:col-span-5 flex flex-col justify-between text-left">
-                        <div>
-                            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/30 text-blue-300 text-xs sm:text-sm font-semibold tracking-wider uppercase mb-3">
-                                Location Intelligence API For Enterprises
-                            </span>
-                            <h1 className="text-white text-[clamp(28px,7vw,56px)] font-black leading-[1.1] tracking-tight">
-                                Geo-Fencing BGV<br />Services (GBS)
-                            </h1>
-                            <p className="text-white text-[15px] sm:text-[18px] lg:text-[22px] font-medium mt-3 sm:mt-4">
-                                Real-time, location-intelligent verification for the modern, distributed workforce.
-                            </p>
-                        </div>
-
-                        <div className="mt-5 sm:mt-8 lg:mt-10">
-                            <p className="text-white/90 text-[14px] sm:text-[16px] lg:text-[18px] font-normal leading-relaxed max-w-[540px]">
-                                Effortlessly verify candidate address claims, enforce work-from-home compliance boundaries, detect proxy logins, and validate the real-time presence of your on-field or remote workforce with robust anti-spoofing.
-                            </p>
-                            <div className="flex gap-3 sm:gap-4 mt-5 sm:mt-6 items-center flex-wrap">
-                                <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center gap-2 cursor-pointer">
-                                    <span>Get API Access</span>
-                                    <ArrowRight className="w-4 h-4" />
-                                </button>
-                                <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-white hover:bg-gray-100 text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all cursor-pointer">
-                                    Book a Meeting
-                                </button>
-                            </div>
-
-                            {/* Tag capabilities */}
-                            <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
-                                <span className="flex items-center gap-1.5"><MapPin className="w-4 h-4 text-[#76bbf8]" /> Real-Time GPS Ping</span>
-                                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> Anti-Spoofing &amp; VPN Block</span>
-                                <span className="flex items-center gap-1.5"><Lock className="w-4 h-4 text-[#76bbf8]" /> Tamper-Proof Timestamps</span>
-                                <span className="flex items-center gap-1.5"><Zap className="w-4 h-4 text-[#76bbf8]" /> &lt; 300ms SLA</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Right â€“ product screenshots (identical to gst-verification-api) */}
-                    <div className="lg:col-span-7 relative flex justify-center lg:justify-end items-center w-full mt-4 lg:mt-0">
-                        <div className="flex items-center gap-3 sm:gap-6 md:gap-8 w-full max-w-[650px] lg:max-w-none mx-auto">
-                            {/* Main card - left */}
-                            <div className="flex-[326] rounded-[16px] sm:rounded-[22px] lg:rounded-[26px] overflow-hidden shadow-2xl border border-white/10 aspect-[326/354] bg-[#f2f4f7]">
-                                <img
-                                    alt="Geo-Fencing BGV Dashboard"
-                                    className="w-full h-full object-cover object-center"
-                                    src={imgFrame19}
-                                />
-                            </div>
-
-                            {/* Right stacked cards */}
-                            <div className="flex-[175] flex flex-col justify-between self-stretch gap-2.5 sm:gap-4">
-                                <div className="rounded-[12px] sm:rounded-[18px] lg:rounded-[22px] overflow-hidden shadow-2xl border border-white/10 aspect-square">
-                                    <img
-                                        alt="Feature preview 1"
-                                        className="w-full h-full object-cover"
-                                        src={imgRectangle6}
-                                    />
-                                </div>
-                                <div className="rounded-[12px] sm:rounded-[18px] lg:rounded-[22px] overflow-hidden shadow-2xl border border-white/10 aspect-square">
-                                    <img
-                                        alt="Feature preview 2"
-                                        className="w-full h-full object-cover"
-                                        src={imgRectangle7}
-                                    />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
-}
-
-/* â”€â”€ 2. FEATURE CARD (Identical to gst-verification-api) â”€â”€ */
-function FeatureCard({
-    icon,
-    title,
-    desc,
-}: {
-    icon: string;
-    title: string;
-    desc: string;
-}) {
-    return (
-        <div className="relative w-full max-w-[235px] mt-6 mx-auto flex-shrink-0 flex flex-col justify-start transition-transform duration-300 hover:-translate-y-1.5 group">
-            {/* Top glowing circular badge - perfectly centered */}
-            <div className="absolute -top-6 left-1/2 -translate-x-1/2 z-20 w-12 h-12 rounded-full bg-[#0088FF]/50 border-2 border-[#38bdf8]/70 shadow-[0_0_22px_rgba(0,136,255,0.65)] backdrop-blur-md flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:shadow-[0_0_28px_rgba(0,136,255,0.9)]">
-                <img
-                    alt=""
-                    src={icon}
-                    className="w-6 h-6 object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]"
-                />
-            </div>
-
-            {/* Card Body with exact Figma styling */}
-            <div className="w-full min-h-[220px] rounded-[18px] bg-[#5173C2]/45 border border-[#6b8cd8]/35 backdrop-blur-md px-4 pt-9 pb-5 text-center sm:text-left flex flex-col justify-start h-full shadow-[0_10px_25px_rgba(0,0,0,0.35)]">
-                <p className="text-white text-[16px] sm:text-[17px] font-semibold leading-[22px] sm:leading-[24px] mb-2.5">
-                    {title}
-                </p>
-                <p className="text-white/90 text-[13px] sm:text-[13.5px] font-normal leading-[19px] sm:leading-[21px]">
-                    {desc}
-                </p>
-            </div>
-        </div>
-    );
-}
-
-function WhatCanYouDoSection() {
-    const cards = [
-        {
-            title: "1. Eradicate Proxy Fraud",
-            desc: "Stop candidates who pass interviews but hand over daily work and laptop access to unauthorized third parties.",
-            icon: imgSvgRepoIconCarrier,
-        },
-        {
-            title: "2. Enforce Compliance Boundaries",
-            desc: "Ensure employees processing sensitive customer data work strictly from authorized home addresses, not public cafes.",
-            icon: imgSvgRepoIconCarrier,
-        },
-        {
-            title: "3. Automate Field Auditing",
-            desc: "Instantly verify field agents, delivery partners, and managers are physically present at designated client sites.",
-            icon: imgSvgRepoIconCarrier,
-        },
-        {
-            title: "4. Block VPN & GPS Spoofing",
-            desc: "Detect and block active VPNs, mock location apps, residential proxies, and GPS spoofing emulators automatically.",
-            icon: imgSvgRepoIconCarrier,
-        },
-        {
-            title: "5. Privacy-First Consent Check",
-            desc: "Event-driven, shift-bound checks based on absolute user consent. Never 24/7 tracking, strictly aligned with data standards.",
-            icon: imgSvgRepoIconCarrier,
-        },
-    ];
-
-    return (
-        <section id="api-product" className="relative pt-10 sm:pt-14 pb-8 sm:pb-12 px-[5%] lg:px-[6%]">
-            {/* Ellipse 19 glow (same as gst-verification-api) */}
-            <div className="absolute left-[-10%] top-[-10%] w-full max-w-[848px] pointer-events-none select-none opacity-70 mix-blend-screen">
-                <img
-                    alt=""
-                    className="w-full h-full object-contain"
-                    src={imgEllipse19}
-                />
-            </div>
-
-            <div className="relative z-10 max-w-[1400px] mx-auto">
-                <h2 className="text-white text-[clamp(24px,4vw,42px)] font-bold text-center tracking-tight mb-3">
-                    What Can You Do with Geo-Fencing BGV
-                </h2>
-                <p className="text-white/70 text-[15px] sm:text-[17px] text-center max-w-[700px] mx-auto mb-14 sm:mb-20">
-                    Cover modern remote work compliance, field operations auditing, and automated fraud protection across your enterprise.
-                </p>
-
-                {/* Cards grid layout */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-10 sm:gap-y-16 justify-items-center">
-                    {cards.map((c, i) => (
-                        <FeatureCard key={i} icon={c.icon} title={c.title} desc={c.desc} />
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-}
-
-/* â”€â”€ 3. VERIFICATION CARDS SECTION (Big blue border box identical to gst-verification-api) â”€â”€ */
-function VerificationCardsSection() {
-    return (
-        <section className="relative py-8 sm:py-12 px-[5%] lg:px-[6%]">
-            <div className="relative z-10 max-w-[1240px] mx-auto">
-                <h2 className="text-white text-[24px] sm:text-[32px] lg:text-[36px] font-bold text-center tracking-tight mb-3">
-                    Traditional Physical BGV | DigitalRakshak Geo-Fencing BGV
-                </h2>
-                <p className="text-white/70 text-[14px] sm:text-[16px] text-center max-w-[650px] mx-auto mb-10 sm:mb-14">
-                    Compare traditional physical address checks with automated, real-time location intelligence.
-                </p>
-
-                {/* Outer Blue Border Box */}
-                <div className="relative bg-[#040d24]/70 border-2 border-[#1677ff] rounded-[22px] p-6 sm:p-9 lg:p-12 shadow-[0_0_35px_rgba(22,119,255,0.35)] backdrop-blur-md">
-                    <div className="grid md:grid-cols-2 gap-8 sm:gap-10 lg:gap-14 divide-y md:divide-y-0 md:divide-x divide-white/15">
-                        {/* Traditional Physical BGV */}
-                        <div className="md:pr-8 lg:pr-12 pb-6 md:pb-0">
-                            <div className="flex items-center gap-3 mb-3">
-                                <div className="relative flex items-center justify-center size-7 flex-shrink-0">
-                                    <img
-                                        alt=""
-                                        className="w-[200%] h-[200%] max-w-none"
-                                        src={imgEllipse22}
-                                    />
-                                    <div className="absolute top-[1px] left-[-1px] z-10 overflow-hidden size-5">
-                                        <img
-                                            alt=""
-                                            className="w-full h-full"
-                                            src={imgSvgRepoIconCarrier6}
-                                        />
-                                    </div>
-                                </div>
-                                <h3 className="text-white text-[20px] sm:text-[23px] font-semibold leading-tight">
-                                    Traditional Physical Address BGV
-                                </h3>
-                            </div>
-                            <p className="text-white/70 text-[13.5px] font-normal leading-relaxed mb-4 sm:mb-5">
-                                Manual, static, and slow paper-based field verification.
-                            </p>
-                            <ol className="text-white/90 text-[14px] sm:text-[15px] font-medium leading-[26px] list-decimal list-inside space-y-1.5 pl-1">
-                                {[
-                                    "7 to 10 business days turnaround time (Requires manual visits)",
-                                    "Easily fooled by fake rental agreements & utility bills",
-                                    "Static, one-time historical proof with zero ongoing insight",
-                                    "High operational costs per courier and physical visit",
-                                    "Inability to verify distributed or remote work-from-home locations",
-                                    "Prone to field agent human bias and reporting delays",
-                                ].map((item) => (
-                                    <li key={item}>{item}</li>
-                                ))}
-                            </ol>
-                        </div>
-
-                        {/* DigitalRakshak Geo-Fencing BGV */}
-                        <div className="pt-6 md:pt-0 md:pl-8 lg:pl-12">
-                            <div className="flex items-center gap-3 mb-3">
-                                <div className="relative flex items-center justify-center size-7 flex-shrink-0">
-                                    <img
-                                        alt=""
-                                        className="w-[200%] h-[200%] max-w-none"
-                                        src={imgEllipse22}
-                                    />
-                                    <div className="absolute top-[1px] left-[-1px] z-10 overflow-hidden size-5">
-                                        <img
-                                            alt=""
-                                            className="w-full h-full"
-                                            src={imgSvgRepoIconCarrier6}
-                                        />
-                                    </div>
-                                </div>
-                                <h3 className="text-white text-[20px] sm:text-[23px] font-semibold leading-tight">
-                                    DigitalRakshak Geo-Fencing BGV
-                                </h3>
-                            </div>
-                            <p className="text-white/70 text-[13.5px] font-normal leading-relaxed mb-4 sm:mb-5">
-                                Instant, anti-spoofing location verification with tamper-proof logs.
-                            </p>
-                            <ol className="text-white/90 text-[14px] sm:text-[15px] font-medium leading-[26px] list-decimal list-inside space-y-1.5 pl-1">
-                                {[
-                                    "Instant, real-time validation in sub-seconds",
-                                    "Blocks VPNs, emulators, residential proxies, and mock GPS apps",
-                                    "Dynamic tracking for on-field or shift-based workforce needs",
-                                    "Fraction of the cost via fully automated digital APIs",
-                                    "Tamper-proof timestamp logged directly into your BGV dashboard",
-                                    "Absolute candidate privacy with event-driven consent prompts",
-                                    "Automatic perimeter alert ('Inside' or 'Outside' boundaries)",
-                                ].map((item) => (
-                                    <li key={item}>{item}</li>
-                                ))}
-                            </ol>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
-}
-
-/* â”€â”€ 4. CONNECT API SECTION (Identical dual-column layout to gst-verification-api) â”€â”€ */
-function ConnectAPISection() {
-    const workflows = [
-        {
-            title: "Remote Work & IT Zero-Trust Compliance",
-            desc: "Verify that employees processing sensitive financial or customer data log in exclusively from their contractually authorized home location.",
-        },
-        {
-            title: "Anti-Proxy Remote Hiring Security",
-            desc: "Ensure the candidate who clears technical interviews is the exact individual operating the company workstation during working hours.",
-        },
-        {
-            title: "On-Field Workforce & Logistics Auditing",
-            desc: "Validate real-time presence of delivery partners, area managers, and service technicians at designated client sites without paper sign-offs.",
-        },
-    ];
-
-    return (
-        <section className="relative pt-8 sm:pt-10 lg:pt-12 pb-7 sm:pb-9 px-[5%] lg:px-[6%] overflow-hidden">
-            <div className="relative z-10 max-w-[1240px] mx-auto">
-                {/* Section Heading */}
-                <h2 className="text-white text-[24px] sm:text-[30px] lg:text-[36px] font-bold text-center tracking-tight mb-12 sm:mb-16">
-                    Connect Geo-Fencing BGV API With Your Existing System
-                </h2>
-
-                {/* 2-Column Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 xl:gap-20 items-start justify-items-center">
-                    {/* LEFT COLUMN: Blue Box + Integrate with */}
-                    <div className="w-full max-w-[543px] flex flex-col">
-                        <div className="w-full min-h-[190px] h-auto bg-gradient-to-b from-[#b2daff] to-[#92c8fc] border-2 border-[#54b4ff] rounded-[20px] p-6 sm:p-8 flex items-center shadow-[0_0_35px_rgba(84,180,255,0.45),0_0_12px_rgba(84,180,255,0.3)]">
-                            <p className="text-[#081a2e] text-[15px] sm:text-[16px] lg:text-[17px] font-normal leading-[1.65]">
-                                Traditional physical address verification checks only prove where a candidate claims to live on paperâ€”not where they are actually operating today. API integration options for enterprise HRMS, background screening portals, and field operations platforms.
-                            </p>
-                        </div>
-
-                        <h4 className="text-white font-bold text-[18px] sm:text-[20px] mt-8 mb-4">
-                            Integrate with:
-                        </h4>
-
-                        <div className="space-y-3 text-white/90 text-[14px] sm:text-[15px] font-medium pl-1">
-                            <div>1. HRMS &amp; applicant tracking systems (ATS)</div>
-                            <div>2. Remote employee onboarding &amp; screening portals</div>
-                            <div>3. Field force automation &amp; delivery rider platforms</div>
-                            <div>4. IT security &amp; zero-trust access gateway policies</div>
-                            <div>5. Call center &amp; BPO compliance monitoring systems</div>
-                            <div>6. Enterprise technology &amp; audit compliance platforms</div>
-                        </div>
-
-                        <p className="text-white/80 text-[13.5px] sm:text-[14.5px] leading-relaxed mt-6 pl-1">
-                            The Geo-Fencing BGV API provides webhook and real-time pass-through capabilities for automated compliance pipelines.
-                        </p>
-                    </div>
-
-                    {/* RIGHT COLUMN: Practical Business Workflows */}
-                    <div className="w-full max-w-[543px] flex flex-col">
-                        <h3 className="text-white font-bold text-[22px] sm:text-[24px] mb-6">
-                            Practical Business Workflows
-                        </h3>
-
-                        <div className="space-y-5 sm:space-y-6">
-                            {workflows.map((wf) => (
-                                <div
-                                    key={wf.title}
-                                    className="bg-gradient-to-r from-[#ebd6ff] via-[#e2c4ff] to-[#d8b0ff] border-2 border-[#d896ff] rounded-[20px] p-6 sm:px-8 sm:py-6 shadow-[0_0_30px_rgba(216,145,255,0.45),0_0_10px_rgba(216,145,255,0.3)] transition-transform duration-200 hover:scale-[1.01]"
-                                >
-                                    <h4 className="text-[#090e24] font-bold text-[18px] sm:text-[19px] mb-2">
-                                        {wf.title}
-                                    </h4>
-                                    <p className="text-[#1a2038] text-[13px] sm:text-[14px] leading-relaxed font-normal">
-                                        {wf.desc}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-
-                {/* Centered Book a Demo CTA */}
-                <div className="mt-6 sm:mt-8 flex justify-center">
-                    <button type="button" onClick={() => openGlobalRegisterModal()} className="inline-flex items-center justify-center bg-[#b0daff] hover:bg-[#8ec7fc] text-[#081a2e] font-semibold text-[15px] sm:text-[16px] py-3.5 px-12 rounded-[18px] shadow-[0_4px_20px_rgba(0,0,0,0.35)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer">
-                        Book a Demo
-                    </button>
-                </div>
-            </div>
-        </section>
-    );
-}
-
-/* â”€â”€ 5. HOW IT WORKS (Identical interactive step-toggle to gst-verification-api) â”€â”€ */
-function HowItWorksSection() {
-    const [activeStep, setActiveStep] = useState<number | null>(1);
-
-    const stepsData = [
-        {
-            id: 1,
-            title: "1. Define the Geo-Fence Boundary",
-            image: "/images/how-it-works-step.png",
-            content: (
-                <div className="space-y-2 text-[#4b5563] text-[13.5px] sm:text-[14.5px] leading-relaxed pt-2">
-                    <p>
-                        The employer sets up authorized geographical boundaries (e.g., a specific radius around an approved residential address or a corporate client office) via the DigitalRakshak portal or REST API.
-                    </p>
-                    <p className="font-medium text-[#1f2937]">Customizable boundary parameters include:</p>
-                    <div className="space-y-1.5 pl-3 text-[#374151]">
-                        <div className="flex items-center gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>Radius in meters around home address</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>Multi-point corporate client polygons</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>State and regional tax jurisdictions</span>
-                        </div>
-                    </div>
-                </div>
-            ),
-        },
-        {
-            id: 2,
-            title: "2. Secure, Consent-Based Ping",
-            image: "/images/how-it-works-step.png",
-            content: (
-                <div className="space-y-2 text-[#4b5563] text-[13.5px] sm:text-[14.5px] leading-relaxed pt-2">
-                    <p>
-                        The candidate or employee receives a secure mobile prompt or app notification requesting explicit permission to verify their location coordinates.
-                    </p>
-                    <p className="text-[#1f2937] font-medium">
-                        Transparency is core: We never pull location data silently or without verified user consent.
-                    </p>
-                </div>
-            ),
-        },
-        {
-            id: 3,
-            title: "3. Anti-Spoofing Location Check",
-            image: "/images/how-it-works-step.png",
-            content: (
-                <div className="space-y-2 text-[#4b5563] text-[13.5px] sm:text-[14.5px] leading-relaxed pt-2">
-                    <p>
-                        Our advanced engine pings active GPS data while automatically analyzing network routing and device environment.
-                    </p>
-                    <div className="space-y-1.5 pl-3 text-[#374151] font-medium">
-                        <div className="flex items-center gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>VPN and proxy server detection</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>Android &amp; iOS mock location app blocking</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>Hardware emulator &amp; GPS spoofing analysis</span>
-                        </div>
-                    </div>
-                </div>
-            ),
-        },
-        {
-            id: 4,
-            title: "4. Instant Compliance Status",
-            image: "/images/how-it-works-step.png",
-            content: (
-                <div className="space-y-2 text-[#4b5563] text-[13.5px] sm:text-[14.5px] leading-relaxed pt-2">
-                    <p>
-                        The system instantly reports whether the candidate is &apos;Inside&apos; or &apos;Outside&apos; the designated perimeter, logging a tamper-proof timestamp directly into your BGV dashboard.
-                    </p>
-                </div>
-            ),
-        },
-        {
-            id: 5,
-            title: "5. Continuous or Shift-Bound Auditing",
-            image: "/images/how-it-works-step.png",
-            content: (
-                <div className="space-y-2 text-[#4b5563] text-[13.5px] sm:text-[14.5px] leading-relaxed pt-2">
-                    <p>
-                        Enforce automated audits during shift start or critical data access events while strictly respecting off-work personal privacy.
-                    </p>
-                </div>
-            ),
-        },
-    ];
-
-    const activeImage =
-        stepsData.find((s) => s.id === activeStep)?.image ||
-        "/images/how-it-works-step.png";
-
-    return (
-        <section className="relative py-5 sm:py-7 px-[5%] lg:px-[6%] overflow-hidden bg-black">
-            {/* Ambient soft glow at bottom right */}
-            <div className="absolute right-0 bottom-0 w-[500px] h-[500px] bg-[#1e3a8a]/20 rounded-full blur-[140px] pointer-events-none" />
-
-            <div className="relative z-10 max-w-[1240px] mx-auto">
-                <h2 className="text-white text-[28px] sm:text-[34px] lg:text-[40px] font-bold text-center tracking-tight mb-12 sm:mb-16">
-                    How it works
-                </h2>
-
-                {/* 2-Column Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
-                    {/* Left Column: Image Card */}
-                    <div className="lg:col-span-5 flex justify-center lg:justify-start">
-                        <div className="w-full max-w-[420px] rounded-[24px] sm:rounded-[28px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.8)] border border-white/10 relative bg-[#0b101d]">
-                            <img
-                                key={activeImage}
-                                src={activeImage}
-                                alt="How it works illustration"
-                                className="w-full h-auto object-cover block transition-all duration-500 ease-out"
-                            />
-                        </div>
-                    </div>
-
-                    {/* Right Column: Accordion Points */}
-                    <div className="lg:col-span-7 flex flex-col space-y-4 sm:space-y-4.5">
-                        {stepsData.map((step) => {
-                            const isActive = activeStep === step.id;
-
-                            return (
-                                <div
-                                    key={step.id}
-                                    onClick={() => setActiveStep(isActive ? null : step.id)}
-                                    className={`cursor-pointer transition-all duration-300 ease-out select-none ${isActive
-                                        ? "bg-white rounded-[22px] sm:rounded-[24px] p-6 sm:p-7 sm:px-8 border-2 border-[#5cb3ff] shadow-[0_6px_0_0_#38bdf8,0_16px_32px_rgba(56,189,248,0.28)]"
-                                        : "bg-white rounded-full py-4 px-6 sm:px-8 hover:bg-slate-100 shadow-[0_4px_12px_rgba(0,0,0,0.2)] hover:scale-[1.008] transition-all"
-                                        }`}
-                                >
-                                    {/* Header Row */}
-                                    <div className="flex items-center gap-3">
-                                        <span
-                                            className={`rounded-full shrink-0 transition-all duration-300 ${isActive
-                                                ? "w-3 h-3 bg-[#38bdf8] shadow-[0_0_10px_#38bdf8]"
-                                                : "w-2.5 h-2.5 bg-[#cbd5e1]"
-                                                }`}
-                                        />
-                                        <h3 className="text-[#111827] text-[16px] sm:text-[18px] font-bold tracking-tight">
-                                            {step.title}
-                                        </h3>
-                                    </div>
-
-                                    {/* Expandable Content with smooth grid transition */}
-                                    <div
-                                        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${isActive
-                                            ? "grid-rows-[1fr] opacity-100 mt-2"
-                                            : "grid-rows-[0fr] opacity-0 mt-0"
-                                            }`}
-                                    >
-                                        <div className="overflow-hidden">{step.content}</div>
-                                    </div>
-                                </div>
-                            );
-                        })}
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
-}
-
-/* â”€â”€ 6. WHY API SECTION (Identical visual design to gst-verification-api) â”€â”€ */
-function WhyAPISection() {
-    return (
-        <section className="relative py-10 sm:py-14 px-[5%] lg:px-[6%]">
-            {/* Ellipse 21 glow */}
-            <div className="absolute left-0 w-full max-w-[848px] pointer-events-none select-none opacity-65 mix-blend-screen z-50">
-                <img
-                    alt=""
-                    className="w-full h-full object-contain"
-                    src={imgEllipse21}
-                />
-            </div>
-            <div className="max-w-[1400px] mx-auto space-y-16 lg:space-y-20">
-                {/* Top Section: Why Geo-Fencing BGV Matters */}
-                <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                    <div className="lg:col-span-5">
-                        <h2 className="text-white text-[clamp(24px,3vw,40px)] font-bold leading-tight mb-6">
-                            Why Geo-Fencing BGV Matters
-                        </h2>
-                        <p className="text-white text-[15px] sm:text-[16px] lg:text-[18px] font-normal leading-relaxed mb-4">
-                            In a world of remote work, gig economies, and decentralized operations, traditional address verification is no longer enough. Standard physical address checks only prove where a candidate claims to live on paperâ€”not where they are actually logging in from or operating today.
-                        </p>
-                        <p className="text-white text-[15px] sm:text-[16px] lg:text-[18px] font-normal leading-relaxed mb-4">
-                            Identity and address fraud have evolved. Candidates regularly use VPNs to mask their location, outsource their remote jobs, or log in from restricted geographical zones. Implementing geo-fenced verification protects your operational integrity:
-                        </p>
-                        <ul className="text-white/90 text-[14px] sm:text-[16px] font-normal leading-relaxed space-y-2 pl-1">
-                            {[
-                                "Eradicate Remote Work Proxy Fraud",
-                                "Enforce Strict Compliance Boundaries",
-                                "Automate Field Force & Rider Auditing",
-                                "Block VPNs, Proxies & Mock Location Apps",
-                                "Event-Driven & Shift-Bound Privacy Protection",
-                                "Audit-Ready Tamper-Proof Digital Logs",
-                            ].map((item) => (
-                                <li key={item} className="flex items-center gap-2.5">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-[#76bbf8] shrink-0" />
-                                    <span>{item}</span>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    {/* Right side: 3 images layout */}
-                    <div className="lg:col-span-7 flex items-center gap-4 sm:gap-5 w-full">
-                        {/* Big card - left */}
-                        <div className="flex-[581] rounded-[18px] overflow-hidden shadow-2xl border border-white/10">
-                            <img
-                                alt="Geo-Fencing BGV Dashboard"
-                                className="w-full h-auto rounded-[18px] object-cover block"
-                                src={imgFrame20}
-                            />
-                        </div>
-
-                        {/* Right column: 2 stacked cards */}
-                        <div className="flex-[288] flex flex-col justify-between self-stretch gap-3 sm:gap-4">
-                            <div className="rounded-[18px] overflow-hidden shadow-2xl border border-white/10">
-                                <img
-                                    alt="Location Intelligence Analytics"
-                                    className="w-full h-auto rounded-[18px] object-cover block"
-                                    src={imgFrame22}
-                                />
-                            </div>
-                            <div className="rounded-[18px] overflow-hidden shadow-2xl border border-white/10">
-                                <img
-                                    alt="Anti-Spoofing Metrics"
-                                    className="w-full h-auto rounded-[18px] object-cover block"
-                                    src={imgFrame77}
-                                />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Bottom Section: Why DigitalRakshak? */}
-                <div className="relative rounded-[24px] sm:rounded-[28px] bg-gradient-to-r from-[#0a1226]/90 via-[#0d1733]/90 to-[#120f2e]/90 border border-blue-500/20 p-8 sm:p-10 lg:p-12 shadow-[0_0_40px_rgba(22,119,255,0.15)]">
-                    <div className="max-w-[1100px] mx-auto grid lg:grid-cols-12 gap-8 items-center">
-                        <div className="lg:col-span-5">
-                            <span className="text-[#76bbf8] text-xs font-semibold uppercase tracking-wider">
-                                Enterprise Assurance
-                            </span>
-                            <h3 className="text-white text-[24px] sm:text-[30px] lg:text-[34px] font-bold leading-tight mt-1 mb-4">
-                                Why DigitalRakshak?
-                            </h3>
-                            <p className="text-white/85 text-[15px] sm:text-[16px] leading-relaxed mb-4">
-                                Built for Compliance and Privacy: DigitalRakshak respects user boundaries. Our geo-fencing checks are built on absolute, explicit user consent and operate strictly during mandated working hours.
-                            </p>
-                            <p className="text-white/70 text-[14px] leading-relaxed">
-                                Stop guessing where your distributed team is logging in from. Protect your data, clients, and assets with automated location verification.
-                            </p>
-                        </div>
-
-                        <div className="lg:col-span-7 bg-[#050b1a]/60 border border-white/10 rounded-[20px] p-6 sm:p-7">
-                            <p className="text-white/90 text-[14px] sm:text-[15px] font-semibold mb-4 text-[#B0DAFF]">
-                                For Geo-Fencing &amp; BGV requirements, we bring together:
-                            </p>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                {[
-                                    "Instant Sub-Second Coordinate Validation",
-                                    "Anti-Spoofing & Emulator Detection",
-                                    "VPN & Residential Proxy Filtering",
-                                    "Tamper-Proof Geolocation Timestamps",
-                                    "Event-Driven Shift Compliance Tracking",
-                                    "Zero 24/7 Invasive Tracking Guarantee",
-                                    "Enterprise 99.99% API Uptime SLA",
-                                ].map((item) => (
-                                    <div key={item} className="flex items-center gap-2.5 text-white/90 text-[13.5px] sm:text-[14.5px]">
-                                        <CheckCircle2 className="w-4 h-4 text-[#76bbf8] shrink-0" />
-                                        <span>{item}</span>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
-}
-
-/* â”€â”€ 7. KEY BENEFITS SECTION (6 cards with BenefitCardGlow identical to gst-verification-api) â”€â”€ */
-function BenefitCardGlow() {
-    return (
-        <svg
-            className="absolute inset-0 w-full h-full pointer-events-none rounded-[16px]"
-            viewBox="0 0 406 446"
-            preserveAspectRatio="none"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-        >
-            <defs>
-                <linearGradient
-                    id="cardGlowLinearBaseGeo"
-                    x1="0"
-                    y1="446"
-                    x2="0"
-                    y2="0"
-                    gradientUnits="userSpaceOnUse"
-                >
-                    <stop offset="0%" stopColor="#ffdfff" stopOpacity="0.95" />
-                    <stop offset="12%" stopColor="#fdd7ff" stopOpacity="0.9" />
-                    <stop offset="28%" stopColor="#e9b3fa" stopOpacity="0.75" />
-                    <stop offset="45%" stopColor="#a860cb" stopOpacity="0.45" />
-                    <stop offset="62%" stopColor="#542579" stopOpacity="0.15" />
-                    <stop offset="80%" stopColor="#13151a" stopOpacity="0" />
-                </linearGradient>
-
-                <radialGradient
-                    id="cardGlowRadLeftGeo"
-                    cx="0%"
-                    cy="100%"
-                    r="65%"
-                    fx="0%"
-                    fy="100%"
-                >
-                    <stop offset="0%" stopColor="#b884d5" stopOpacity="1" />
-                    <stop offset="20%" stopColor="#9d50bf" stopOpacity="0.9" />
-                    <stop offset="45%" stopColor="#732e94" stopOpacity="0.7" />
-                    <stop offset="70%" stopColor="#3d1856" stopOpacity="0.25" />
-                    <stop offset="100%" stopColor="#13151a" stopOpacity="0" />
-                </radialGradient>
-
-                <radialGradient
-                    id="cardGlowRadRightGeo"
-                    cx="95%"
-                    cy="100%"
-                    r="85%"
-                    fx="95%"
-                    fy="100%"
-                >
-                    <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
-                    <stop offset="20%" stopColor="#ffdfff" stopOpacity="1" />
-                    <stop offset="40%" stopColor="#f8c6fe" stopOpacity="0.95" />
-                    <stop offset="60%" stopColor="#d382f6" stopOpacity="0.7" />
-                    <stop offset="80%" stopColor="#7f33a8" stopOpacity="0.25" />
-                    <stop offset="100%" stopColor="#13151a" stopOpacity="0" />
-                </radialGradient>
-            </defs>
-
-            <rect width="100%" height="100%" fill="#0d111a" />
-            <rect width="100%" height="100%" fill="#BACFFF" fillOpacity="0.10" />
-
-            <rect width="100%" height="100%" fill="url(#cardGlowLinearBaseGeo)" />
-            <rect width="100%" height="100%" fill="url(#cardGlowRadLeftGeo)" />
-            <rect width="100%" height="100%" fill="url(#cardGlowRadRightGeo)" />
-        </svg>
-    );
-}
-
-function KeyBenefitsSection() {
-    const benefits = [
-        {
-            title: "Eradicate Proxy Fraud",
-            desc: "Stop candidates who pass interviews but hand over daily work and laptop access to unauthorized third parties.",
-            icon: AlertTriangle,
-        },
-        {
-            title: "Enforce WFH Compliance",
-            desc: "Ensure employees work from authorized secure addresses, not public cafes, transit hubs, or unapproved states.",
-            icon: Lock,
-        },
-        {
-            title: "Automate Field Auditing",
-            desc: "Instantly verify field agents, delivery partners, and area managers are physically present at operational sites.",
-            icon: Users,
-        },
-        {
-            title: "Block VPNs & Mock GPS",
-            desc: "Multi-layer anti-spoofing engine detects and blocks VPNs, proxies, mock location apps, and GPS emulators.",
-            icon: Wifi,
-        },
-        {
-            title: "Privacy & Consent Built-In",
-            desc: "Candidate-approved, event-driven location pings during work shifts. Never invasive 24/7 surveillance.",
-            icon: Eye,
-        },
-        {
-            title: "Built for Enterprise Scale",
-            desc: "Scale seamlessly across thousands of remote employees and field agents with 99.99% uptime and sub-second APIs.",
-            icon: Globe,
-        },
-    ];
-
-    return (
-        <section className="relative py-10 sm:py-14 px-[5%] lg:px-[6%] overflow-hidden bg-black">
-            {/* Background ambient lighting */}
-            <div className="absolute right-[5%] top-[10%] w-[500px] h-[500px] bg-purple-900/15 rounded-full blur-[140px] pointer-events-none" />
-            <div className="absolute left-[5%] bottom-[10%] w-[500px] h-[500px] bg-indigo-900/15 rounded-full blur-[140px] pointer-events-none" />
-
-            <div className="max-w-[1320px] mx-auto relative z-10">
-                {/* Section Heading */}
-                <h2 className="text-white text-[28px] sm:text-[36px] lg:text-[42px] font-bold text-center tracking-tight mb-12 sm:mb-16">
-                    Key Benefits For Your Business
-                </h2>
-
-                {/* 6 Cards Responsive Grid with proper spacing */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 justify-items-center">
-                    {benefits.map((benefit, idx) => (
-                        <div
-                            key={idx}
-                            className="relative w-full max-w-[406px] min-h-[280px] sm:min-h-[300px] rounded-[18px] border-[2px] border-[#DFC6FF] p-6 sm:p-8 flex flex-col justify-start overflow-hidden group hover:scale-[1.015] hover:shadow-[0_0_35px_rgba(223,198,255,0.3)] transition-all duration-300"
-                        >
-                            {/* Exact Figma atmospheric bottom gradient */}
-                            <BenefitCardGlow />
-
-                            {/* Icon and Title beside each other */}
-                            <div className="relative z-10 flex items-center gap-3.5 mb-5 sm:mb-6">
-                                <div className="w-[46px] h-[46px] sm:w-[50px] sm:h-[50px] rounded-full bg-[#1b2234]/90 border border-white/20 flex items-center justify-center shrink-0 shadow-inner group-hover:border-white/40 transition-colors">
-                                    <benefit.icon className="w-7 h-7 sm:w-8 sm:h-8 text-white stroke-[1.8]" />
-                                </div>
-                                <h3 className="text-white font-bold text-[20px] sm:text-[23px] leading-[1.25] tracking-tight">
-                                    {benefit.title}
-                                </h3>
-                            </div>
-
-                            {/* Card Description */}
-                            <p className="relative z-10 text-white/85 text-[14.5px] sm:text-[16px] leading-[1.6] font-normal">
-                                {benefit.desc}
-                            </p>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-}
-
-/* â”€â”€ 8. FAQ SECTION (Identical accordion to gst-verification-api) â”€â”€ */
-function FAQSection() {
-    const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-    return (
-        <section id="faqs" className="relative py-12 sm:py-16 px-[5%] lg:px-[6%] bg-black">
-            <div className="max-w-[1400px] mx-auto">
-                <h2 className="text-white text-[clamp(28px,3vw,42px)] font-bold mb-2 tracking-tight">
-                    Frequently Asked Questions
-                </h2>
-                <p className="text-white/70 text-[15px] sm:text-[17px] mb-10">
-                    Everything you need to know about integrating the Geo-Fencing BGV API.
-                </p>
-
-                <div className="divide-y divide-white/20">
-                    {faqItems.map((item, i) => (
-                        <div key={i}>
-                            <button
-                                onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                                className="w-full flex items-center justify-between py-6 text-left group transition-colors hover:text-white cursor-pointer"
-                            >
-                                <span className="text-white text-[17px] sm:text-[20px] lg:text-[22px] font-semibold leading-snug tracking-tight pr-6">
-                                    {item.q}
-                                </span>
-                                <div className="flex-shrink-0 size-6">
-                                    <img
-                                        alt=""
-                                        className="w-full h-full transition-transform duration-200"
-                                        src={imgVector2}
-                                        style={{
-                                            transform:
-                                                openIndex === i ? "rotate(180deg)" : "rotate(0deg)",
-                                        }}
-                                    />
-                                </div>
-                            </button>
-                            {openIndex === i && (
-                                <div className="pb-6">
-                                    <p className="w-full md:w-[85%] lg:w-[80%] text-[#d1d5db] text-[15px] sm:text-[16.5px] lg:text-[18px] font-normal leading-relaxed tracking-normal whitespace-pre-line">
-                                        {item.a}
-                                    </p>
-                                </div>
-                            )}
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-}
-
-/* â”€â”€ 9. CTA SECTION (Interactive enterprise 2-column form identical to gst-verification-api) â”€â”€ */
-function CTASection() {
-    const apiOptions = [
-        "Geo-Fencing BGV Verification API",
-        "Anti-Spoofing & VPN Detection API",
-        "Remote Workforce Compliance Suite",
-        "Field Force Location Audit API",
-        "Shift-Bound Login Geofencing API",
-        "Complete Employee Background Screening Suite",
-    ];
-
-    const [selectedApis, setSelectedApis] = useState<string[]>([
-        "Geo-Fencing BGV Verification API",
-    ]);
-    const [dropdownOpen, setDropdownOpen] = useState(false);
-    const [email, setEmail] = useState("");
-    const [company, setCompany] = useState("");
-    const [submitted, setSubmitted] = useState(false);
-
-    const isAllSelected = selectedApis.length === apiOptions.length;
-
-    const toggleSelectAll = () => {
-        if (isAllSelected) {
-            setSelectedApis([]);
-        } else {
-            setSelectedApis([...apiOptions]);
-        }
-    };
-
-    const toggleOption = (opt: string) => {
-        if (selectedApis.includes(opt)) {
-            setSelectedApis(selectedApis.filter((o) => o !== opt));
-        } else {
-            setSelectedApis([...selectedApis, opt]);
-        }
-    };
-
-    const handleSubmit = (actionType: "demo" | "meeting") => {
-        if (!email) {
-            alert("Please enter your work email.");
-            return;
-        }
-        setSubmitted(true);
-    };
-
-    return (
-        <section id="contact" className="relative py-8 sm:py-12 px-[5%] lg:px-[6%]">
-            <div className="max-w-[1400px] mx-auto">
-                <div className="bg-[#0e1424] border border-white/15 rounded-[28px] sm:rounded-[36px] lg:rounded-[40px] overflow-hidden grid lg:grid-cols-12 shadow-[0_0_50px_rgba(22,119,255,0.2)]">
-                    {/* Left Form: API requirement selector and CTAs */}
-                    <div className="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
-                        <div>
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-400/30 text-blue-300 text-xs font-semibold tracking-wider uppercase mb-3">
-                                Let's Connect
-                            </span>
-                            <h2 className="text-white text-[28px] sm:text-[34px] lg:text-[40px] font-bold leading-tight">
-                                Let's Talk
-                            </h2>
-                            <p className="text-white/80 text-[14px] sm:text-[16px] font-normal leading-relaxed mt-2 mb-6">
-                                Whether you need Geo-Fencing BGV, anti-spoofing location verification, or API integration for remote workforce compliance, we can discuss your business requirements.
-                            </p>
-
-                            {submitted ? (
-                                <div className="bg-emerald-950/60 border border-emerald-500/30 rounded-[20px] p-6 text-center my-6">
-                                    <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto mb-3" />
-                                    <h4 className="text-white font-bold text-lg mb-1">Request Received!</h4>
-                                    <p className="text-white/80 text-sm">
-                                        Our location intelligence API specialist will reach out to you shortly.
-                                    </p>
-                                </div>
-                            ) : (
-                                <div className="space-y-4">
-                                    {/* Select Requirement - API List */}
-                                    <div className="relative">
-                                        <label className="block text-white/90 text-[13.5px] font-medium mb-1.5">
-                                            Select Requirement - API List:
-                                        </label>
-                                        <button
-                                            type="button"
-                                            onClick={() => setDropdownOpen(!dropdownOpen)}
-                                            className="w-full flex items-center justify-between bg-[#151c30] text-white text-[14px] sm:text-[15px] rounded-[16px] px-4 py-3 border border-white/15 hover:border-blue-400/50 transition-colors text-left"
-                                        >
-                                            <span className="truncate pr-2">
-                                                {isAllSelected
-                                                    ? "All APIs (Complete Location Intelligence Suite)"
-                                                    : selectedApis.length === 0
-                                                        ? "Select APIs..."
-                                                        : selectedApis.length === 1
-                                                            ? selectedApis[0]
-                                                            : `${selectedApis.length} APIs selected`}
-                                            </span>
-                                            <ChevronDown
-                                                className={`w-4 h-4 text-white/70 shrink-0 transition-transform ${dropdownOpen ? "rotate-180" : ""
-                                                    }`}
-                                            />
-                                        </button>
-
-                                        {/* Dropdown popup with Single / Multi / All selector */}
-                                        {dropdownOpen && (
-                                            <div className="absolute top-[calc(100%+6px)] left-0 right-0 z-50 bg-[#12192d] border border-blue-400/30 rounded-[18px] p-3 shadow-2xl space-y-1 backdrop-blur-xl">
-                                                {/* Select All Toggle */}
-                                                <div
-                                                    onClick={toggleSelectAll}
-                                                    className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/10 cursor-pointer border-b border-white/10 pb-2 text-[13.5px] font-semibold text-[#76bbf8]"
-                                                >
-                                                    <div
-                                                        className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${isAllSelected
-                                                            ? "bg-[#76bbf8] border-[#76bbf8]"
-                                                            : "border-white/40"
-                                                            }`}
-                                                    >
-                                                        {isAllSelected && <Check className="w-3 h-3 text-[#0a1e36] stroke-[3]" />}
-                                                    </div>
-                                                    <span>Select All Options</span>
-                                                </div>
-
-                                                {/* Options List */}
-                                                <div className="max-h-56 overflow-y-auto space-y-1 pt-1">
-                                                    {apiOptions.map((opt) => {
-                                                        const selected = selectedApis.includes(opt);
-                                                        return (
-                                                            <div
-                                                                key={opt}
-                                                                onClick={() => toggleOption(opt)}
-                                                                className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/10 cursor-pointer text-[13.5px] text-white/90"
-                                                            >
-                                                                <div
-                                                                    className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${selected
-                                                                        ? "bg-[#76bbf8] border-[#76bbf8]"
-                                                                        : "border-white/30"
-                                                                        }`}
-                                                                >
-                                                                    {selected && <Check className="w-3 h-3 text-[#0a1e36] stroke-[3]" />}
-                                                                </div>
-                                                                <span>{opt}</span>
-                                                            </div>
-                                                        );
-                                                    })}
-                                                </div>
-                                            </div>
-                                        )}
-                                    </div>
-
-                                    {/* Work Email */}
-                                    <div>
-                                        <label className="block text-white/90 text-[13.5px] font-medium mb-1.5">
-                                            Work Email
-                                        </label>
-                                        <input
-                                            type="email"
-                                            value={email}
-                                            onChange={(e) => setEmail(e.target.value)}
-                                            placeholder="name@company.com"
-                                            className="bg-[#151c30] text-white placeholder-white/40 text-[14px] sm:text-[15px] rounded-[16px] px-4 py-3 border border-white/15 outline-none focus:border-blue-400 w-full transition-colors"
-                                        />
-                                    </div>
-
-                                    {/* Company Name */}
-                                    <div>
-                                        <label className="block text-white/90 text-[13.5px] font-medium mb-1.5">
-                                            Company Name
-                                        </label>
-                                        <input
-                                            type="text"
-                                            value={company}
-                                            onChange={(e) => setCompany(e.target.value)}
-                                            placeholder="Your organization"
-                                            className="bg-[#151c30] text-white placeholder-white/40 text-[14px] sm:text-[15px] rounded-[16px] px-4 py-3 border border-white/15 outline-none focus:border-blue-400 w-full transition-colors"
-                                        />
-                                    </div>
-
-                                    {/* CTAs */}
-                                    <div className="pt-2 grid sm:grid-cols-2 gap-3.5">
-                                        <button
-                                            type="button"
-                                            onClick={() => handleSubmit("demo")}
-                                            className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-bold text-[14px] sm:text-[15px] py-3.5 px-5 rounded-[16px] shadow-lg transition-all flex flex-col items-center justify-center text-center cursor-pointer"
-                                        >
-                                            <span>Demo</span>
-                                            <span className="text-[11px] font-normal text-[#0a1e36]/80 mt-0.5">
-                                                Fit into your workflow
-                                            </span>
-                                        </button>
-
-                                        <button
-                                            type="button"
-                                            onClick={() => handleSubmit("meeting")}
-                                            className="bg-white/10 hover:bg-white/20 text-white font-bold text-[14px] sm:text-[15px] py-3.5 px-5 rounded-[16px] border border-white/20 transition-all flex flex-col items-center justify-center text-center cursor-pointer"
-                                        >
-                                            <span>Book a Meeting</span>
-                                            <span className="text-[11px] font-normal text-white/70 mt-0.5">
-                                                Discuss integration
-                                            </span>
-                                        </button>
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-                    </div>
-
-                    {/* Right Column: High-tech Geo-Fencing API Console Simulator */}
-                    <div className="lg:col-span-6 bg-gradient-to-br from-[#0c1428] via-[#091024] to-[#040817] p-7 sm:p-10 lg:p-12 border-t lg:border-t-0 lg:border-l border-white/10 flex flex-col justify-center">
-                        <div className="rounded-[20px] bg-[#020510] border border-blue-500/25 p-5 sm:p-6 shadow-2xl relative overflow-hidden font-mono text-[12.5px] sm:text-[13.5px]">
-                            {/* Terminal top header */}
-                            <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-white/10 font-sans">
-                                <div className="flex items-center gap-2">
-                                    <span className="w-3 h-3 rounded-full bg-red-500/80 inline-block" />
-                                    <span className="w-3 h-3 rounded-full bg-yellow-500/80 inline-block" />
-                                    <span className="w-3 h-3 rounded-full bg-green-500/80 inline-block" />
-                                    <span className="text-white/60 text-xs ml-2 font-mono">POST /v1/geofence/verify</span>
-                                </div>
-                                <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-semibold">
-                                    200 OK â€¢ 120ms
-                                </span>
-                            </div>
-
-                            {/* Payload simulator */}
-                            <div className="space-y-1.5 text-blue-200">
-                                <p className="text-white/50">{"// Geo-Fencing Location Verification Response"}</p>
-                                <p><span className="text-[#ff7b72]">&quot;status&quot;</span>: <span className="text-[#a5d6ff]">&quot;COMPLIANT&quot;</span>,</p>
-                                <p><span className="text-[#ff7b72]">&quot;employeeId&quot;</span>: <span className="text-[#a5d6ff]">&quot;EMP-94821&quot;</span>,</p>
-                                <p><span className="text-[#ff7b72]">&quot;verificationMode&quot;</span>: <span className="text-[#a5d6ff]">&quot;SHIFT_BOUND_GEOFENCE&quot;</span>,</p>
-                                <p><span className="text-[#ff7b72]">&quot;geofenceRadiusMeters&quot;</span>: <span className="text-[#79c0ff]">500</span>,</p>
-                                <p><span className="text-[#ff7b72]">&quot;distanceFromCenterMeters&quot;</span>: <span className="text-[#79c0ff]">42.6</span>,</p>
-                                <p><span className="text-[#ff7b72]">&quot;isWithinPerimeter&quot;</span>: <span className="text-[#7ee787]">true</span>,</p>
-                                <p><span className="text-[#ff7b72]">&quot;antiSpoofing&quot;</span>: &#123;</p>
-                                <p className="pl-4"><span className="text-[#ff7b72]">&quot;vpnDetected&quot;</span>: <span className="text-[#7ee787]">false</span>,</p>
-                                <p className="pl-4"><span className="text-[#ff7b72]">&quot;mockGpsDetected&quot;</span>: <span className="text-[#7ee787]">false</span>,</p>
-                                <p className="pl-4"><span className="text-[#ff7b72]">&quot;proxyDetected&quot;</span>: <span className="text-[#7ee787]">false</span>,</p>
-                                <p className="pl-4"><span className="text-[#ff7b72]">&quot;deviceIntegrity&quot;</span>: <span className="text-[#a5d6ff]">&quot;VERIFIED&quot;</span></p>
-                                <p>&#125;,</p>
-                                <p><span className="text-[#ff7b72]">&quot;verifiedTimestamp&quot;</span>: <span className="text-[#a5d6ff]">&quot;2026-10-24T06:45:12Z&quot;</span>,</p>
-                                <p><span className="text-[#ff7b72]">&quot;complianceStatus&quot;</span>: <span className="text-[#7ee787]">&quot;APPROVED&quot;</span></p>
-                            </div>
-
-                            {/* Bottom badge */}
-                            <div className="mt-5 pt-3.5 border-t border-white/10 flex items-center justify-between font-sans text-xs text-white/60">
-                                <span>DigitalRakshak Location Intelligence Engine</span>
-                                <span className="text-[#76bbf8] flex items-center gap-1">
-                                    <ShieldCheck className="w-3.5 h-3.5" /> High Trust Verified
-                                </span>
-                            </div>
-                        </div>
-
-                        <p className="text-white/60 text-xs text-center mt-4">
-                            Real-time GPS sync â€¢ Anti-spoofing &amp; VPN detection â€¢ Sub-300ms SLA
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
-}
-
-/* â”€â”€ MAIN EXPORT (Exact 9 Sections Matching gst-verification-api 1:1) â”€â”€ */
-export default function GeoFencingBGVPage() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Geo-Fencing BGV & Location Intelligence API",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "All",
-        "provider": {
-            "@type": "Organization",
-            "name": "DigitalRakshak",
-            "url": "https://digitalrakshak.com",
-        },
-        "description":
-            "Real-time, location-intelligent verification for the modern, distributed workforce. Eradicate remote work proxy fraud, enforce WFH compliance boundaries, and automate field audits.",
-        "keywords": [
-            "Geo-Fencing BGV",
-            "Location Intelligence API",
-            "Remote Work Compliance",
-            "Anti-Spoofing GPS Verification",
-            "Proxy Hiring Fraud Detection",
-            "Field Force Auditing API",
-            "Background Verification API",
-        ],
-    };
-
-    return (
-        <div className="align-center bg-black min-h-screen w-full font-[Inter] overflow-x-hidden">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            <HeroSection />
-            <WhatCanYouDoSection />
-            <VerificationCardsSection />
-            <ConnectAPISection />
-            <HowItWorksSection />
-            <WhyAPISection />
-            <KeyBenefitsSection />
-            <FAQSection />
-            <CTASection />
-        </div>
-    );
+import ApiProductPage, { type ApiProductContent } from "@/components/api/ApiProductPage";
+
+const content: ApiProductContent = {
+  slug: "geo-fencing",
+  seo: {
+    name: "Geo-Fencing BGV API",
+    description:
+      "Verify workforce presence and check location-based activity with DigitalRakshak’s Geo-Fencing BGV API. Support consent-based location verification.",
+    keywords: [
+      "Geo-Fencing BGV API",
+      "Geo-Fencing API",
+      "location verification API",
+      "employee location verification",
+      "workforce location tracking",
+      "GPS spoofing detection",
+    ],
+  },
+  hero: {
+    eyebrow: "Location Intelligence & Workforce Verification",
+    h1: "Geo-Fencing BGV API",
+    subheading: "Location-Based Workforce Verification",
+    paragraph:
+      "Verify workforce presence, validate location-based activity and monitor access to designated work areas with DigitalRakshak’s Geo-Fencing BGV API.",
+    highlights: [
+      "Geographic Boundary Checks",
+      "Inside/Outside Status",
+      "Consent-Based Verification",
+      "GPS Spoofing & VPN Indicators",
+    ],
+    dashboardAlt: "Geo-Fencing BGV Workforce Location Dashboard",
+  },
+  whatCanYouDo: {
+    heading: "What Can You Do with Geo-Fencing BGV?",
+    subheading:
+      "Verify workforce location, configure permitted boundaries, monitor field operations and maintain timestamped verification records.",
+    cards: [
+      {
+        title: "Verify Workforce Location",
+        desc: "Check whether employees or field staff are present within an approved geographic area.",
+      },
+      {
+        title: "Set Location Boundaries",
+        desc: "Define permitted locations for specific work activities, sites or shifts.",
+      },
+      {
+        title: "Monitor Field Operations",
+        desc: "Support location checks for delivery partners, field agents and on-site teams.",
+      },
+      {
+        title: "Identify Suspicious Location Signals",
+        desc: "Assess indicators such as VPN usage, mock locations or GPS spoofing, where supported.",
+      },
+      {
+        title: "Maintain Verification Records",
+        desc: "Keep timestamps and location-check outcomes for review and audit purposes.",
+      },
+    ],
+  },
+  capabilities: {
+    heading: "Key Features & Capabilities",
+    subheading:
+      "Consent-based geographic boundary evaluation, attendance support and location integrity indicators.",
+    leftTitle: "Location & Boundary Checks",
+    leftSubtitle: "Boundary evaluation and attendance verification.",
+    leftItems: [
+      "Geographic Boundary Checks: Determine whether a reported location falls within a configured geo-fence",
+      "Inside/Outside Status: Return a location status against the defined boundary",
+      "Location-Based Attendance Support: Help validate presence at designated work locations",
+      "Timestamped Records: Maintain records of verification events",
+    ],
+    rightTitle: "Integrity & Consent Controls",
+    rightSubtitle: "Device signals and consent-driven verification.",
+    rightItems: [
+      "GPS Spoofing Indicators: Identify suspicious location signals where device and integration support detection",
+      "VPN and Proxy Indicators: Assess network signals that may affect location confidence",
+      "Consent-Based Verification: Enable checks based on user consent and defined business requirements",
+    ],
+  },
+  connect: {
+    heading: "Integration & Compatibility",
+    blueBoxText:
+      "DigitalRakshak’s Geo-Fencing BGV API can be considered for integration with workforce, attendance, field-force and compliance platforms. The integration method, location permissions and supported device signals should be confirmed with the technical team.",
+    integrateHeading: "Compatible Systems:",
+    integrationOptions: [
+      "Employee onboarding and background verification platforms",
+      "HRMS and workforce management systems",
+      "Field-force and attendance applications",
+      "Delivery and logistics platforms",
+      "Enterprise compliance systems",
+      "Mobile applications requiring location-based checks",
+    ],
+    workflowsHeading: "Common Use Cases",
+    workflows: [
+      {
+        title: "Employee BGV & Remote Workforce Compliance",
+        desc: "Support location checks during workforce verification and validate presence at approved work locations when required.",
+      },
+      {
+        title: "Field Staff, Delivery & Logistics",
+        desc: "Check whether field employees, delivery partners and field agents visit designated sites or assigned zones.",
+      },
+      {
+        title: "On-Site Service Operations & Attendance",
+        desc: "Verify presence at customer locations or project sites and integrate location checks into workforce attendance apps.",
+      },
+    ],
+  },
+  howItWorks: {
+    heading: "How the Geo-Fencing API Works",
+    steps: [
+      {
+        id: 1,
+        title: "Define the Location Boundary",
+        desc: "Configure the approved geographic area for a site, task or shift.",
+      },
+      {
+        id: 2,
+        title: "Obtain User Consent",
+        desc: "Request the required location permission from the individual.",
+      },
+      {
+        id: 3,
+        title: "Submit Location Information",
+        desc: "Send the supported location and reference details through the integration.",
+      },
+      {
+        id: 4,
+        title: "Evaluate the Boundary",
+        desc: "Check whether the submitted location falls inside or outside the configured geo-fence.",
+      },
+      {
+        id: 5,
+        title: "Receive the Result",
+        desc: "Use the verification outcome and available event details in your application.",
+      },
+    ],
+  },
+  whyMatters: {
+    heading: "Why Geo-Fencing Verification Matters",
+    paragraphs: [
+      "For businesses managing remote employees, field agents and distributed teams, confirming where work-related activities take place can be challenging.",
+      "Traditional address verification provides a snapshot, but it may not confirm whether an individual is present at an approved location during a specific shift or task.",
+      "Geo-fencing helps organizations define permitted geographic areas and check whether a device is within or outside those boundaries—supporting workforce verification, field operations and location-based compliance with appropriate user consent.",
+    ],
+    bullets: [
+      "Confirm whether devices are within approved geographic areas",
+      "Support consent-based workforce and field operations compliance",
+      "Maintain consistent timestamped location verification records",
+    ],
+    bottomTag: "API Integration Requirements",
+    bottomTitle: "What Integration May Require",
+    bottomParagraphs: [
+      "Confirm integration methods, location permissions and supported device signals with DigitalRakshak's technical team.",
+      "Configure geo-fence boundaries, consent capture and employee/agent reference IDs for consistent audit logs.",
+    ],
+    comparisonTitle: "Required Integration Inputs:",
+    comparisonItems: [
+      "API authentication credentials",
+      "User consent and location permission",
+      "Configured geo-fence coordinates or boundary details",
+      "Supported device location information",
+      "Employee, candidate or field-agent reference ID",
+      "Event or shift reference, where applicable",
+    ],
+  },
+  keyBenefits: {
+    heading: "Benefits for Businesses",
+    benefits: [
+      {
+        title: "Workforce Location Verification",
+        desc: "Supports location-based workforce verification across remote and field operations.",
+      },
+      {
+        title: "Field Team Visibility",
+        desc: "Helps improve visibility across distributed field teams and service operations.",
+      },
+      {
+        title: "Reduced Manual Checks",
+        desc: "Reduces dependence on manual presence checks across sites and shifts.",
+      },
+      {
+        title: "Remote-Work Compliance",
+        desc: "Adds another layer of review to remote-work compliance processes.",
+      },
+      {
+        title: "Consistent Verification Records",
+        desc: "Creates a consistent record of location verification events with timestamps.",
+      },
+      {
+        title: "Suspicious Activity Signals",
+        desc: "Helps identify potentially suspicious location activity such as VPN or GPS spoofing indicators.",
+      },
+    ],
+  },
+  faqs: {
+    subtitle: "Geo-Fencing BGV API – Frequently Asked Questions",
+    items: [
+      {
+        q: "Q1. What is a Geo-Fencing BGV API?",
+        a: "A Geo-Fencing BGV API helps businesses check whether an individual's reported device location falls within a defined geographic boundary.",
+      },
+      {
+        q: "Q2. Can it be used for field employee verification?",
+        a: "Yes. It can support location checks for field employees, delivery partners and other distributed teams, subject to the configured workflow.",
+      },
+      {
+        q: "Q3. Can geo-fencing identify GPS spoofing?",
+        a: "The staging page describes GPS spoofing and mock-location detection. The exact detection methods and supported devices should be confirmed with the technical team.",
+      },
+      {
+        q: "Q4. Does geo-fencing require user consent?",
+        a: "Location access generally requires appropriate device permissions and a clear consent process. DigitalRakshak describes its checks as consent-based.",
+      },
+      {
+        q: "Q5. Can it be integrated with an HRMS?",
+        a: "It can be considered for integration with HRMS, attendance and workforce management applications, subject to API compatibility.",
+      },
+    ],
+  },
+  cta: {
+    badge: "Workforce Location Verification",
+    heading: "Get Started With Geo-Fencing BGV API",
+    description:
+      "Verify workforce presence, validate location-based activity and monitor access to designated work areas with consent-based location verification.",
+    apiOptions: [
+      "Geo-Fencing BGV API",
+      "Field Staff & Delivery Location Check",
+      "GPS Spoofing & VPN Indicators",
+      "HRMS & Attendance Integration",
+    ],
+    endpointLabel: "POST /v1/location/geo-fencing",
+    jsonComment: "Structured Geo-Fencing Boundary Evaluation Response",
+    jsonFields: [
+      { key: "referenceId", value: "EMP_REF_1042", type: "string" },
+      { key: "boundaryStatus", value: "INSIDE_GEO_FENCE", type: "success" },
+      { key: "consentVerified", value: "TRUE", type: "success" },
+      { key: "spoofingIndicator", value: "NONE_DETECTED", type: "string" },
+      { key: "vpnIndicator", value: "FALSE", type: "string" },
+    ],
+    terminalTitle: "DigitalRakshak Geo-Fencing BGV API",
+    footerNote: "Consent-based location verification • Confirm supported device signals with technical team",
+  },
+};
+
+export default function GeoFencingPage() {
+  return <ApiProductPage content={content} />;
 }

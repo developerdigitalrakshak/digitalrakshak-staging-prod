@@ -1,26 +1,26 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Driving License (DL) Verification API | DigitalRakshak",
+  title: "Driving Licence Verification API – DL & RTO Check",
   description:
-    "Real-time Driving License validation, authorized vehicle class extraction, issue & expiry dates, RTO jurisdiction, and DL holder DOB/Address check via Sarathi/Parivahan databases.",
+    "Verify driving licence details, validity, vehicle class and RTO information with DigitalRakshak's Driving Licence Verification API.",
   keywords: [
+    "Driving Licence Verification API",
     "Driving License Verification API",
     "DL Verification API",
-    "Sarathi RTO API",
-    "Parivahan DL Check",
-    "Driver License Validation",
-    "Vehicle Class Endorsement API",
-    "Commercial Transport Badge Check",
-    "DigitalRakshak DL API",
+    "Driving Licence Check API",
+    "DL Number Verification",
+    "Driving Licence Status Check",
+    "RTO Verification API",
+    "Vehicle Class Verification",
   ],
   alternates: {
     canonical: "/driving-licence-verification",
   },
   openGraph: {
-    title: "Driving License (DL) Verification API | DigitalRakshak",
+    title: "Driving Licence Verification API – DL & RTO Check",
     description:
-      "Real-time Driving License validation, authorized vehicle class extraction, issue & expiry dates, RTO jurisdiction, and DL holder DOB/Address check via Sarathi/Parivahan databases.",
+      "Verify driving licence details, validity, vehicle class and RTO information with DigitalRakshak's Driving Licence Verification API.",
     url: "https://digitalrakshak.com/driving-licence-verification",
     siteName: "DigitalRakshak",
     type: "website",
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Driving License (DL) Verification API | DigitalRakshak",
+    title: "Driving Licence Verification API – DL & RTO Check",
     description:
-      "Real-time Driving License validation, authorized vehicle class extraction, issue & expiry dates, RTO jurisdiction, and DL holder DOB/Address check via Sarathi/Parivahan databases.",
+      "Verify driving licence details, validity, vehicle class and RTO information with DigitalRakshak's Driving Licence Verification API.",
   },
 };
 

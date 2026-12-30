@@ -1,26 +1,29 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "TAN Verification API | DigitalRakshak",
+  title: "TAN Verification API for Businesses | DigitalRakshak",
   description:
-    "Instantly verify 10-character Tax Deduction Account Numbers (TAN), deductee legal entity name, TAN category (Company/Individual/Firm), jurisdiction AO code, active TAN status, and TDS compliance via official ITD registries.",
+    "Verify TAN numbers with DigitalRakshak's TAN Verification API. Check deductor details, registration status and AO jurisdiction information.",
   keywords: [
     "TAN Verification API",
-    "Tax Deduction Account Number Verification",
-    "TDS Compliance API",
-    "AO Code Jurisdiction Search",
-    "Deductor Legal Entity Verification",
-    "Income Tax Department NSDL TAN API",
-    "Vendor Onboarding Tax Verification",
-    "DigitalRakshak TAN API",
+    "TAN Verification",
+    "TAN Number Verification",
+    "TAN Check API",
+    "Tax Deduction and Collection Account Number Verification",
+    "TAN Number Check",
+    "TAN Status Check",
+    "Deductor Verification",
+    "AO Code Verification",
+    "TAN API Integration",
+    "Business TAN Verification",
   ],
   alternates: {
     canonical: "/tan-verification",
   },
   openGraph: {
-    title: "TAN Verification API | DigitalRakshak",
+    title: "TAN Verification API for Businesses | DigitalRakshak",
     description:
-      "Instantly verify 10-character Tax Deduction Account Numbers (TAN), deductee legal entity name, TAN category (Company/Individual/Firm), jurisdiction AO code, active TAN status, and TDS compliance via official ITD registries.",
+      "Verify TAN numbers with DigitalRakshak's TAN Verification API. Check deductor details, registration status and AO jurisdiction information.",
     url: "https://digitalrakshak.com/tan-verification",
     siteName: "DigitalRakshak",
     type: "website",
@@ -37,9 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "TAN Verification API | DigitalRakshak",
+    title: "TAN Verification API for Businesses | DigitalRakshak",
     description:
-      "Instantly verify 10-character Tax Deduction Account Numbers (TAN), deductee legal entity name, TAN category (Company/Individual/Firm), jurisdiction AO code, active TAN status, and TDS compliance via official ITD registries.",
+      "Verify TAN numbers with DigitalRakshak's TAN Verification API. Check deductor details, registration status and AO jurisdiction information.",
   },
 };
 

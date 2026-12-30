@@ -1,26 +1,24 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "ITR Fetch API | DigitalRakshak",
+  title: "ITR Fetch API – Income Tax Return Data Retrieval",
   description:
-    "Instantly retrieve full Income Tax Return financial data, gross income breakdown, taxable income, deductions, tax paid history, and Form 26AS/AIS summaries directly from ITD e-filing portals.",
+    "Retrieve ITR income details, tax deductions, Form 26AS and AIS information through DigitalRakshak's ITR Fetch API.",
   keywords: [
     "ITR Fetch API",
-    "Tax Return Data Retrieval API",
-    "Form 26AS Fetch API",
-    "AIS Summary API",
-    "Gross Total Income Breakdown API",
-    "ITD e-Filing Data Fetch",
-    "Credit Underwriting ITR API",
-    "DigitalRakshak ITR Fetch",
+    "Income Tax Return Fetch API",
+    "ITR Data Retrieval API",
+    "ITR Financial Data API",
+    "AIS Data API",
+    "Income Tax Data Extraction API",
   ],
   alternates: {
     canonical: "/itr-fetch",
   },
   openGraph: {
-    title: "ITR Fetch API | DigitalRakshak",
+    title: "ITR Fetch API – Income Tax Return Data Retrieval",
     description:
-      "Instantly retrieve full Income Tax Return financial data, gross income breakdown, taxable income, deductions, tax paid history, and Form 26AS/AIS summaries directly from ITD e-filing portals.",
+      "Retrieve ITR income details, tax deductions, Form 26AS and AIS information through DigitalRakshak's ITR Fetch API.",
     url: "https://digitalrakshak.com/itr-fetch",
     siteName: "DigitalRakshak",
     type: "website",
@@ -37,9 +35,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ITR Fetch API | DigitalRakshak",
+    title: "ITR Fetch API – Income Tax Return Data Retrieval",
     description:
-      "Instantly retrieve full Income Tax Return financial data, gross income breakdown, taxable income, deductions, tax paid history, and Form 26AS/AIS summaries directly from ITD e-filing portals.",
+      "Retrieve ITR income details, tax deductions, Form 26AS and AIS information through DigitalRakshak's ITR Fetch API.",
   },
 };
 

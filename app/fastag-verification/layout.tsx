@@ -1,26 +1,24 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "FASTag Verification API | DigitalRakshak",
+  title: "FASTag Verification API – Tag Status, Bank & Vehicle Match",
   description:
-    "Instantly verify vehicle FASTag registration, Tag ID, active account status, issuing bank, vehicle VRN match, and blacklist/hotlist status via NPCI & NETC gateways.",
+    "Verify FASTag details, check available account status and match tag information with vehicle registration records using DigitalRakshak’s FASTag Verification API.",
   keywords: [
     "FASTag Verification API",
-    "NPCI NETC API",
-    "FASTag Status Check",
-    "Vehicle Tag ID Verification",
-    "FASTag Issuing Bank API",
-    "FASTag Blacklist Check",
-    "Toll Tag Verification API",
-    "DigitalRakshak FASTag API",
+    "FASTag status check API",
+    "FASTag ID verification",
+    "FASTag blacklist check",
+    "FASTag vehicle number match",
+    "FASTag bank verification",
   ],
   alternates: {
     canonical: "/fastag-verification",
   },
   openGraph: {
-    title: "FASTag Verification API | DigitalRakshak",
+    title: "FASTag Verification API – Tag Status, Bank & Vehicle Match",
     description:
-      "Instantly verify vehicle FASTag registration, Tag ID, active account status, issuing bank, vehicle VRN match, and blacklist/hotlist status via NPCI & NETC gateways.",
+      "Verify FASTag details, check available account status and match tag information with vehicle registration records using DigitalRakshak’s FASTag Verification API.",
     url: "https://digitalrakshak.com/fastag-verification",
     siteName: "DigitalRakshak",
     type: "website",
@@ -37,13 +35,13 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "FASTag Verification API | DigitalRakshak",
+    title: "FASTag Verification API – Tag Status, Bank & Vehicle Match",
     description:
-      "Instantly verify vehicle FASTag registration, Tag ID, active account status, issuing bank, vehicle VRN match, and blacklist/hotlist status via NPCI & NETC gateways.",
+      "Verify FASTag details, check available account status and match tag information with vehicle registration records using DigitalRakshak’s FASTag Verification API.",
   },
 };
 
-export default function FASTagVerificationLayout({
+export default function FastagVerificationLayout({
   children,
 }: {
   children: React.ReactNode;

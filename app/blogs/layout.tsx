@@ -14,13 +14,13 @@ export const metadata: Metadata = {
     "Verification APIs",
   ],
   alternates: {
-    canonical: "/resources/blog",
+    canonical: "/blogs",
   },
   openGraph: {
     title: "DigitalRakshak Blog | Identity, KYC & Verification Insights",
     description:
       "Read DigitalRakshak insights on identity verification, KYC, business validation, background screening, fraud prevention and verification APIs.",
-    url: "https://digitalrakshak.com/resources/blog",
+    url: "https://digitalrakshak.com/blogs",
     siteName: "DigitalRakshak",
     type: "website",
   },
@@ -56,7 +56,7 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       position: 2,
       name: "Resources & Blog",
-      item: "https://digitalrakshak.com/resources/blog",
+      item: "https://digitalrakshak.com/blogs",
     },
   ],
 };

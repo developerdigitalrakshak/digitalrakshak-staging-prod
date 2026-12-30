@@ -1,26 +1,25 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "EPFO Establishment Search API | DigitalRakshak",
+  title: "EPFO Establishment Search API – Employer Verification",
   description:
-    "Instantly verify company EPFO Establishment IDs, employer registration details, employee contribution history, active status, and PF compliance records in real-time.",
+    "Verify employer registration details, EPFO establishment codes, LIN and available PF records through DigitalRakshak's EPFO Establishment Search API.",
   keywords: [
     "EPFO Establishment Search API",
     "EPFO Verification API",
     "EPFO Establishment Code Search",
-    "Provident Fund Compliance API",
-    "ECR Challan Filing Verification",
-    "Employer Background Screening API",
-    "Labor Identification Number LIN",
-    "DigitalRakshak EPFO API",
+    "EPFO Employer Verification",
+    "EPFO Registration Check",
+    "PF Establishment Verification",
+    "EPFO API Integration",
   ],
   alternates: {
     canonical: "/epfo-establishment-search",
   },
   openGraph: {
-    title: "EPFO Establishment Search API | DigitalRakshak",
+    title: "EPFO Establishment Search API – Employer Verification",
     description:
-      "Instantly verify company EPFO Establishment IDs, employer registration details, employee contribution history, active status, and PF compliance records in real-time.",
+      "Verify employer registration details, EPFO establishment codes, LIN and available PF records through DigitalRakshak's EPFO Establishment Search API.",
     url: "https://digitalrakshak.com/epfo-establishment-search",
     siteName: "DigitalRakshak",
     type: "website",
@@ -37,13 +36,13 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "EPFO Establishment Search API | DigitalRakshak",
+    title: "EPFO Establishment Search API – Employer Verification",
     description:
-      "Instantly verify company EPFO Establishment IDs, employer registration details, employee contribution history, active status, and PF compliance records in real-time.",
+      "Verify employer registration details, EPFO establishment codes, LIN and available PF records through DigitalRakshak's EPFO Establishment Search API.",
   },
 };
 
-export default function EPFOEstablishmentSearchLayout({
+export default function EPFOEstablishmentLayout({
   children,
 }: {
   children: React.ReactNode;

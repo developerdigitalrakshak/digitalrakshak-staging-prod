@@ -24,12 +24,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `${article.title} | DigitalRakshak Blog`,
     description: article.excerpt,
     alternates: {
-      canonical: `/resources/blog/${article.slug}`,
+      canonical: `/blogs/${article.slug}`,
     },
     openGraph: {
       title: `${article.title} | DigitalRakshak Blog`,
       description: article.excerpt,
-      url: `https://digitalrakshak.com/resources/blog/${article.slug}`,
+      url: `https://digitalrakshak.com/blogs/${article.slug}`,
       type: "article",
       publishedTime: article.publishedDate,
       modifiedTime: article.updatedDate,
@@ -62,7 +62,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
     },
     datePublished: article.publishedDate,
     dateModified: article.updatedDate,
-    mainEntityOfPage: `https://digitalrakshak.com/resources/blog/${article.slug}`,
+    mainEntityOfPage: `https://digitalrakshak.com/blogs/${article.slug}`,
   };
 
   const breadcrumbSchema = {
@@ -70,13 +70,13 @@ export default async function BlogArticlePage({ params }: PageProps) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://digitalrakshak.com" },
-      { "@type": "ListItem", position: 2, name: "Resources", item: "https://digitalrakshak.com/resources/blog" },
-      { "@type": "ListItem", position: 3, name: "Blog", item: "https://digitalrakshak.com/resources/blog" },
+      { "@type": "ListItem", position: 2, name: "Resources", item: "https://digitalrakshak.com/blogs" },
+      { "@type": "ListItem", position: 3, name: "Blog", item: "https://digitalrakshak.com/blogs" },
       {
         "@type": "ListItem",
         position: 4,
         name: article.title,
-        item: `https://digitalrakshak.com/resources/blog/${article.slug}`,
+        item: `https://digitalrakshak.com/blogs/${article.slug}`,
       },
     ],
   };
@@ -99,11 +99,11 @@ export default async function BlogArticlePage({ params }: PageProps) {
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <Link href="/resources/blog" className="hover:text-white transition-colors">
+          <Link href="/blogs" className="hover:text-white transition-colors">
             Resources
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <Link href="/resources/blog" className="hover:text-white transition-colors">
+          <Link href="/blogs" className="hover:text-white transition-colors">
             Blog
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
@@ -250,7 +250,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              href="/resources/blog"
+              href="/blogs"
               className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold px-7 py-3 rounded-[14px] text-sm transition-all"
             >
               <span>Back to All Blogs</span>
@@ -265,7 +265,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
             {relatedArticles.map((rel) => (
               <Link
                 key={rel.slug}
-                href={`/resources/blog/${rel.slug}`}
+                href={`/blogs/${rel.slug}`}
                 className="group rounded-2xl bg-[#070e20]/80 hover:bg-[#0c142b] border border-white/10 hover:border-blue-400/40 p-5 flex flex-col justify-between gap-3 transition-all"
               >
                 <div>

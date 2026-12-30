@@ -1,26 +1,25 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Experian Credit Bureau API | DigitalRakshak",
+  title: "Experian Credit Bureau API – Credit Score & Report Access",
   description:
-    "Instantly pull official Experian credit scores, commercial credit risk ranks, active loan accounts, repayment history, DPD delinquencies, and credit utilization for individuals and commercial entities.",
+    "Integrate Experian credit information into your lending workflow. Retrieve available credit scores, repayment history and loan account details with DigitalRakshak.",
   keywords: [
     "Experian Credit Bureau API",
-    "Credit Score API",
-    "Experian Score Check",
-    "Commercial CMR Rank API",
-    "DPD Delinquency Tracking",
-    "Active Loan Accounts Audit",
-    "Digital Lending Underwriting API",
-    "DigitalRakshak Experian API",
+    "Experian credit score API",
+    "credit report API",
+    "credit bureau integration",
+    "credit history check",
+    "DPD history check",
+    "commercial credit risk",
   ],
   alternates: {
     canonical: "/experian-credit-bureau",
   },
   openGraph: {
-    title: "Experian Credit Bureau API | DigitalRakshak",
+    title: "Experian Credit Bureau API – Credit Score & Report Access",
     description:
-      "Instantly pull official Experian credit scores, commercial credit risk ranks, active loan accounts, repayment history, DPD delinquencies, and credit utilization for individuals and commercial entities.",
+      "Integrate Experian credit information into your lending workflow. Retrieve available credit scores, repayment history and loan account details with DigitalRakshak.",
     url: "https://digitalrakshak.com/experian-credit-bureau",
     siteName: "DigitalRakshak",
     type: "website",
@@ -37,9 +36,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Experian Credit Bureau API | DigitalRakshak",
+    title: "Experian Credit Bureau API – Credit Score & Report Access",
     description:
-      "Instantly pull official Experian credit scores, commercial credit risk ranks, active loan accounts, repayment history, DPD delinquencies, and credit utilization for individuals and commercial entities.",
+      "Integrate Experian credit information into your lending workflow. Retrieve available credit scores, repayment history and loan account details with DigitalRakshak.",
   },
 };
 

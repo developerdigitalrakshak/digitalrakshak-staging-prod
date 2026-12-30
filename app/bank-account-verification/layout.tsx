@@ -1,26 +1,23 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Bank Account Verification API | DigitalRakshak",
+  title: "Bank Account Verification API – Beneficiary Name & Account Check",
   description:
-    "Instantly validate bank account numbers, IFSC codes, beneficiary names, and active bank account status in sub-seconds before processing payouts or merchant onboarding.",
+    "Verify bank account details and beneficiary information with DigitalRakshak’s Bank Account Verification API. Support onboarding and payout checks.",
   keywords: [
     "Bank Account Verification API",
-    "Penny Drop Verification",
-    "Reverse Penny Drop API",
-    "IFSC Verification API",
-    "Beneficiary Name Match API",
-    "Bank Account Validation",
-    "NPCI IMPS Bank Verification",
-    "DigitalRakshak Bank API",
+    "bank account validation API",
+    "beneficiary name verification",
+    "bank account check",
+    "bank verification API",
   ],
   alternates: {
     canonical: "/bank-account-verification",
   },
   openGraph: {
-    title: "Bank Account Verification API | DigitalRakshak",
+    title: "Bank Account Verification API – Beneficiary Name & Account Check",
     description:
-      "Instantly validate bank account numbers, IFSC codes, beneficiary names, and active bank account status in sub-seconds before processing payouts or merchant onboarding.",
+      "Verify bank account details and beneficiary information with DigitalRakshak’s Bank Account Verification API. Support onboarding and payout checks.",
     url: "https://digitalrakshak.com/bank-account-verification",
     siteName: "DigitalRakshak",
     type: "website",
@@ -37,9 +34,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bank Account Verification API | DigitalRakshak",
+    title: "Bank Account Verification API – Beneficiary Name & Account Check",
     description:
-      "Instantly validate bank account numbers, IFSC codes, beneficiary names, and active bank account status in sub-seconds before processing payouts or merchant onboarding.",
+      "Verify bank account details and beneficiary information with DigitalRakshak’s Bank Account Verification API. Support onboarding and payout checks.",
   },
 };
 

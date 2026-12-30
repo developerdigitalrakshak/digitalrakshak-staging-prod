@@ -1,26 +1,25 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Negative Due Diligence & Adverse Media Check API | DigitalRakshak",
+  title: "Negative Due Diligence API – Adverse Media, PEP & Sanctions Check",
   description:
-    "Instantly screen individuals and businesses against global adverse media, court litigation records, Interpol watchlists, PEP databases, RBI defaulters, and sanction registries in real time.",
+    "Screen individuals and businesses for adverse media, PEP indicators, sanctions and available litigation records with DigitalRakshak’s Negative Due Diligence API.",
   keywords: [
     "Negative Due Diligence API",
-    "Adverse Media Check API",
-    "Sanctions Screening API",
-    "PEP Screening API",
-    "Court Litigation Search API",
-    "RBI Defaulters Check",
-    "AML CFT Compliance API",
-    "DigitalRakshak Due Diligence",
+    "adverse media screening API",
+    "PEP screening API",
+    "sanctions screening API",
+    "litigation search API",
+    "risk screening API",
+    "negative news check",
   ],
   alternates: {
     canonical: "/negative-due-diligence",
   },
   openGraph: {
-    title: "Negative Due Diligence & Adverse Media Check API | DigitalRakshak",
+    title: "Negative Due Diligence API – Adverse Media, PEP & Sanctions Check",
     description:
-      "Instantly screen individuals and businesses against global adverse media, court litigation records, Interpol watchlists, PEP databases, RBI defaulters, and sanction registries in real time.",
+      "Screen individuals and businesses for adverse media, PEP indicators, sanctions and available litigation records with DigitalRakshak’s Negative Due Diligence API.",
     url: "https://digitalrakshak.com/negative-due-diligence",
     siteName: "DigitalRakshak",
     type: "website",
@@ -37,9 +36,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Negative Due Diligence & Adverse Media Check API | DigitalRakshak",
+    title: "Negative Due Diligence API – Adverse Media, PEP & Sanctions Check",
     description:
-      "Instantly screen individuals and businesses against global adverse media, court litigation records, Interpol watchlists, PEP databases, RBI defaulters, and sanction registries in real time.",
+      "Screen individuals and businesses for adverse media, PEP indicators, sanctions and available litigation records with DigitalRakshak’s Negative Due Diligence API.",
   },
 };
 

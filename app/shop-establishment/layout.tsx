@@ -3,16 +3,15 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Shop & Establishment Verification API | DigitalRakshak",
   description:
-    "Instantly validate commercial business legitimacy, verify state labor department Shop & Establishment licenses, unmask ghost employers, and eradicate fake experience letter fraud with DigitalRakshak.",
+    "Verify shop and commercial establishment registration details with DigitalRakshak's API. Check business names, registration status and available owner information.",
   keywords: [
-    "Shop and Establishment Verification API",
-    "Commercial Business Validation",
-    "Fake Employer Fraud Detection",
-    "State Labor Department License Verification",
-    "Municipal Trade License Check",
-    "Candidate Employment Verification",
-    "SME Business Due Diligence",
-    "DigitalRakshak BGV API",
+    "Shop & Establishment Verification API",
+    "Shop and Establishment License Verification API",
+    "Gumasta License Verification API",
+    "Commercial Establishment Verification API",
+    "Business Registration Check API",
+    "Employment Verification API India",
+    "State Labor Department Registry API",
   ],
   alternates: {
     canonical: "/shop-establishment",
@@ -20,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Shop & Establishment Verification API | DigitalRakshak",
     description:
-      "Instantly validate commercial business legitimacy, verify state labor department licenses, and eradicate fake employer fraud via real-time municipal registries.",
+      "Verify shop and commercial establishment registration details with DigitalRakshak's API. Check business names, registration status and available owner information.",
     url: "https://digitalrakshak.com/shop-establishment",
     siteName: "DigitalRakshak",
     type: "website",
@@ -39,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Shop & Establishment Verification API | DigitalRakshak",
     description:
-      "Instantly validate commercial business legitimacy and eradicate fake employer fraud via real-time municipal registries.",
+      "Verify shop and commercial establishment registration details with DigitalRakshak's API. Check business names, registration status and available owner information.",
   },
 };
 

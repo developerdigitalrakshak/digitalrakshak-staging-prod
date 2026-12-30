@@ -1,26 +1,24 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Geo-Fencing BGV & Location Intelligence API | DigitalRakshak",
+  title: "Geo-Fencing BGV API – Workforce Location Verification",
   description:
-    "Real-time, location-intelligent verification for the modern, distributed workforce. Eradicate remote work proxy fraud, enforce WFH compliance boundaries, and automate field audits.",
+    "Verify workforce presence and check location-based activity with DigitalRakshak’s Geo-Fencing BGV API. Support consent-based location verification.",
   keywords: [
-    "Geo-Fencing BGV",
-    "Location Intelligence API",
-    "Remote Work Compliance",
-    "Anti-Spoofing GPS Verification",
-    "Proxy Hiring Fraud Detection",
-    "Field Force Auditing API",
-    "Background Verification API",
-    "DigitalRakshak Geo Fencing",
+    "Geo-Fencing BGV API",
+    "Geo-Fencing API",
+    "location verification API",
+    "employee location verification",
+    "workforce location tracking",
+    "GPS spoofing detection",
   ],
   alternates: {
     canonical: "/geo-fencing",
   },
   openGraph: {
-    title: "Geo-Fencing BGV & Location Intelligence API | DigitalRakshak",
+    title: "Geo-Fencing BGV API – Workforce Location Verification",
     description:
-      "Real-time, location-intelligent verification for the modern, distributed workforce. Eradicate remote work proxy fraud, enforce WFH compliance boundaries, and automate field audits.",
+      "Verify workforce presence and check location-based activity with DigitalRakshak’s Geo-Fencing BGV API. Support consent-based location verification.",
     url: "https://digitalrakshak.com/geo-fencing",
     siteName: "DigitalRakshak",
     type: "website",
@@ -37,9 +35,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Geo-Fencing BGV & Location Intelligence API | DigitalRakshak",
+    title: "Geo-Fencing BGV API – Workforce Location Verification",
     description:
-      "Real-time, location-intelligent verification for the modern, distributed workforce. Eradicate remote work proxy fraud, enforce WFH compliance boundaries, and automate field audits.",
+      "Verify workforce presence and check location-based activity with DigitalRakshak’s Geo-Fencing BGV API. Support consent-based location verification.",
   },
 };
 

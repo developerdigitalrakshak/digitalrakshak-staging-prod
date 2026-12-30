@@ -293,7 +293,7 @@ export default function AboutUsPage() {
         </div>
       </section>
 
-      {/* ── 4. INTEGRATED ECOSYSTEM STACK ── */}
+      {/* ── 4. INTEGRATED ECOSYSTEM STACK (Uncomment to restore) ──
       <section id="stack" className="relative px-[5%] lg:px-[6%] py-10 sm:py-12">
         <div className="max-w-[1240px] mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
@@ -309,7 +309,7 @@ export default function AboutUsPage() {
           </div>
 
           <div className="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {/* Trust Layer */}
+            -- Trust Layer --
             <div className="bg-[#070e20]/80 rounded-[24px] p-7 sm:p-8 border border-white/10 shadow-lg flex flex-col justify-between hover:border-blue-400/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.2)] transition-all">
               <div className="space-y-4">
                 <div className="flex items-center gap-3.5">
@@ -334,7 +334,7 @@ export default function AboutUsPage() {
               </div>
             </div>
 
-            {/* Technology Layer */}
+            -- Technology Layer --
             <div className="bg-[#070e20]/80 rounded-[24px] p-7 sm:p-8 border border-white/10 shadow-lg flex flex-col justify-between hover:border-indigo-400/50 hover:shadow-[0_0_30px_rgba(99,102,241,0.2)] transition-all">
               <div className="space-y-4">
                 <div className="flex items-center gap-3.5">
@@ -359,7 +359,7 @@ export default function AboutUsPage() {
               </div>
             </div>
 
-            {/* Operations Layer */}
+            -- Operations Layer --
             <div className="bg-[#070e20]/80 rounded-[24px] p-7 sm:p-8 border border-white/10 shadow-lg flex flex-col justify-between hover:border-purple-400/50 hover:shadow-[0_0_30px_rgba(168,85,247,0.2)] transition-all">
               <div className="space-y-4">
                 <div className="flex items-center gap-3.5">
@@ -386,8 +386,9 @@ export default function AboutUsPage() {
           </div>
         </div>
       </section>
+      */}
 
-      {/* ── 5. CORE VERTICALS ── */}
+      {/* ── 5. CORE VERTICALS (Uncomment to restore) ──
       <section className="relative px-[5%] lg:px-[6%] py-10 sm:py-12">
         <div className="max-w-[1240px] mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
@@ -400,7 +401,7 @@ export default function AboutUsPage() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {/* Vertical 1 */}
+            -- Vertical 1 --
             <div className="bg-[#070e20]/80 rounded-[24px] p-7 sm:p-9 border border-white/10 shadow-xl hover:border-blue-400/40 transition-all flex flex-col justify-between">
               <div className="space-y-4">
                 <div className="flex items-center gap-4">
@@ -415,7 +416,7 @@ export default function AboutUsPage() {
               </div>
             </div>
 
-            {/* Vertical 2 */}
+            -- Vertical 2 --
             <div className="bg-[#070e20]/80 rounded-[24px] p-7 sm:p-9 border border-white/10 shadow-xl hover:border-indigo-400/40 transition-all flex flex-col justify-between">
               <div className="space-y-4">
                 <div className="flex items-center gap-4">
@@ -434,6 +435,7 @@ export default function AboutUsPage() {
           </div>
         </div>
       </section>
+      */}
 
       {/* ── 6. WHY ENTERPRISES TRUST DIGITALRAKSHAK ── */}
       <section className="relative px-[5%] lg:px-[6%] py-10 sm:py-12">

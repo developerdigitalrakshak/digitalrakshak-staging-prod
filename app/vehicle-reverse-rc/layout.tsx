@@ -1,26 +1,25 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Vehicle Reverse RC Verification API | DigitalRakshak",
+  title: "Vehicle Reverse RC API – Search Vehicles by Owner, Mobile & Chassis",
   description:
-    "Search by Owner Name, Mobile Number, Chassis Number, or Engine Number to discover all linked vehicles, RC registration records, and owner asset details via MoRTH Vahan gateway.",
+    "Search available vehicle registration records using owner name, mobile, chassis or engine number with DigitalRakshak’s Vehicle Reverse RC API.",
   keywords: [
     "Vehicle Reverse RC Verification API",
-    "Reverse RC Lookup API",
-    "Owner Name Vehicle Search API",
-    "Chassis to Registration Number API",
-    "Vahan Asset Discovery API",
-    "Vehicle Asset Recovery API",
-    "Fleet Discovery API",
-    "DigitalRakshak Reverse RC API",
+    "reverse RC search",
+    "vehicle owner search API",
+    "vehicle search by mobile number",
+    "chassis number lookup",
+    "engine number search",
+    "vehicle asset discovery",
   ],
   alternates: {
     canonical: "/vehicle-reverse-rc",
   },
   openGraph: {
-    title: "Vehicle Reverse RC Verification API | DigitalRakshak",
+    title: "Vehicle Reverse RC API – Search Vehicles by Owner, Mobile & Chassis",
     description:
-      "Search by Owner Name, Mobile Number, Chassis Number, or Engine Number to discover all linked vehicles, RC registration records, and owner asset details via MoRTH Vahan gateway.",
+      "Search available vehicle registration records using owner name, mobile, chassis or engine number with DigitalRakshak’s Vehicle Reverse RC API.",
     url: "https://digitalrakshak.com/vehicle-reverse-rc",
     siteName: "DigitalRakshak",
     type: "website",
@@ -37,9 +36,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vehicle Reverse RC Verification API | DigitalRakshak",
+    title: "Vehicle Reverse RC API – Search Vehicles by Owner, Mobile & Chassis",
     description:
-      "Search by Owner Name, Mobile Number, Chassis Number, or Engine Number to discover all linked vehicles, RC registration records, and owner asset details via MoRTH Vahan gateway.",
+      "Search available vehicle registration records using owner name, mobile, chassis or engine number with DigitalRakshak’s Vehicle Reverse RC API.",
   },
 };
 

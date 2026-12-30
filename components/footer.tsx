@@ -518,7 +518,7 @@ export default function Footer() {
 
                             {/* Policies */}
                             <div>
-                                <h4 className="col-label">Policies</h4>
+                                <h4 className="col-label">Built with Trust. Secured by Compliance.</h4>
                                 <ul className="service-list">
                                     <li>
                                         <Link href="/policies">
@@ -528,10 +528,6 @@ export default function Footer() {
                                 </ul>
 
                                 <div className="mt-5">
-                                    <p className="mb-2.5 text-xs font-bold tracking-wide text-white/90">
-                                        Built with Trust. Secured by Compliance.
-                                    </p>
-
                                     <div className="flex flex-col gap-2">
                                         {/* 1. ISO 27001 */}
                                         <div className="flex items-center gap-3 rounded-lg bg-white/[0.06] px-3 py-2 backdrop-blur-sm">

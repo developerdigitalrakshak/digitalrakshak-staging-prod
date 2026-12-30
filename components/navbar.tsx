@@ -532,6 +532,7 @@ export default function Bar() {
           method: 'POST',
           href: '/geo-fencing',
           description: 'Calculates location risk scores and patron verification attributes based on IP, country, and state parameters.',
+          isNew: true,
           services: []
         },
         {
@@ -570,6 +571,7 @@ export default function Bar() {
           method: 'POST',
           href: '/voter-id-verification',
           description: 'Verifies an EPIC/Voter ID number and returns matching electoral roll record details.',
+          isNew: true,
           services: []
         },
         {
@@ -577,6 +579,7 @@ export default function Bar() {
           method: 'POST',
           href: '/driving-licence-verification',
           description: 'Verifies a driving licence using licence number and date of birth with optional detailed records.',
+          isNew: true,
           services: []
         }
       ]
@@ -591,6 +594,7 @@ export default function Bar() {
           method: 'POST',
           href: '/bank-account-verification',
           description: 'Initiates a dynamic bank account penny-drop transaction and returns a reference ID for verification.',
+          isNew: true,
           services: []
         },
         {
@@ -598,6 +602,7 @@ export default function Bar() {
           method: 'POST',
           href: '/bank-account-verification',
           description: 'Verifies the exact credited penny amount using the reference ID returned from the penny-drop call.',
+          isNew: true,
           services: []
         },
         {
@@ -605,6 +610,7 @@ export default function Bar() {
           method: 'POST',
           href: '/experian-credit-bureau',
           description: 'Fetches a comprehensive credit bureau report using applicant details and verified user consent.',
+          isNew: true,
           services: []
         },
         {
@@ -612,6 +618,7 @@ export default function Bar() {
           method: 'POST',
           href: '/ifsc-check',
           description: 'Validates an IFSC code and returns bank, branch, and payment-network availability details.',
+          isNew: true,
           services: []
         },
         {
@@ -619,6 +626,7 @@ export default function Bar() {
           method: 'POST',
           href: '/hybrid-bank-account-verification',
           description: 'Verifies bank account activity and compares beneficiary name and mobile details where supported.',
+          isNew: true,
           services: []
         }
       ]
@@ -633,6 +641,7 @@ export default function Bar() {
           method: 'POST',
           href: '/shop-establishment',
           description: 'Verifies Shop & Establishment registration numbers against state database records.',
+          isNew: true,
           services: []
         },
         {
@@ -640,6 +649,7 @@ export default function Bar() {
           method: 'POST',
           href: '/uan-validation',
           description: 'Fetches complete employee service records and employment history using the Universal Account Number (UAN).',
+          isNew: true,
           services: []
         },
         {
@@ -647,6 +657,7 @@ export default function Bar() {
           method: 'POST',
           href: '/tan-verification',
           description: 'Validates a Tax Deduction and Collection Account Number (TAN) and returns the associated company name.',
+          isNew: true,
           services: []
         },
         {
@@ -654,6 +665,7 @@ export default function Bar() {
           method: 'POST',
           href: '/roc-director-search',
           description: 'Searches director information using a Director Identification Number (DIN), including company and LLP associations.',
+          isNew: true,
           services: []
         },
         {
@@ -661,6 +673,7 @@ export default function Bar() {
           method: 'POST',
           href: '/msme-udyam-verification',
           description: 'Fetches Udyam registration, enterprise profile, and PDF certificate without requiring an OTP.',
+          isNew: true,
           services: []
         },
         {
@@ -668,6 +681,7 @@ export default function Bar() {
           method: 'POST',
           href: '/epfo-establishment-search',
           description: 'Fetches an establishment profile and recent monthly contribution summaries for an establishment ID.',
+          isNew: true,
           services: []
         },
         {
@@ -675,6 +689,7 @@ export default function Bar() {
           method: 'POST',
           href: '/apis/epfo-employee-name-search',
           description: 'Searches EPFO establishment and payment records by establishment ID, employee name, and wage month.',
+          isNew: true,
           services: []
         }
       ]
@@ -689,6 +704,7 @@ export default function Bar() {
           method: 'POST',
           href: '/itr-fetch',
           description: 'Fetches available income-tax return data across multiple assessment years and ITR form structures.',
+          isNew: true,
           services: []
         },
         {
@@ -696,6 +712,7 @@ export default function Bar() {
           method: 'POST',
           href: '/itr-verification',
           description: 'Checks available ITR-V filing records for the provided PAN/account and requested year range.',
+          isNew: true,
           services: []
         }
       ]
@@ -710,6 +727,7 @@ export default function Bar() {
           method: 'POST',
           href: '/negative-due-diligence',
           description: 'Screens configured due-diligence sources for adverse media, sanctions, regulatory, and risk matches.',
+          isNew: true,
           services: []
         },
         {
@@ -717,6 +735,7 @@ export default function Bar() {
           method: 'POST',
           href: '/document-forgery-detection',
           description: 'Analyzes document images for web reuse, photocopy/screenshot artifacts, splicing, metadata, and text tampering.',
+          isNew: true,
           services: []
         },
         {
@@ -724,6 +743,7 @@ export default function Bar() {
           method: 'POST',
           href: '/ip-quality-check',
           description: 'Returns IP reputation, geolocation, network details, proxy/VPN/Tor, bot, and fraud risk indicators.',
+          isNew: true,
           services: []
         }
       ]
@@ -752,6 +772,7 @@ export default function Bar() {
           method: 'POST',
           href: '/fastag-verification',
           description: 'Retrieves FASTag status and linked vehicle details using a vehicle registration number.',
+          isNew: true,
           services: []
         }
       ]
@@ -1207,19 +1228,19 @@ export default function Bar() {
       dropDownMenu: [
         {
           name: "About Us",
-          href: "/resources/about-us",
+          href: "/about-us",
           icon: FileText,
           description: "Learn more about our company and our mission",
         },
         {
           name: "Career",
-          href: "/resources/glossary",
+          href: "/career",
           icon: MessageSquare,
           description: "Understand key terms and concepts in background verification",
         },
         {
           name: "Blogs, Research & Publication",
-          href: "/resources/blog",
+          href: "/blogs",
           icon: BookOpen,
           description: "Stay up-to-date with the latest industry news",
         },
@@ -1243,19 +1264,19 @@ export default function Bar() {
   const resourcesData: ResourceItem[] = [
     {
       name: "About Us",
-      href: "/resources/about-us",
+      href: "/about-us",
       icon: FileText,
       description: "Learn more about our company and our mission",
     },
     {
       name: "Career",
-      href: "/resources/glossary",
+      href: "/career",
       icon: MessageSquare,
       description: "Understand key terms and concepts in background verification",
     },
     {
       name: "Blogs, Research & Publication",
-      href: "/resources/blog",
+      href: "/blogs",
       icon: BookOpen,
       description: "Stay up-to-date with the latest industry news",
     },
@@ -1623,6 +1644,24 @@ export default function Bar() {
     )
   }
 
+  // BGV dropdown items derived from inHouseServicesData (matching Digital Trust format)
+  const bgvMenuIcons: React.ElementType[] = [
+    UserCheck,
+    Search,
+    FileText,
+    TrendingUp,
+    ShieldCheck,
+    GraduationCap,
+    Globe,
+    Scale,
+  ]
+  const bgvMenuItems: ResourceItem[] = inHouseServicesData.map((category, idx) => ({
+    name: category.name,
+    href: category.href || "/services",
+    icon: bgvMenuIcons[idx] || ShieldCheck,
+    description: category.subservices.map((s) => s.name).join(" | "),
+  }))
+
   // Mobile Digital Trust Content
   const MobileDigitalTrustContent = () => {
     return (
@@ -1636,6 +1675,31 @@ export default function Bar() {
         </div> */}
 
         {digitalTrustData.map((item) => (
+          <Link
+            key={item.name}
+            href={item.href}
+            onClick={() => setIsOpen(false)}
+            className="flex items-start gap-3.5 p-4 bg-[#141824] rounded-2xl border border-white/10 shadow-sm hover:border-blue-400/40 hover:bg-[#1a1f30] transition-all group"
+          >
+            <div className="flex-shrink-0 w-10 h-10 bg-blue-500/15 border border-blue-400/20 rounded-xl flex items-center justify-center text-[#76bbf8] group-hover:scale-105 transition-transform">
+              <item.icon className="h-5 w-5" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <h4 className="font-semibold text-white group-hover:text-blue-300 transition-colors text-sm">{item.name}</h4>
+              <p className="text-xs text-gray-400 mt-1 leading-snug">{item.description}</p>
+            </div>
+            <ArrowRight className="h-4 w-4 text-gray-500 group-hover:text-[#76bbf8] group-hover:translate-x-0.5 transition-all shrink-0 mt-1" />
+          </Link>
+        ))}
+      </div>
+    )
+  }
+
+  // Mobile BGV Content (matching Digital Trust format)
+  const MobileBgvContent = () => {
+    return (
+      <div className="space-y-3 pb-6">
+        {bgvMenuItems.map((item) => (
           <Link
             key={item.name}
             href={item.href}
@@ -1756,8 +1820,8 @@ export default function Bar() {
                         className={
                           item.name === "Resources" || item.name === "Digital Trust"
                             ? "absolute top-full left-1/2 -translate-x-1/2 pt-2.5 z-50 w-84 sm:w-96 max-w-[90vw] animate-in fade-in slide-in-from-top-2 duration-200 pointer-events-auto"
-                            // : item.name === "inhouseServices"
-                            //   ? "fixed left-1/2 -translate-x-1/2 top-[64px] sm:top-[70px] z-50 animate-in fade-in slide-in-from-top-2 duration-200 pointer-events-auto w-[94vw] max-w-[900px]"
+                            : item.name === "inhouseServices"
+                              ? "absolute top-full left-1/2 -translate-x-1/2 pt-2.5 z-50 w-[340px] sm:w-[440px] max-w-[92vw] animate-in fade-in slide-in-from-top-2 duration-200 pointer-events-auto"
                               : "fixed left-1/2 -translate-x-1/2 top-[64px] sm:top-[70px] z-50 animate-in fade-in slide-in-from-top-2 duration-200 pointer-events-auto w-[94vw] max-w-[1150px]"
                         }
                         onMouseEnter={() => {
@@ -1772,14 +1836,17 @@ export default function Bar() {
                           {/* Glowing top accent strip */}
                           <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-[#76bbf8]/60 to-transparent" />
 
-                          {item.name === "Resources" || item.name === "Digital Trust" ? (
-                            <div className="p-3 space-y-1">
+                          {item.name === "Resources" || item.name === "Digital Trust" || item.name === "inhouseServices" ? (
+                            <div className="p-3 space-y-1 max-h-[75vh] overflow-y-auto [scrollbar-width:thin] [scrollbar-color:#2a3348_transparent]">
                               <div className="px-3 py-2 border-b border-white/10 mb-1">
                                 <p className="text-[11px] font-bold text-[#76bbf8] uppercase tracking-wider">
                                   {displayServicesName[item.name] || item.name}
                                 </p>
                               </div>
-                              {(item.dropDownMenu as ResourceItem[]).map((res) => (
+                              {(item.name === "inhouseServices"
+                                ? bgvMenuItems
+                                : (item.dropDownMenu as ResourceItem[])
+                              ).map((res) => (
                                 <Link
                                   key={res.name}
                                   href={res.href}
@@ -2434,6 +2501,8 @@ export default function Bar() {
                 <MobileResourcesContent />
               ) : mobileSelectedMainTab === "Digital Trust" ? (
                 <MobileDigitalTrustContent />
+              ) : mobileSelectedMainTab === "HR Excellence Suite" ? (
+                <MobileBgvContent />
               ) : (
                 <MobileServicesContent />
               )}

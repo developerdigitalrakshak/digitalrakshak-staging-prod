@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     "DigitalRakshak Openings",
   ],
   alternates: {
-    canonical: "/resources/glossary",
+    canonical: "/career",
   },
   openGraph: {
     title: "Careers - DigitalRakshak | Build the Future of Digital Trust",
     description:
       "Join a world-class team building the secure, scalable verification infrastructure that powers modern business across India.",
-    url: "https://digitalrakshak.com/resources/glossary",
+    url: "https://digitalrakshak.com/career",
     siteName: "DigitalRakshak",
     type: "website",
   },

@@ -1,26 +1,25 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Income Tax Return (ITR) Verification API | DigitalRakshak",
+  title: "ITR Verification API – Income Tax Return & Income Check",
   description:
-    "Instantly verify ITR filings, Gross Total Income, taxable income, filing status, acknowledgment numbers, tax paid history, and PAN-linked financial compliance via official ITD portals.",
+    "Verify ITR filing status, acknowledgment numbers, reported income and tax details with DigitalRakshak's ITR Verification API.",
   keywords: [
     "ITR Verification API",
     "Income Tax Return Verification API",
+    "ITR Verification Online API",
     "ITR Acknowledgment Verification",
-    "Gross Total Income Verification",
-    "ITD e-Filing Verification API",
-    "Tax Compliance API",
-    "Credit Underwriting ITR API",
-    "DigitalRakshak ITR API",
+    "PAN-Based ITR Verification",
+    "Income Verification API",
+    "ITR Filing Status Check",
   ],
   alternates: {
     canonical: "/itr-verification",
   },
   openGraph: {
-    title: "Income Tax Return (ITR) Verification API | DigitalRakshak",
+    title: "ITR Verification API – Income Tax Return & Income Check",
     description:
-      "Instantly verify ITR filings, Gross Total Income, taxable income, filing status, acknowledgment numbers, tax paid history, and PAN-linked financial compliance via official ITD portals.",
+      "Verify ITR filing status, acknowledgment numbers, reported income and tax details with DigitalRakshak's ITR Verification API.",
     url: "https://digitalrakshak.com/itr-verification",
     siteName: "DigitalRakshak",
     type: "website",
@@ -37,9 +36,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Income Tax Return (ITR) Verification API | DigitalRakshak",
+    title: "ITR Verification API – Income Tax Return & Income Check",
     description:
-      "Instantly verify ITR filings, Gross Total Income, taxable income, filing status, acknowledgment numbers, tax paid history, and PAN-linked financial compliance via official ITD portals.",
+      "Verify ITR filing status, acknowledgment numbers, reported income and tax details with DigitalRakshak's ITR Verification API.",
   },
 };
 

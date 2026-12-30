@@ -194,7 +194,7 @@ export default function BlogPage() {
             </div>
 
             <Link
-              href={`/resources/blog/${latestBlog.slug}`}
+              href={`/blogs/${latestBlog.slug}`}
               className="group flex-1 flex flex-col rounded-[24px] bg-[#070e20]/85 hover:bg-[#0c142b] border border-white/15 hover:border-blue-400/50 overflow-hidden shadow-2xl transition-all duration-300"
             >
               <div className="relative w-full aspect-[16/9] overflow-hidden">
@@ -245,7 +245,7 @@ export default function BlogPage() {
               {popularBlogs.map((post) => (
                 <Link
                   key={post.slug}
-                  href={`/resources/blog/${post.slug}`}
+                  href={`/blogs/${post.slug}`}
                   className="group flex flex-col justify-between p-4 sm:p-5 rounded-[18px] bg-[#070e20]/80 hover:bg-[#0c142b] border border-white/10 hover:border-blue-400/40 transition-all"
                 >
                   <div className="space-y-1.5">
@@ -362,7 +362,7 @@ export default function BlogPage() {
                 {filteredArticles.slice(0, visibleCount).map((article) => (
                   <Link
                     key={article.slug}
-                    href={`/resources/blog/${article.slug}`}
+                    href={`/blogs/${article.slug}`}
                     className="group flex flex-col rounded-[22px] bg-[#070e20]/80 hover:bg-[#0c142b] border border-white/10 hover:border-blue-400/45 shadow-xl overflow-hidden transition-all duration-300"
                   >
                     <div className="relative w-full aspect-[16/10] overflow-hidden">
@@ -478,7 +478,7 @@ export default function BlogPage() {
               {serviceTabArticles.map((article) => (
                 <Link
                   key={article.slug}
-                  href={`/resources/blog/${article.slug}`}
+                  href={`/blogs/${article.slug}`}
                   className="group p-5 rounded-2xl bg-[#0b1329] hover:bg-[#101c3b] border border-white/10 hover:border-blue-400/40 transition-all flex flex-col justify-between gap-3"
                 >
                   <div>

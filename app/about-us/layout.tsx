@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     "Enterprise Security Architecture",
   ],
   alternates: {
-    canonical: "/resources/about-us",
+    canonical: "/about-us",
   },
   openGraph: {
     title: "About Us - DigitalRakshak | Building Digital Trust Infrastructure",
     description:
       "DigitalRakshak builds the backend infrastructure that powers secure hiring, verification, and compliance across India.",
-    url: "https://digitalrakshak.com/resources/about-us",
+    url: "https://digitalrakshak.com/about-us",
     siteName: "DigitalRakshak",
     type: "website",
   },

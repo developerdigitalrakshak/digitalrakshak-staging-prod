@@ -1,26 +1,27 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "UAN Verification Services | DigitalRakshak",
+  title: "UAN Verification API for Businesses | DigitalRakshak",
   description:
-    "Seamless, instant, and tamper-proof employment history verification. Verify candidate employment directly from the source with DigitalRakshak.",
+    "Verify employee employment history with DigitalRakshak's UAN Verification API. Check previous employer details, joining dates and available PF records.",
   keywords: [
     "UAN Verification API",
-    "UAN Verification Services",
+    "UAN Verification",
+    "UAN Check API",
+    "UAN Employment Verification",
     "Employment History Verification",
-    "Universal Account Number Check",
-    "EPFO Candidate Verification",
-    "Dual Employment Detection",
-    "Moonlighting Detection API",
-    "DigitalRakshak UAN",
+    "Employee Employment Verification",
+    "Previous Employer Verification",
+    "Employee Background Verification",
+    "UAN Verification API Integration",
   ],
   alternates: {
     canonical: "/uan-validation",
   },
   openGraph: {
-    title: "UAN Verification Services | DigitalRakshak",
+    title: "UAN Verification API for Businesses | DigitalRakshak",
     description:
-      "Seamless, instant, and tamper-proof employment history verification. Verify candidate employment directly from the source with DigitalRakshak.",
+      "Verify employee employment history with DigitalRakshak's UAN Verification API. Check previous employer details, joining dates and available PF records.",
     url: "https://digitalrakshak.com/uan-validation",
     siteName: "DigitalRakshak",
     type: "website",
@@ -37,13 +38,13 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "UAN Verification Services | DigitalRakshak",
+    title: "UAN Verification API for Businesses | DigitalRakshak",
     description:
-      "Seamless, instant, and tamper-proof employment history verification. Verify candidate employment directly from the source with DigitalRakshak.",
+      "Verify employee employment history with DigitalRakshak's UAN Verification API. Check previous employer details, joining dates and available PF records.",
   },
 };
 
-export default function UANVerificationLayout({
+export default function UANValidationLayout({
   children,
 }: {
   children: React.ReactNode;

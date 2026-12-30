@@ -1,27 +1,25 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Voter ID Verification API & Electoral KYC | DigitalRakshak",
+  title: "Voter ID Verification API – EPIC & Electoral Record Check",
   description:
-    "Instantly verify 10-character EPIC voter card numbers, extract voter legal name, age, gender, relative name, assembly constituency, and state details in sub-seconds.",
+    "Verify EPIC numbers and retrieve available voter details, demographic information and constituency records with DigitalRakshak's Voter ID Verification API.",
   keywords: [
     "Voter ID Verification API",
+    "EPIC Verification API",
+    "Voter ID API India",
     "EPIC Number Verification",
-    "Voter Card Verification",
-    "ECI Electoral Roll Sync",
-    "Voter ID KYC API",
-    "Digital Electoral Verification",
-    "Age 18+ Verification API",
-    "Assembly Constituency Data",
-    "Demographic Identity Verification",
+    "Electoral Roll Verification API",
+    "Voter Details API",
+    "Voter Identity Verification",
   ],
   alternates: {
     canonical: "/voter-id-verification",
   },
   openGraph: {
-    title: "Voter ID Verification API & Electoral KYC | DigitalRakshak",
+    title: "Voter ID Verification API – EPIC & Electoral Record Check",
     description:
-      "Instantly verify 10-character EPIC voter card numbers, extract voter legal name, age, gender, relative name, assembly constituency, and state details in sub-seconds.",
+      "Verify EPIC numbers and retrieve available voter details, demographic information and constituency records with DigitalRakshak's Voter ID Verification API.",
     url: "https://digitalrakshak.com/voter-id-verification",
     siteName: "DigitalRakshak",
     type: "website",
@@ -38,9 +36,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Voter ID Verification API & Electoral KYC | DigitalRakshak",
+    title: "Voter ID Verification API – EPIC & Electoral Record Check",
     description:
-      "Instantly verify 10-character EPIC voter card numbers, extract voter legal name, age, gender, relative name, assembly constituency, and state details in sub-seconds.",
+      "Verify EPIC numbers and retrieve available voter details, demographic information and constituency records with DigitalRakshak's Voter ID Verification API.",
   },
 };
 

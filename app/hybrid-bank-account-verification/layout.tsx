@@ -1,27 +1,24 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Hybrid Bank Account Verification API | DigitalRakshak",
+  title: "Hybrid Bank Account Verification API – Penny Drop & Penny-Less",
   description:
-    "Combine Penny Drop, Penny-Less, and instant UPI failover verification into a single intelligent API engine for 100% verification success rate and zero payout bounces.",
+    "Verify beneficiary bank accounts using supported Penny Drop, Penny-Less and UPI-based methods with DigitalRakshak’s Hybrid Bank Account Verification API.",
   keywords: [
     "Hybrid Bank Account Verification API",
-    "Multi Mode Bank Verification",
-    "Penny Drop Failover API",
-    "Penny Less Bank Verification",
-    "Beneficiary Name Match API",
-    "Bank Account Validation API",
-    "NPCI IMPS Bank Verification",
-    "Zero Payout Bounces API",
-    "DigitalRakshak Bank API",
+    "hybrid bank verification",
+    "penny drop API",
+    "penny-less bank verification",
+    "UPI bank verification",
+    "multi-mode bank verification",
   ],
   alternates: {
     canonical: "/hybrid-bank-account-verification",
   },
   openGraph: {
-    title: "Hybrid Bank Account Verification API | DigitalRakshak",
+    title: "Hybrid Bank Account Verification API – Penny Drop & Penny-Less",
     description:
-      "Combine Penny Drop, Penny-Less, and instant UPI failover verification into a single intelligent API engine for 100% verification success rate and zero payout bounces.",
+      "Verify beneficiary bank accounts using supported Penny Drop, Penny-Less and UPI-based methods with DigitalRakshak’s Hybrid Bank Account Verification API.",
     url: "https://digitalrakshak.com/hybrid-bank-account-verification",
     siteName: "DigitalRakshak",
     type: "website",
@@ -38,13 +35,13 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hybrid Bank Account Verification API | DigitalRakshak",
+    title: "Hybrid Bank Account Verification API – Penny Drop & Penny-Less",
     description:
-      "Combine Penny Drop, Penny-Less, and instant UPI failover verification into a single intelligent API engine for 100% verification success rate and zero payout bounces.",
+      "Verify beneficiary bank accounts using supported Penny Drop, Penny-Less and UPI-based methods with DigitalRakshak’s Hybrid Bank Account Verification API.",
   },
 };
 
-export default function HybridBankAccountVerificationLayout({
+export default function HybridBankAccountLayout({
   children,
 }: {
   children: React.ReactNode;

@@ -53,42 +53,48 @@ const INDUSTRIES = [
 
 const SOLUTIONS = [
   {
-    id: 'products-api-saas',
-    image: '/images/home-figma/solution-1.png',
-    title: 'PRODUCTS (API & SaaS)',
-    description: 'Digital verification tools for startups and developers.',
+    id: 'api-marketplace',
+    number: '01',
+    title: 'API MarketPlace',
+    description: "Digital verification API's for startups and developers.",
     points: [
       'Instant Identity & e-KYC',
       'AI Document Intelligence',
       'KYB Corporate Verification',
-      'Digital e-Stamping',
     ],
-    flipped: false,
   },
   {
     id: 'enterprise-services',
-    image: '/images/home-figma/solution-2.png',
+    number: '02',
     title: 'ENTERPRISE SERVICES',
     description: 'Verification support for HR, operations and GIDC factories.',
     points: [
       'Workforce Background Screening (BGV)',
       'Institutional & Financial Due Diligence',
-      'On-Ground Physical Audits',
-      'Commercial Asset & Vehicle Tracing',
+      'Location & Vehicle Tracing',
     ],
-    flipped: false,
+  },
+  {
+    id: 'dde-digital-document-execution',
+    number: '03',
+    title: 'DDE - Digital Document Execution',
+    description: 'Paperless workflow',
+    points: [
+      'e-Sign',
+      'e-Stamping',
+      'e-Notary',
+    ],
   },
   {
     id: 'who-we-serve',
-    image: '/images/home-figma/solution-3.png',
+    number: '04',
     title: 'WHO WE SERVE',
     description: 'Solutions shaped around your type of business.',
     points: [
       'Tech Startups Suite: Self-serve APIs and instant sandboxes',
-      'Enterprise & Compliance: Keka and Zoho integrations, SLAs and tools to scale',
-      'GIDC Industrial Estates: Physical checks, factory staff vetting and contract stamping',
+      'Enterprise & Compliance: HRM tools integrations',
+      'GIDC Industrial Estates: Employee Vetting and contract / Agreement / Bonds',
     ],
-    flipped: true,
   },
 ];
 
@@ -345,10 +351,10 @@ export default function HomePage() {
                 className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_-11px_-11px_14px_0px_rgba(0,132,255,0.42),inset_19px_14px_22.3px_0px_rgba(0,132,255,0.42)]"
               />
               <p className="relative font-semibold text-[22px] sm:text-[26px] lg:text-[28px] leading-[34px]">
-                Digital Trust Shield
+                Get Verified
               </p>
               <p className="relative mt-2 font-medium text-[15px] sm:text-[17px] lg:text-[18px] leading-[24px]">
-                Identity verification, compliance, and technology infrastructure built for modern businesses.
+                Identity, background and business checks, connected to the way you work.
               </p>
             </div>
           </div>
@@ -378,31 +384,30 @@ export default function HomePage() {
           <h2 className="font-bold text-[30px] leading-[1.25] sm:text-[38px] sm:leading-[1.25] lg:text-[44px] lg:leading-[60px]">
             Solutions That Power Your Business.
           </h2>
-          <p className="font-medium text-[17px] leading-[1.5] sm:text-[20px] lg:text-[22px] lg:leading-[28px] text-white/90">
-            From instant API checks to on-ground verification, choose what fits the way you work.
+          <p className="max-w-[900px] font-medium text-[17px] leading-[1.5] sm:text-[20px] lg:text-[22px] lg:leading-[28px] text-white/90">
+            Explore integrated verification, business intelligence and technology capabilities designed around your operational requirements.
           </p>
         </div>
 
-        <div className="mt-8 lg:mt-10 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-[31px]">
+        <div className="mx-auto mt-8 lg:mt-10 grid max-w-[1200px] grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {SOLUTIONS.map((item) => (
-            <div key={item.id} className="flex flex-col items-center text-center">
-              <div className="w-full overflow-hidden rounded-[18px]">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className={`w-full h-[320px] sm:h-[380px] lg:h-[498px] object-cover rounded-[18px] ${
-                    item.flipped ? '-scale-y-100' : ''
-                  }`}
-                />
-              </div>
-              <div className="mt-5 lg:mt-6 flex w-full max-w-[390px] flex-col items-center gap-3">
-                <h3 className="font-semibold text-[22px] sm:text-[25px] lg:text-[26px] leading-[32px] text-white">
+            <div
+              key={item.id}
+              className="group relative flex flex-col justify-between rounded-[18px] border border-white/15 bg-[#0b132b]/75 p-7 sm:p-8 lg:p-10 text-left shadow-[0_10px_30px_rgba(0,0,0,0.3)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#76bbf8]/50 hover:bg-[#0e1a3a]/85"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-4">
+                  <span className="inline-flex items-center rounded-full border border-[#76bbf8]/30 bg-[#76bbf8]/10 px-3 py-1 text-xs font-semibold tracking-wider text-[#76bbf8]">
+                    CARD {item.number}
+                  </span>
+                </div>
+                <h3 className="mt-4 font-semibold text-[22px] sm:text-[25px] lg:text-[26px] leading-[32px] text-white">
                   {item.title}
                 </h3>
-                <p className="font-medium text-[15px] sm:text-[16px] lg:text-[17px] leading-[24px] text-white/90">
+                <p className="mt-2 font-medium text-[15px] sm:text-[16px] lg:text-[17px] leading-[24px] text-white/85">
                   {item.description}
                 </p>
-                <ul className="mt-1 space-y-2 text-left text-sm sm:text-[15px] text-white/80 leading-snug w-full">
+                <ul className="mt-5 space-y-2.5 text-sm sm:text-[15px] text-white/85 leading-snug">
                   {item.points.map((point) => (
                     <li key={point} className="flex items-start gap-2.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#76bbf8] shrink-0 mt-2" />
@@ -917,12 +922,10 @@ export default function HomePage() {
                   onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                   className="h-[58px] w-full rounded-[14px] border border-[#003059] bg-[#f5f5f5] px-5 font-medium text-[15px] sm:text-[16px] text-[#1e1e1e] shadow-[inset_2px_4px_4px_0px_rgba(0,0,0,0.18)] focus:outline-none focus:ring-2 focus:ring-[#007ae6]"
                 >
-                  <option value="">Service of Interest</option>
+                  <option value="" disabled hidden>Service of Interest</option>
                   <option value="Identity & KYC Verification">Identity &amp; KYC Verification</option>
                   <option value="Background Verification (BGV)">Background Verification (BGV)</option>
                   <option value="API Integration & Marketplace">API Integration &amp; Marketplace</option>
-                  <option value="Technology & Security Solutions">Technology &amp; Security Solutions</option>
-                  <option value="Digital Transformation Services">Digital Transformation Services</option>
                   <option value="Other">Other</option>
                 </select>
 

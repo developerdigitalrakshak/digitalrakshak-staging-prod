@@ -1,26 +1,24 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "IFSC Code Verification API | DigitalRakshak",
+  title: "IFSC Code Verification API – Bank Branch & MICR Lookup",
   description:
-    "Instantly validate 11-character Indian Financial System Code (IFSC) details, extract bank name, branch, MICR code, branch address, contact number, RTGS/NEFT/IMPS/UPI transfer capability, and RBI status in sub-seconds.",
+    "Validate 11-character IFSC codes and retrieve bank branch, MICR and payment-mode details with DigitalRakshak’s IFSC Code Verification API.",
   keywords: [
     "IFSC Code Verification API",
-    "Bank Branch Verification API",
-    "IFSC Lookup API",
-    "MICR Code Lookup",
-    "RBI Bank Master Sync",
-    "Bank Payout Validation API",
-    "NEFT IMPS RTGS Branch Capability",
-    "DigitalRakshak Banking API",
+    "IFSC check API",
+    "IFSC code validation",
+    "bank branch verification",
+    "MICR code lookup",
+    "bank IFSC API",
   ],
   alternates: {
     canonical: "/ifsc-check",
   },
   openGraph: {
-    title: "IFSC Code Verification API | DigitalRakshak",
+    title: "IFSC Code Verification API – Bank Branch & MICR Lookup",
     description:
-      "Instantly validate 11-character Indian Financial System Code (IFSC) details, extract bank name, branch, MICR code, branch address, contact number, RTGS/NEFT/IMPS/UPI transfer capability, and RBI status in sub-seconds.",
+      "Validate 11-character IFSC codes and retrieve bank branch, MICR and payment-mode details with DigitalRakshak’s IFSC Code Verification API.",
     url: "https://digitalrakshak.com/ifsc-check",
     siteName: "DigitalRakshak",
     type: "website",
@@ -37,9 +35,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "IFSC Code Verification API | DigitalRakshak",
+    title: "IFSC Code Verification API – Bank Branch & MICR Lookup",
     description:
-      "Instantly validate 11-character Indian Financial System Code (IFSC) details, extract bank name, branch, MICR code, branch address, contact number, RTGS/NEFT/IMPS/UPI transfer capability, and RBI status in sub-seconds.",
+      "Validate 11-character IFSC codes and retrieve bank branch, MICR and payment-mode details with DigitalRakshak’s IFSC Code Verification API.",
   },
 };
 

@@ -3,17 +3,22 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "MSME / Udyam Verification API | DigitalRakshak",
   description:
-    "Instantly verify Udyam Registration Numbers (URN), enterprise category (Micro, Small, Medium), legal business name, DIC jurisdiction, major activity (Manufacturing/Services), and MSME status without OTP authentication.",
+    "Verify Udyam Registration Numbers with DigitalRakshak's MSME Verification API. Check enterprise category, business activity, NIC codes and registration details.",
   keywords: [
-    "MSME Verification API",
+    "MSME Udyam Verification API",
     "Udyam Verification API",
-    "Udyam Registration Number URN",
-    "Zero OTP MSME Verification",
+    "MSME Verification API",
+    "Udyam Registration Verification",
+    "Udyam Number Check",
+    "Udyam Registration Number Verification",
+    "MSME Registration Check",
+    "MSME Certificate Verification",
+    "Udyam Number Verification API",
+    "MSME Status Check",
     "Micro Small Medium Enterprise Verification",
-    "NIC Code Activity Verification",
-    "Priority Sector Lending PSL MSME Audit",
-    "Vendor MSME Verification",
-    "DigitalRakshak MSME API",
+    "NIC Code Verification",
+    "MSME Vendor Verification",
+    "Udyam API Integration",
   ],
   alternates: {
     canonical: "/msme-udyam-verification",
@@ -21,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "MSME / Udyam Verification API | DigitalRakshak",
     description:
-      "Instantly verify Udyam Registration Numbers (URN), enterprise category (Micro, Small, Medium), legal business name, DIC jurisdiction, major activity (Manufacturing/Services), and MSME status without OTP authentication.",
+      "Verify Udyam Registration Numbers with DigitalRakshak's MSME Verification API. Check enterprise category, business activity, NIC codes and registration details.",
     url: "https://digitalrakshak.com/msme-udyam-verification",
     siteName: "DigitalRakshak",
     type: "website",
@@ -40,11 +45,11 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "MSME / Udyam Verification API | DigitalRakshak",
     description:
-      "Instantly verify Udyam Registration Numbers (URN), enterprise category (Micro, Small, Medium), legal business name, DIC jurisdiction, major activity (Manufacturing/Services), and MSME status without OTP authentication.",
+      "Verify Udyam Registration Numbers with DigitalRakshak's MSME Verification API. Check enterprise category, business activity, NIC codes and registration details.",
   },
 };
 
-export default function MSMEUdyamVerificationLayout({
+export default function MSMEUdyamLayout({
   children,
 }: {
   children: React.ReactNode;

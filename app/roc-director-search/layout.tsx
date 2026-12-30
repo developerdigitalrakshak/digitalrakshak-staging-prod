@@ -1,26 +1,25 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "ROC Director Search API | DigitalRakshak",
+  title: "ROC Director Search API – DIN & MCA Director Verification",
   description:
-    "Search by Director Identification Number (DIN), Director Name, or PAN to discover all associated company directorships, DIN validity, appointment dates, and MCA disqualification records in real time.",
+    "Search company directors by DIN, name or PAN with DigitalRakshak's ROC Director Search API. Access directorship records and available MCA compliance details.",
   keywords: [
     "ROC Director Search API",
-    "MCA DIN Verification API",
+    "MCA Director Search API",
+    "DIN Verification API",
     "Director Identification Number Search",
-    "Section 164 Disqualification Check",
-    "Company Directorship Mapping API",
-    "Promoter Background Verification",
-    "MCA ROC Due Diligence API",
-    "DigitalRakshak ROC Director Search",
+    "Company Director Search",
+    "Director Disqualification Check",
+    "MCA Director Verification",
   ],
   alternates: {
     canonical: "/roc-director-search",
   },
   openGraph: {
-    title: "ROC Director Search API | DigitalRakshak",
+    title: "ROC Director Search API – DIN & MCA Director Verification",
     description:
-      "Search by Director Identification Number (DIN), Director Name, or PAN to discover all associated company directorships, DIN validity, appointment dates, and MCA disqualification records in real time.",
+      "Search company directors by DIN, name or PAN with DigitalRakshak's ROC Director Search API. Access directorship records and available MCA compliance details.",
     url: "https://digitalrakshak.com/roc-director-search",
     siteName: "DigitalRakshak",
     type: "website",
@@ -37,9 +36,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ROC Director Search API | DigitalRakshak",
+    title: "ROC Director Search API – DIN & MCA Director Verification",
     description:
-      "Search by Director Identification Number (DIN), Director Name, or PAN to discover all associated company directorships, DIN validity, appointment dates, and MCA disqualification records in real time.",
+      "Search company directors by DIN, name or PAN with DigitalRakshak's ROC Director Search API. Access directorship records and available MCA compliance details.",
   },
 };
 

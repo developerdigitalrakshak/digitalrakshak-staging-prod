@@ -1,26 +1,24 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Document Forgery Detection API | DigitalRakshak",
+  title: "Document Forgery Detection API – Detect Tampered KYC Documents",
   description:
-    "Detect manipulated images, photoshopped KYC documents, font tampering, copy-paste artifacts, EXIF metadata anomalies, and digital forgery across Aadhaar, PAN, Voter ID, Passport, and bank statements in real time.",
+    "Analyse KYC and financial documents for image manipulation, altered text and suspicious metadata with DigitalRakshak’s Document Forgery Detection API.",
   keywords: [
     "Document Forgery Detection API",
-    "Photoshop Detection API",
-    "KYC Tamper Detection",
-    "Font Tampering Forensic",
-    "EXIF Metadata Audit",
-    "Bank Statement Forgery Check",
-    "Aadhaar PAN Tamper Detection",
-    "DigitalRakshak Forgery API",
+    "document tampering detection",
+    "fake document detection API",
+    "image forgery detection",
+    "KYC document fraud detection",
+    "document manipulation detection",
   ],
   alternates: {
     canonical: "/document-forgery-detection",
   },
   openGraph: {
-    title: "Document Forgery Detection API | DigitalRakshak",
+    title: "Document Forgery Detection API – Detect Tampered KYC Documents",
     description:
-      "Detect manipulated images, photoshopped KYC documents, font tampering, copy-paste artifacts, EXIF metadata anomalies, and digital forgery across Aadhaar, PAN, Voter ID, Passport, and bank statements in real time.",
+      "Analyse KYC and financial documents for image manipulation, altered text and suspicious metadata with DigitalRakshak’s Document Forgery Detection API.",
     url: "https://digitalrakshak.com/document-forgery-detection",
     siteName: "DigitalRakshak",
     type: "website",
@@ -37,9 +35,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Document Forgery Detection API | DigitalRakshak",
+    title: "Document Forgery Detection API – Detect Tampered KYC Documents",
     description:
-      "Detect manipulated images, photoshopped KYC documents, font tampering, copy-paste artifacts, EXIF metadata anomalies, and digital forgery across Aadhaar, PAN, Voter ID, Passport, and bank statements in real time.",
+      "Analyse KYC and financial documents for image manipulation, altered text and suspicious metadata with DigitalRakshak’s Document Forgery Detection API.",
   },
 };
 
