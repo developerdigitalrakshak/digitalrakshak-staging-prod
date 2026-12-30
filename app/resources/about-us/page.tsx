@@ -93,7 +93,7 @@ export default function AboutUsPage() {
                   <div className="text-xs text-white/50">Encrypted in Transit</div>
                 </div>
                 <div>
-                  <div className="text-xl sm:text-2xl font-black text-white">100%</div>
+                  <div className="text-xl sm:text-2xl font-black text-white">India</div>
                   <div className="text-xs text-white/50">Official Registries</div>
                 </div>
               </div>

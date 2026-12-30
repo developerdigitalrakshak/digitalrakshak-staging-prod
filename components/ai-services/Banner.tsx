@@ -161,7 +161,7 @@ export default function Banner() {
                   </svg>
                 </div>
                 <div>
-                  <div className="font-display font-bold text-sm text-gray-900">10x Faster</div>
+                  <div className="font-display font-bold text-sm text-gray-900">Tuned</div>
                   <div className="text-gray-500 text-xs">Performance</div>
                 </div>
               </div>

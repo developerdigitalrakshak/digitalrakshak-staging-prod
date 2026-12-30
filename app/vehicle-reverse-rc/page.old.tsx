@@ -75,7 +75,7 @@ export default function VehicleReverseRCPage() {
             <div className="bg-background/80 backdrop-blur-xl rounded-[23px] p-6 md:p-8 grid grid-cols-2 md:grid-cols-4 gap-6">
               {[
                 { stat: "< 300ms", label: "Response Latency", badge: "Sub-Second", icon: Clock, color: "from-blue-500 to-cyan-500" },
-                { stat: "100%", label: "MoRTH Vahan Sync", badge: "Live Sync", icon: Database, color: "from-green-500 to-emerald-500" },
+                { stat: "Live", label: "MoRTH Vahan Sync", badge: "Live Sync", icon: Database, color: "from-green-500 to-emerald-500" },
                 { stat: "HTTPS", label: "Encrypted in Transit", badge: "Security", icon: ShieldCheck, color: "from-purple-500 to-indigo-500" },
                 { stat: "PAN-India", label: "RTO Coverage", badge: "All States", icon: Car, color: "from-amber-500 to-rose-500" },
               ].map((item, idx) => (

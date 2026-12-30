@@ -239,16 +239,6 @@ export default function EmploymentVerificationPage() {
                                 against various types of fraudulent activities including fake references, inflated job titles, and
                                 fabricated work experience.
                             </p>
-                            <div className="grid grid-cols-2 gap-6">
-                                <div className="text-center p-6 bg-white rounded-2xl shadow-lg">
-                                    <div className="text-3xl font-bold text-red-600 mb-2">92%</div>
-                                    <div className="text-gray-600">Fraud Detection Rate</div>
-                                </div>
-                                <div className="text-center p-6 bg-white rounded-2xl shadow-lg">
-                                    <div className="text-3xl font-bold text-green-600 mb-2">0.3%</div>
-                                    <div className="text-gray-600">False Positive Rate</div>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>

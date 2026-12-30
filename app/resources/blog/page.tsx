@@ -163,16 +163,16 @@ export default function BlogPage() {
               {/* Publication stats */}
               <div className="pt-6 grid grid-cols-3 gap-4 border-t border-white/10 max-w-lg">
                 <div>
-                  <div className="text-xl sm:text-2xl font-black text-white">5,000+</div>
-                  <div className="text-xs text-white/50">Active Readers</div>
+                  <div className="text-xl sm:text-2xl font-black text-white">Free</div>
+                  <div className="text-xs text-white/50">To Read</div>
                 </div>
                 <div>
                   <div className="text-xl sm:text-2xl font-black text-white">Bi-Weekly</div>
                   <div className="text-xs text-white/50">Tech Blueprints</div>
                 </div>
                 <div>
-                  <div className="text-xl sm:text-2xl font-black text-white">100%</div>
-                  <div className="text-xs text-white/50">Practitioner Authored</div>
+                  <div className="text-xl sm:text-2xl font-black text-white">KYC, KYB</div>
+                  <div className="text-xs text-white/50">Main Topics</div>
                 </div>
               </div>
             </div>

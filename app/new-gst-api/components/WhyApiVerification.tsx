@@ -152,9 +152,9 @@ export default function WhyApiVerification() {
             {/* Metric 4: Circular Progress Onboarding Speed */}
             <div className="bg-gradient-to-b from-[#0b1222]/95 to-[#070b14]/95 border border-white/10 rounded-2xl p-6 shadow-xl flex items-center justify-between group hover:border-indigo-500/40 transition-all">
               <div>
-                <div className="text-xs font-semibold text-gray-400 mb-1">ONBOARDING VELOCITY</div>
-                <div className="text-2xl font-extrabold text-white font-mono">4.8x</div>
-                <div className="text-[11px] text-gray-400 mt-1">Faster Counterparty Activation</div>
+                <div className="text-xs font-semibold text-gray-400 mb-1">ONBOARDING</div>
+                <div className="text-2xl font-extrabold text-white font-mono">API</div>
+                <div className="text-[11px] text-gray-400 mt-1">Checks During Counterparty Onboarding</div>
               </div>
               <div className="relative w-16 h-16 flex items-center justify-center shrink-0">
                 <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
@@ -167,7 +167,7 @@ export default function WhyApiVerification() {
                   />
                   <path
                     className="text-cyan-400"
-                    strokeDasharray="85, 100"
+                    strokeDasharray="100, 100"
                     strokeWidth="3.5"
                     strokeLinecap="round"
                     stroke="currentColor"
@@ -175,7 +175,7 @@ export default function WhyApiVerification() {
                     d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                   />
                 </svg>
-                <span className="absolute text-[11px] font-bold font-mono text-cyan-300">4.8x</span>
+                <span className="absolute text-[11px] font-bold font-mono text-cyan-300">API</span>
               </div>
             </div>
 
