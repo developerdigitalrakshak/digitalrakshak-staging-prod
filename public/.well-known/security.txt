@@ -1,0 +1,5 @@
+# Report a security problem in this website.
+# Please read /responsible-disclosure on this site first: it lists what may be tested and how we answer.
+Contact: mailto:support@digitalrakshak.com
+Expires: 2027-11-30T18:30:00.000Z
+Preferred-Languages: en
