@@ -300,7 +300,7 @@ export default function WebApplicationSecurityPage() {
                 <div className="container mx-auto px-4 text-center">
                     <h2 className="text-3xl lg:text-4xl font-bold mb-4">Secure Your Web Applications Today</h2>
                     <p className="text-xl mb-8 max-w-2xl mx-auto">
-                        Don't wait for a security breach. Get your web applications tested by our certified security experts.
+                        Don't wait for a security breach. Get your web applications tested by our security experts.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <Button size="lg" variant="secondary" asChild>

@@ -25,8 +25,8 @@ export default function EmploymentVerificationPage() {
                                 Instantly
                             </h1>
                             <p className="text-xl text-purple-100 mb-8 leading-relaxed">
-                                Authenticate work experience, job titles, and employment duration from 25,000+ companies worldwide with
-                                99.7% accuracy.
+                                Authenticate work experience, job titles, and employment duration with previous employers,
+                                checked against the source.
                             </p>
                             <div className="flex flex-col sm:flex-row gap-4 mb-8">
                                 <Button
@@ -47,11 +47,11 @@ export default function EmploymentVerificationPage() {
                             <div className="flex items-center gap-6 text-sm text-purple-200">
                                 <div className="flex items-center gap-2">
                                     <CheckCircle className="h-4 w-4 text-green-400" />
-                                    <span>99.7% Accuracy</span>
+                                    <span>Source-Checked</span>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <CheckCircle className="h-4 w-4 text-green-400" />
-                                    <span>25,000+ Companies</span>
+                                    <span>Employer Records</span>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <CheckCircle className="h-4 w-4 text-green-400" />
@@ -90,18 +90,12 @@ export default function EmploymentVerificationPage() {
             <section className="py-12 bg-white border-b">
                 <div className="container mx-auto px-4">
                     <div className="text-center mb-8">
-                        <p className="text-gray-600 font-medium">Trusted by leading HR departments and recruitment agencies</p>
+                        <p className="text-gray-600 font-medium">Built for teams in</p>
                     </div>
                     <div className="grid grid-cols-3 md:grid-cols-6 gap-8 items-center">
-                        {["Google", "Microsoft", "Amazon", "Apple", "Meta", "Netflix"].map((company) => (
-                            <div key={company} className="text-center opacity-60 hover:opacity-100 transition-opacity">
-                                <Image
-                                    src={`/enerate an image based on the text provided in the query parameters.png?height=40&width=120&text=${company}`}
-                                    alt={`${company} logo`}
-                                    width={120}
-                                    height={40}
-                                    className="mx-auto grayscale hover:grayscale-0 transition-all"
-                                />
+                        {["Staffing", "Banking", "Logistics", "Retail", "Healthcare", "Technology"].map((sector) => (
+                            <div key={sector} className="text-center">
+                                <span className="text-lg font-semibold text-gray-600">{sector}</span>
                             </div>
                         ))}
                     </div>
@@ -127,15 +121,15 @@ export default function EmploymentVerificationPage() {
                             <div className="bg-gradient-to-br from-purple-500 to-pink-500 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4">
                                 <Zap className="h-10 w-10 text-white" />
                             </div>
-                            <div className="text-3xl font-bold text-gray-900 mb-2">99.7%</div>
-                            <div className="text-gray-600">Verification Accuracy</div>
+                            <div className="text-3xl font-bold text-gray-900 mb-2">Direct</div>
+                            <div className="text-gray-600">Employer Verification</div>
                         </div>
                         <div className="text-center">
                             <div className="bg-gradient-to-br from-blue-500 to-cyan-500 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4">
                                 <Building className="h-10 w-10 text-white" />
                             </div>
-                            <div className="text-3xl font-bold text-gray-900 mb-2">25,000+</div>
-                            <div className="text-gray-600">Companies Connected</div>
+                            <div className="text-3xl font-bold text-gray-900 mb-2">Employer</div>
+                            <div className="text-gray-600">Record Checks</div>
                         </div>
                         <div className="text-center">
                             <div className="bg-gradient-to-br from-green-500 to-emerald-500 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4">
@@ -148,8 +142,8 @@ export default function EmploymentVerificationPage() {
                             <div className="bg-gradient-to-br from-orange-500 to-red-500 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4">
                                 <Users className="h-10 w-10 text-white" />
                             </div>
-                            <div className="text-3xl font-bold text-gray-900 mb-2">75M+</div>
-                            <div className="text-gray-600">Employees Verified</div>
+                            <div className="text-3xl font-bold text-gray-900 mb-2">Roles</div>
+                            <div className="text-gray-600">and Dates</div>
                         </div>
                     </div>
                 </div>
@@ -187,7 +181,7 @@ export default function EmploymentVerificationPage() {
                                     <CheckCircle className="h-6 w-6 text-green-500 mt-1 flex-shrink-0" />
                                     <div>
                                         <h4 className="font-semibold text-gray-900">Global Coverage</h4>
-                                        <p className="text-gray-600">Companies from 195+ countries</p>
+                                        <p className="text-gray-600">Coverage confirmed for each country</p>
                                     </div>
                                 </div>
                             </div>
@@ -269,7 +263,7 @@ export default function EmploymentVerificationPage() {
                         </Badge>
                         <h2 className="text-3xl lg:text-4xl font-bold mb-4">Connect to Companies Worldwide!</h2>
                         <p className="text-xl text-purple-100 max-w-3xl mx-auto">
-                            Access employment verification from companies across 195+ countries and verify work history in real-time!
+                            Access employment verification from previous employers and verify work history in real-time!
                         </p>
                     </div>
                     <div className="relative">
@@ -286,89 +280,36 @@ export default function EmploymentVerificationPage() {
                 </div>
             </section>
 
-            {/* Customer Stories Section */}
-            <section className="py-20">
+            {/* Use Cases Section */}
+            <section className="py-20 bg-white">
                 <div className="container mx-auto px-4">
                     <div className="text-center mb-16">
-                        <Badge className="bg-green-100 text-green-800 mb-4">CUSTOMER STORIES</Badge>
-                        <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-                            Learn How We Help Organizations Hire Better!
-                        </h2>
+                        <Badge className="bg-green-100 text-green-800 mb-4">USE CASES</Badge>
+                        <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Where Teams Use This Check</h2>
                     </div>
                     <div className="grid md:grid-cols-3 gap-8">
                         <Card className="hover:shadow-xl transition-shadow">
                             <CardHeader>
-                                <div className="flex items-center gap-4 mb-4">
-                                    <Image
-                                        src="/placeholder.svg?height=60&width=120&text=Accenture"
-                                        alt="Accenture logo"
-                                        width={120}
-                                        height={60}
-                                        className="rounded-lg"
-                                    />
-                                </div>
-                                <CardTitle className="text-xl">Accenture</CardTitle>
+                                <CardTitle className="text-xl">Growing teams</CardTitle>
                             </CardHeader>
                             <CardContent>
-                                <p className="text-gray-600 mb-4">
-                                    "Reduced hiring fraud by 78% and improved candidate quality significantly with DigitalRakshak's
-                                    employment verification."
-                                </p>
-                                <div className="flex items-center gap-1">
-                                    {[...Array(5)].map((_, i) => (
-                                        <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                                    ))}
-                                </div>
+                                <p className="text-gray-600">Confirm previous roles and dates before a new colleague joins.</p>
                             </CardContent>
                         </Card>
                         <Card className="hover:shadow-xl transition-shadow">
                             <CardHeader>
-                                <div className="flex items-center gap-4 mb-4">
-                                    <Image
-                                        src="/placeholder.svg?height=60&width=120&text=Deloitte"
-                                        alt="Deloitte logo"
-                                        width={120}
-                                        height={60}
-                                        className="rounded-lg"
-                                    />
-                                </div>
-                                <CardTitle className="text-xl">Deloitte</CardTitle>
+                                <CardTitle className="text-xl">Staffing partners</CardTitle>
                             </CardHeader>
                             <CardContent>
-                                <p className="text-gray-600 mb-4">
-                                    "Streamlined our global hiring process by verifying 50,000+ candidates across 40+ countries
-                                    efficiently."
-                                </p>
-                                <div className="flex items-center gap-1">
-                                    {[...Array(5)].map((_, i) => (
-                                        <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                                    ))}
-                                </div>
+                                <p className="text-gray-600">Check work history for many candidates in one place.</p>
                             </CardContent>
                         </Card>
                         <Card className="hover:shadow-xl transition-shadow">
                             <CardHeader>
-                                <div className="flex items-center gap-4 mb-4">
-                                    <Image
-                                        src="/placeholder.svg?height=60&width=120&text=PwC"
-                                        alt="PwC logo"
-                                        width={120}
-                                        height={60}
-                                        className="rounded-lg"
-                                    />
-                                </div>
-                                <CardTitle className="text-xl">PwC</CardTitle>
+                                <CardTitle className="text-xl">Finance and compliance roles</CardTitle>
                             </CardHeader>
                             <CardContent>
-                                <p className="text-gray-600 mb-4">
-                                    "Cut verification time from weeks to 48 hours while maintaining 99.7% accuracy in employment
-                                    validation."
-                                </p>
-                                <div className="flex items-center gap-1">
-                                    {[...Array(5)].map((_, i) => (
-                                        <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                                    ))}
-                                </div>
+                                <p className="text-gray-600">Review employment history before access to sensitive work is given.</p>
                             </CardContent>
                         </Card>
                     </div>
@@ -411,8 +352,8 @@ export default function EmploymentVerificationPage() {
                             </CardHeader>
                             <CardContent>
                                 <p className="text-gray-600">
-                                    We have partnerships with verification agencies in 195+ countries and direct relationships with
-                                    multinational corporations for seamless global verification.
+                                    We contact the previous employer directly. Time and coverage depend on the country and on how
+                                    quickly the employer replies.
                                 </p>
                             </CardContent>
                         </Card>
@@ -440,11 +381,11 @@ export default function EmploymentVerificationPage() {
                     <div className="flex items-center justify-center gap-8 mt-8 text-sm text-purple-200">
                         <div className="flex items-center gap-2">
                             <CheckCircle className="h-4 w-4" />
-                            <span>25,000+ Companies</span>
+                            <span>Employer Records</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <CheckCircle className="h-4 w-4" />
-                            <span>99.7% Accuracy</span>
+                            <span>Source-Checked</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <CheckCircle className="h-4 w-4" />

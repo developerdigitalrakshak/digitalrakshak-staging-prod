@@ -62,11 +62,11 @@ export const serviceData: BgvServicePageData = {
       "Official Police Clearance Certificate (PCC) Liaison Support",
       "Local Police Station Antecedent & Character Report Check",
       "Criminal Case (FIR) History Search Across Gujarat Jurisdictions",
-      "Guaranteed Coverage Across All 33 Districts & 4 Police Commissionerates",
+      "Coverage Across All 33 Districts & 4 Police Commissionerates",
       "On-Ground Document Submission & Police Verification Follow-ups",
       "Identification of Non-Cognizable Offenses & Police Warnings",
       "Corporate Fast-Track Batch Verification for Large Workforces",
-      "Official Certified Police Verification Report with Dispatch Reference",
+      "Police Verification Report with Dispatch Reference",
     ],
     showcaseImage: "/images/bgv/f0016.png",
   },
@@ -97,7 +97,7 @@ export const serviceData: BgvServicePageData = {
   stats: {
     heading: "Complete Gujarat State Police Verification Network",
     subheading:
-      "Helping manufacturing plants, IT parks, retail chains, and corporate offices secure certified police clearances.",
+      "Helping manufacturing plants, IT parks, retail chains, and corporate offices obtain police clearances.",
     stats: [
       {
         value: "33",
@@ -119,7 +119,7 @@ export const serviceData: BgvServicePageData = {
   contactCta: {
     title: "Initiate Police Verification",
     subtitle:
-      "Partner with DigitalRakshak for certified, streamlined police verification across Ahmedabad, Surat, and all Gujarat districts.",
+      "Partner with DigitalRakshak for streamlined police verification across Ahmedabad, Surat, and all Gujarat districts.",
     imageSrc: "/images/bgv/b305a.png",
     emailPlaceholder: "Enter your work email",
     companyPlaceholder: "Enter your company name",

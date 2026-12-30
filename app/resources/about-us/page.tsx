@@ -82,15 +82,15 @@ export default function AboutUsPage() {
                 </Link>
               </div>
 
-              {/* SLA & Highlights strip */}
+              {/* Highlights strip */}
               <div className="pt-6 grid grid-cols-3 gap-4 border-t border-white/10 max-w-lg">
                 <div>
                   <div className="text-xl sm:text-2xl font-black text-white">&lt;300ms</div>
-                  <div className="text-xs text-white/50">API SLA Latency</div>
+                  <div className="text-xs text-white/50">API Latency Target</div>
                 </div>
                 <div>
-                  <div className="text-xl sm:text-2xl font-black text-white">99.99%</div>
-                  <div className="text-xs text-white/50">System Uptime</div>
+                  <div className="text-xl sm:text-2xl font-black text-white">HTTPS</div>
+                  <div className="text-xs text-white/50">Encrypted in Transit</div>
                 </div>
                 <div>
                   <div className="text-xl sm:text-2xl font-black text-white">100%</div>

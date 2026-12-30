@@ -181,7 +181,7 @@ export default function ContactFormSection() {
                 Talk Directly With Our Solutions Engineers
               </h4>
               <p className="text-gray-400 text-sm leading-relaxed">
-                Whether you need assistance with rate limits, custom SLA terms, or enterprise on-prem deployment, our team is available 24/7.
+                Whether you need assistance with rate limits, service terms, or enterprise on-prem deployment, our team is available 24/7.
               </p>
             </div>
 
@@ -222,11 +222,11 @@ export default function ContactFormSection() {
             <div className="grid grid-cols-2 gap-3 pt-4 border-t border-white/10">
               <div className="flex items-center gap-2 text-xs text-gray-300">
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>ISO 27001 Certified</span>
+                <span>Encrypted in Transit</span>
               </div>
               <div className="flex items-center gap-2 text-xs text-gray-300">
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>SOC-2 Type II</span>
+                <span>Role-Based Access</span>
               </div>
               <div className="flex items-center gap-2 text-xs text-gray-300">
                 <Clock className="w-4 h-4 text-cyan-400 shrink-0" />
@@ -234,7 +234,7 @@ export default function ContactFormSection() {
               </div>
               <div className="flex items-center gap-2 text-xs text-gray-300">
                 <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0" />
-                <span>99.99% SLA Uptime</span>
+                <span>Encrypted in Transit</span>
               </div>
             </div>
 

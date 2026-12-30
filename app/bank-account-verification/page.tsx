@@ -63,8 +63,8 @@ const faqItems = [
         a: "DigitalRakshak supports 200+ major public, private, regional rural, and cooperative banks across India supporting IMPS, NEFT, RTGS, and UPI networks.",
     },
     {
-        q: "5. What is the response time and uptime SLA?",
-        a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by bank-grade redundant infrastructure.",
+        q: "5. What is the response time and service level?",
+        a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume.",
     },
     {
         q: "6. How do I integrate the Bank Account Verification API?",
@@ -128,7 +128,7 @@ function HeroSection() {
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
                                 <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> &lt; 300ms Latency</span>
                                 <span className="flex items-center gap-1.5"><Building2 className="w-4 h-4 text-[#76bbf8]" /> 200+ Banks Network</span>
-                                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> 99.99% Uptime SLA</span>
+                                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> Encrypted in Transit</span>
                                 <span className="flex items-center gap-1.5"><Zap className="w-4 h-4 text-[#76bbf8]" /> 100% Penny Drop Accuracy</span>
                             </div>
                         </div>
@@ -396,7 +396,7 @@ function ConnectAPISection() {
                     <div className="w-full max-w-[543px] flex flex-col">
                         <div className="w-full min-h-[190px] h-auto bg-gradient-to-b from-[#b2daff] to-[#92c8fc] border-2 border-[#54b4ff] rounded-[20px] p-6 sm:p-8 flex items-center shadow-[0_0_35px_rgba(84,180,255,0.45),0_0_12px_rgba(84,180,255,0.3)]">
                             <p className="text-[#081a2e] text-[15px] sm:text-[16px] lg:text-[17px] font-normal leading-[1.65]">
-                                Executing high-volume payouts, merchant settlements, employee salary credits, or loan disbursements without pre-verifying beneficiary bank account details leads to costly payment bounces, wrong account credits, and fraud risks. DigitalRakshak&apos;s Bank Account Verification API executes real-time penny drop transfers across NPCI &amp; IMPS networks, retrieving official beneficiary names directly from destination banks to guarantee 100% account legitimacy.
+                                Executing high-volume payouts, merchant settlements, employee salary credits, or loan disbursements without pre-verifying beneficiary bank account details leads to costly payment bounces, wrong account credits, and fraud risks. DigitalRakshak&apos;s Bank Account Verification API executes real-time penny drop transfers across NPCI &amp; IMPS networks, retrieving official beneficiary names directly from destination banks to confirm the account holder.
                             </p>
                         </div>
 
@@ -669,7 +669,7 @@ function WhyAPISection() {
                             Executing high-volume payouts, merchant settlements, employee salary credits, or loan disbursements without pre-verifying beneficiary bank account details leads to costly payment bounces, wrong account credits, and fraud risks.
                         </p>
                         <p className="text-white text-[15px] sm:text-[16px] lg:text-[18px] font-normal leading-relaxed mb-4">
-                            DigitalRakshak&apos;s Bank Account Verification API executes real-time penny drop transfers across NPCI &amp; IMPS networks, retrieving official beneficiary names directly from destination banks to guarantee 100% account legitimacy:
+                            DigitalRakshak&apos;s Bank Account Verification API executes real-time penny drop transfers across NPCI &amp; IMPS networks, retrieving official beneficiary names directly from destination banks to confirm the account holder:
                         </p>
                         <ul className="text-white/90 text-[14px] sm:text-[16px] font-normal leading-relaxed space-y-2 pl-1">
                             {[
@@ -678,7 +678,7 @@ function WhyAPISection() {
                                 "Fuzzy Name Matching Score: AI-powered algorithms calculate exact or partial match percentage.",
                                 "Penny Drop & Reverse Penny Drop: Support both direct IMPS and UPI-based verification modes.",
                                 "Sub-300ms Ultra-Low Latency for Instant In-App User Onboarding",
-                                "ISO 27001 Certified & Bank-Grade Security",
+                                "Encrypted in Transit & Role-Based Access",
                             ].map((item) => (
                                 <li key={item} className="flex items-center gap-2.5">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#76bbf8] shrink-0" />
@@ -750,8 +750,8 @@ function WhyAPISection() {
                                         { feature: "Bank Network Support", us: "200+ Indian Banks", manual: "Limited Banks", scraper: "Fragile Connections" },
                                         { feature: "Name Match Accuracy", us: "Direct Bank NPCI Match", manual: "Human Eye Error", scraper: "Unreliable Parsing" },
                                         { feature: "Bulk Processing", us: "Up to 50,000 / min", manual: "Manual PDF Reading", scraper: "Rate-limited" },
-                                        { feature: "Enterprise SLA Uptime", us: "99.99% Guaranteed", manual: "N/A", scraper: "Frequent Downtime" },
-                                        { feature: "Security & Compliance", us: "ISO 27001 / AES-256", manual: "Data Leak Risk", scraper: "Unsecured" },
+                                        { feature: "API Availability", us: "On-Demand API Access", manual: "N/A", scraper: "Frequent Downtime" },
+                                        { feature: "Security & Compliance", us: "Encrypted in Transit", manual: "Data Leak Risk", scraper: "Unsecured" },
                                     ].map((row, i) => (
                                         <tr key={i} className="hover:bg-white/5 transition-colors">
                                             <td className="p-4 sm:p-5 font-semibold text-white">{row.feature}</td>
@@ -867,8 +867,8 @@ function KeyBenefitsSection() {
             icon: Zap,
         },
         {
-            title: "Bank-Grade Encryption",
-            desc: "ISO 27001 certified, 256-bit encryption, and 99.99% enterprise uptime SLA.",
+            title: "Encrypted in Transit",
+            desc: "Encrypted in transit, with role-based access to results and support from our team.",
             icon: Lock,
         },
     ];
@@ -1214,7 +1214,7 @@ function CTASection() {
                         </div>
 
                         <p className="text-white/60 text-xs text-center mt-4">
-                            200+ Indian banks â€¢ Real-time NPCI/IMPS rails â€¢ Sub-300ms SLA
+                            200+ Indian banks â€¢ Real-time NPCI/IMPS rails â€¢ Fast responses
                         </p>
                     </div>
                 </div>

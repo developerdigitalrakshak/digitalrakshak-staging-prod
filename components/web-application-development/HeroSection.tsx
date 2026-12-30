@@ -149,8 +149,8 @@ export default function HeroSection() {
                   </svg>
                 </div>
                 <div>
-                  <div className="font-display font-bold text-sm text-gray-900">99.9%</div>
-                  <div className="text-gray-500 text-xs">Uptime SLA</div>
+                  <div className="font-display font-bold text-sm text-gray-900">HTTPS</div>
+                  <div className="text-gray-500 text-xs">Encrypted</div>
                 </div>
               </div>
 

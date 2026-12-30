@@ -123,7 +123,7 @@ function HeroSection() {
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
                                 <span className="flex items-center gap-1.5"><Zap className="w-4 h-4 text-[#76bbf8]" /> &lt; 50ms Latency</span>
                                 <span className="flex items-center gap-1.5"><Globe className="w-4 h-4 text-[#76bbf8]" /> Real-time Threat DB</span>
-                                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> 99.99% SLA</span>
+                                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> Encrypted in Transit</span>
                                 <span className="flex items-center gap-1.5"><Server className="w-4 h-4 text-[#76bbf8]" /> VPN / Tor / Proxy</span>
                             </div>
                         </div>
@@ -649,7 +649,7 @@ function WhyAPISection() {
                                 "Accurate Geolocation, ISP, and ASN Intelligence",
                                 "Account Takeover & Credential Stuffing Prevention",
                                 "Sub-50ms Ultra-Low Response Latency",
-                                "ISO 27001 Certified & Bank-Grade Security",
+                                "Encrypted in Transit & Role-Based Access",
                             ].map((item) => (
                                 <li key={item} className="flex items-center gap-2.5">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#76bbf8] shrink-0" />
@@ -701,7 +701,7 @@ function WhyAPISection() {
                                 Why DigitalRakshak?
                             </h3>
                             <p className="text-white/85 text-[15px] sm:text-[16px] leading-relaxed mb-4">
-                                Built for High-Throughput Web Platforms: DigitalRakshak provides enterprise-grade IP reputation and threat intelligence. Process thousands of incoming requests per second with sub-50ms response latency, 99.99% uptime SLA, and global threat telemetry.
+                                Built for High-Throughput Web Platforms: DigitalRakshak provides enterprise-grade IP reputation and threat intelligence. Process thousands of incoming requests per second with sub-50ms response latency and global threat telemetry.
                             </p>
                             <p className="text-white/70 text-[14px] leading-relaxed">
                                 Don&apos;t let botnets, proxies, or malicious actors exploit your web applications and API endpoints. Protect your infrastructure with real-time IP defense.
@@ -719,8 +719,8 @@ function WhyAPISection() {
                                     "Proxy Screening: Advanced datacenter, residential VPN & Tor detection",
                                     "Bot Risk Scoring: Dynamic 0-100 machine learning fraud score",
                                     "Bulk Processing Capacity: Up to 50,000 queries per minute",
-                                    "Data Security & Privacy: ISO 27001 certified & bank-grade encryption",
-                                    "Global Coverage: 99.99% IP coverage across IPv4 & IPv6",
+                                    "Data Security & Privacy: encrypted in transit with role-based access",
+                                    "Global Coverage: IPv4 and IPv6 addresses",
                                 ].map((item) => (
                                     <div key={item} className="flex items-center gap-2.5 text-white/90 text-[13.5px] sm:text-[14.5px]">
                                         <CheckCircle2 className="w-4 h-4 text-[#76bbf8] shrink-0" />
@@ -834,7 +834,7 @@ function KeyBenefitsSection() {
         },
         {
             title: "Enterprise Scale & Security",
-            desc: "Process up to 50,000 queries per minute with 99.99% uptime SLA and bank-grade infrastructure.",
+            desc: "Process up to 50,000 queries per minute with encrypted connections and role-based access.",
             icon: Database,
         },
     ];
@@ -1175,7 +1175,7 @@ function CTASection() {
                         </div>
 
                         <p className="text-white/60 text-xs text-center mt-4">
-                            Sub-50ms latency â€¢ Datacenter, VPN &amp; Tor intelligence â€¢ 99.99% uptime
+                            Sub-50ms latency â€¢ Datacenter, VPN &amp; Tor intelligence â€¢ Encrypted in transit
                         </p>
                     </div>
                 </div>

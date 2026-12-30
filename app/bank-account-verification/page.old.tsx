@@ -140,7 +140,7 @@ export default function BankAccountVerificationPage() {
             {[
               { label: "Latency", value: "< 300ms", desc: "Sub-second response" },
               { label: "Bank Network", value: "200+ Banks", desc: "All Indian banks supported" },
-              { label: "Uptime SLA", value: "99.99%", desc: "Bank-grade infrastructure" },
+              { label: "Connection", value: "HTTPS", desc: "Encrypted in transit" },
               { label: "Accuracy", value: "100% Penny Drop", desc: "NPCI & Direct IMPS sync" },
             ].map((metric, i) => (
               <div key={i} className="p-4 rounded-2xl bg-background/60 backdrop-blur-md border border-border/50 shadow-sm">
@@ -167,7 +167,7 @@ export default function BankAccountVerificationPage() {
               Executing high-volume payouts, merchant settlements, employee salary credits, or loan disbursements without pre-verifying beneficiary bank account details leads to costly payment bounces, wrong account credits, and fraud risks.
             </p>
             <p className="text-lg text-muted-foreground mb-8">
-              DigitalRakshak&apos;s Bank Account Verification API executes real-time penny drop transfers across NPCI & IMPS networks, retrieving official beneficiary names directly from destination banks to guarantee 100% account legitimacy.
+              DigitalRakshak&apos;s Bank Account Verification API executes real-time penny drop transfers across NPCI & IMPS networks, retrieving official beneficiary names directly from destination banks to confirm the account holder.
             </p>
 
             <ul className="space-y-4 mb-6">
@@ -597,8 +597,8 @@ export default function BankAccountVerificationPage() {
                   { feature: "Bank Network Support", us: "200+ Indian Banks", manual: "Limited Banks", scraper: "Fragile Connections" },
                   { feature: "Name Match Accuracy", us: "Direct Bank NPCI Match", manual: "Human Eye Error", scraper: "Unreliable Parsing" },
                   { feature: "Bulk Processing", us: "Up to 50,000 / min", manual: "Manual PDF Reading", scraper: "Rate-limited" },
-                  { feature: "Enterprise SLA Uptime", us: "99.99% Guaranteed", manual: "N/A", scraper: "Frequent Downtime" },
-                  { feature: "Security & Compliance", us: "ISO 27001 / AES-256", manual: "Data Leak Risk", scraper: "Unsecured" },
+                  { feature: "API Availability", us: "On-Demand API Access", manual: "N/A", scraper: "Frequent Downtime" },
+                  { feature: "Security & Compliance", us: "Encrypted in Transit", manual: "Data Leak Risk", scraper: "Unsecured" },
                 ].map((row, i) => (
                   <tr key={i} className="hover:bg-muted/30 transition-colors">
                     <td className="p-4 font-semibold text-foreground">{row.feature}</td>
@@ -644,8 +644,8 @@ export default function BankAccountVerificationPage() {
                 a: "DigitalRakshak supports 200+ major public, private, regional rural, and cooperative banks across India supporting IMPS, NEFT, RTGS, and UPI networks."
               },
               {
-                q: "What is the response time and uptime SLA?",
-                a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by bank-grade redundant infrastructure."
+                q: "What is the response time and service level?",
+                a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume."
               },
               {
                 q: "How do I integrate the Bank Account Verification API?",

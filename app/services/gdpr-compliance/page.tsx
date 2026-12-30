@@ -427,7 +427,7 @@ export default function GDPRCompliancePage() {
                 <div className="container mx-auto px-4 text-center">
                     <h2 className="text-3xl lg:text-4xl font-bold mb-4">Don't Risk GDPR Fines</h2>
                     <p className="text-xl mb-8 max-w-2xl mx-auto">
-                        Protect your business from hefty GDPR fines. Get expert compliance guidance from our certified data
+                        Protect your business from hefty GDPR fines. Get expert compliance guidance from our data
                         protection specialists.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">

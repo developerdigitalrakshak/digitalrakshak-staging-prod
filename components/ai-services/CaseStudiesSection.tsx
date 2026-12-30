@@ -2,7 +2,7 @@ const cases = [
   {
     category: 'Healthcare',
     title: 'Telemedicine Platform for 50K+ Patients',
-    desc: 'Built a HIPAA-compliant telemedicine app with video consultations, e-prescriptions, and EHR integration.',
+    desc: 'Built a secure telemedicine app with video consultations, e-prescriptions, and EHR integration.',
     metrics: [
       { val: '300%', label: 'User Growth' },
       { val: '40%', label: 'Cost Reduction' },
@@ -12,9 +12,9 @@ const cases = [
   {
     category: 'Fintech',
     title: 'Real-Time Payment Processing Dashboard',
-    desc: 'Developed a PCI-DSS compliant payment analytics platform processing $2M+ in daily transactions.',
+    desc: 'Developed a secure payment analytics platform processing $2M+ in daily transactions.',
     metrics: [
-      { val: '99.99%', label: 'Uptime' },
+      { val: 'Live', label: 'Dashboard' },
       { val: '$2M+', label: 'Daily TXN' },
     ],
     color: 'from-blue-500 to-indigo-600',

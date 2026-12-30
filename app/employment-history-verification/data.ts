@@ -105,13 +105,13 @@ export const serviceData: BgvServicePageData = {
         description: "Comprehensive multi-company audit",
       },
       {
-        value: "99.4%",
-        title: "Verification Accuracy",
+        value: "Direct",
+        title: "Employer Confirmation",
         description: "Official corporate HR validated",
       },
       {
         value: "48-72h",
-        title: "Average SLA",
+        title: "Average Turnaround",
         description: "Fast turnaround with automated escalation",
       },
     ],

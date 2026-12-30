@@ -39,7 +39,7 @@ export default function CareersPage() {
       department: "Engineering",
       type: "Full-Time",
       location: "Bengaluru (Hybrid)",
-      desc: "Design end-to-end regression suites, mock third-party regulatory sandboxes, and ensure 99.99% system reliability.",
+      desc: "Design end-to-end regression suites, mock third-party regulatory sandboxes, and improve system reliability.",
     },
     {
       title: "DevOps & Security Engineers",
@@ -129,8 +129,8 @@ export default function CareersPage() {
               {/* High impact badges */}
               <div className="pt-6 grid grid-cols-3 gap-4 border-t border-white/10 max-w-lg">
                 <div>
-                  <div className="text-xl sm:text-2xl font-black text-white">50M+</div>
-                  <div className="text-xs text-white/50">Verifications Run</div>
+                  <div className="text-xl sm:text-2xl font-black text-white">API-First</div>
+                  <div className="text-xs text-white/50">Engineering Culture</div>
                 </div>
                 <div>
                   <div className="text-xl sm:text-2xl font-black text-white">Zero Trust</div>

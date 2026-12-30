@@ -54,8 +54,8 @@ const faqItems = [
         a: "Under Section 164 of the Companies Act, directors of companies that fail to file annual returns or financial statements for consecutive years are disqualified from being appointed as directors. Our API flags these disqualification records automatically.",
     },
     {
-        q: "4. What is the response latency and SLA?",
-        a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by enterprise redundant infrastructure.",
+        q: "4. What is the response time and service level?",
+        a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume.",
     },
     {
         q: "5. What parameters are returned in the ROC Director Search output?",
@@ -120,9 +120,9 @@ function HeroSection() {
 
                             {/* Tag capabilities */}
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
-                                <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> &lt; 300ms SLA</span>
+                                <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> Fast Responses</span>
                                 <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> 100% MCA Sync</span>
-                                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> 99.99% SLA</span>
+                                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> Encrypted in Transit</span>
                                 <span className="flex items-center gap-1.5"><Building2 className="w-4 h-4 text-[#76bbf8]" /> All DINs &amp; LLPs</span>
                             </div>
                         </div>
@@ -648,7 +648,7 @@ function WhyAPISection() {
                                 "Audit Appointment & Resignation Dates (Tenure & Designation History)",
                                 "Direct MCA Portal Sync (Official Ministry of Corporate Affairs Registries)",
                                 "Sub-300ms Ultra-Low Latency for Real-Time Underwriting",
-                                "ISO 27001 Certified & Bank-Grade Security",
+                                "Encrypted in Transit & Role-Based Access",
                             ].map((item) => (
                                 <li key={item} className="flex items-center gap-2.5">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#76bbf8] shrink-0" />
@@ -700,7 +700,7 @@ function WhyAPISection() {
                                 Why DigitalRakshak?
                             </h3>
                             <p className="text-white/85 text-[15px] sm:text-[16px] leading-relaxed mb-4">
-                                Built for M&amp;A, Corporate Credit &amp; Legal Due Diligence: DigitalRakshak provides bank-grade director governance and corporate risk intelligence. Audit thousands of directors against MCA databases with sub-300ms latency, 99.99% uptime SLA, and complete directorship network mapping.
+                                Built for M&amp;A, Corporate Credit &amp; Legal Due Diligence: DigitalRakshak provides director governance and corporate risk intelligence. Audit thousands of directors against MCA databases with sub-300ms latency and complete directorship network mapping.
                             </p>
                             <p className="text-white/70 text-[14px] leading-relaxed">
                                 Don&apos;t let hidden cross-directorships or Section 164 disqualifications expose your business to compliance or credit defaults. Protect your transactions with real-time MCA intelligence.
@@ -718,7 +718,7 @@ function WhyAPISection() {
                                     "Cross-Directorship Mapping: Instant multi-company & LLP relationship graph",
                                     "Disqualification Audit: Automatic Section 164 debarment flagging",
                                     "Bulk Processing Capacity: Up to 50,000 queries per minute",
-                                    "Data Security & Privacy: ISO 27001 certified & bank-grade 256-bit encryption",
+                                    "Data Security & Privacy: encrypted in transit with role-based access",
                                     "PAN-India ROC Coverage: All active & strike-off company director records",
                                 ].map((item) => (
                                     <div key={item} className="flex items-center gap-2.5 text-white/90 text-[13.5px] sm:text-[14.5px]">
@@ -833,7 +833,7 @@ function KeyBenefitsSection() {
         },
         {
             title: "Enterprise Grade Security",
-            desc: "Bank-grade data encryption, ISO 27001 certified infrastructure, and 99.99% uptime SLA.",
+            desc: "Encrypted in transit, with role-based access to results and support from our team.",
             icon: ShieldCheck,
         },
     ];
@@ -1175,7 +1175,7 @@ function CTASection() {
                         </div>
 
                         <p className="text-white/60 text-xs text-center mt-4">
-                            PAN-India ROC coverage â€¢ Section 164 compliance sync â€¢ Sub-300ms SLA
+                            PAN-India ROC coverage â€¢ Section 164 compliance sync â€¢ Fast responses
                         </p>
                     </div>
                 </div>

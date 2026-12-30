@@ -57,18 +57,12 @@ export default function BlueCollarVerificationPage() {
       <section className="py-12 bg-white border-b">
         <div className="container mx-auto px-4">
           <div className="text-center mb-8">
-            <p className="text-gray-600 font-medium">Trusted by leading organizations</p>
+            <p className="text-gray-600 font-medium">Built for teams in</p>
           </div>
-          <div className="grid grid-cols-3 md:grid-cols-6 gap-8 items-center opacity-60">
-            {["Airtel", "Paytm", "PayU", "Flipkart", "OLA", "Zomato"].map((company) => (
-              <div key={company} className="text-center">
-                <Image
-                  src={`/placeholder.svg?height=40&width=120&text=${company}`}
-                  alt={`${company} logo`}
-                  width={120}
-                  height={40}
-                  className="mx-auto grayscale hover:grayscale-0 transition-all"
-                />
+          <div className="grid grid-cols-3 md:grid-cols-6 gap-8 items-center">
+            {["Staffing", "Banking", "Logistics", "Retail", "Healthcare", "Technology"].map((sector) => (
+              <div key={sector} className="text-center">
+                <span className="text-lg font-semibold text-gray-600">{sector}</span>
               </div>
             ))}
           </div>

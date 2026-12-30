@@ -491,7 +491,7 @@ function HowItWorksSection() {
             <div>a. Borrower and taxpayer consent authentication</div>
             <div>b. Automated OTP generation and verification</div>
             <div>c. End-to-end encrypted audit trails</div>
-            <div>d. ISO 27001 & SOC-2 compliant data protection</div>
+            <div>d. Encrypted connections and role-based access</div>
           </div>
         </div>
       ),

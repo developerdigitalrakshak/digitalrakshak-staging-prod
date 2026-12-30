@@ -57,8 +57,8 @@ const faqItems = [
         a: "Yes. Municipal and state labor registries maintain historical logs of business registrations. Even if a business has legally shut down or dissolved, our system can verify its historical registration status and active dates to confirm that it was a legitimate operating business during the candidate's reported tenure.",
     },
     {
-        q: "5. What is the response latency and SLA for the Shop & Establishment API?",
-        a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by enterprise redundant infrastructure querying state municipal and labor registries.",
+        q: "5. What is the response time and service level for the Shop & Establishment API?",
+        a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume.",
     },
     {
         q: "6. What parameters are returned in the Shop & Establishment API output?",
@@ -120,9 +120,9 @@ function HeroSection() {
 
                             {/* Tag capabilities */}
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
-                                <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> &lt; 300ms SLA</span>
+                                <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> Fast Responses</span>
                                 <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> State Labor Dept Sync</span>
-                                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> 99.99% SLA</span>
+                                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> Encrypted in Transit</span>
                                 <span className="flex items-center gap-1.5"><Building2 className="w-4 h-4 text-[#76bbf8]" /> PAN-India Coverage</span>
                             </div>
                         </div>
@@ -649,7 +649,7 @@ function WhyAPISection() {
                                 "Detect Fake Experience Letters: Identify fraudulent PDF certificates that cannot easily fabricate state government business registration.",
                                 "PAN-India State & Municipal Coverage: Real-time queries across all state labor department databases.",
                                 "Sub-300ms Ultra-Low Latency for Instant Candidate Screening",
-                                "ISO 27001 Certified & Bank-Grade Security",
+                                "Encrypted in Transit & Role-Based Access",
                             ].map((item) => (
                                 <li key={item} className="flex items-center gap-2.5">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#76bbf8] shrink-0" />
@@ -720,7 +720,7 @@ function WhyAPISection() {
                                     "Risk Detection: Flags unregistered and active dummy businesses vs missed localized fraud",
                                     "Coverage Scope: Retail, commercial firms, dealerships & SMEs beyond MCA registry",
                                     "Historical Logs: Audits past registration status even if business has shut down",
-                                    "Enterprise Security: ISO 27001 certified & bank-grade 256-bit encryption",
+                                    "Enterprise Security: encrypted in transit with role-based access",
                                 ].map((item) => (
                                     <div key={item} className="flex items-center gap-2.5 text-white/90 text-[13.5px] sm:text-[14.5px]">
                                         <CheckCircle2 className="w-4 h-4 text-[#76bbf8] shrink-0" />
@@ -1177,7 +1177,7 @@ function CTASection() {
                         </div>
 
                         <p className="text-white/60 text-xs text-center mt-4">
-                            PAN-India coverage â€¢ State labor department sync â€¢ Sub-300ms SLA
+                            PAN-India coverage â€¢ State labor department sync â€¢ Fast responses
                         </p>
                     </div>
                 </div>

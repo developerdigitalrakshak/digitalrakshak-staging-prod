@@ -39,7 +39,7 @@ const slides: Slide[] = [
     //   title: "Advanced VAPT Services",
     //   subtitle: "Comprehensive Security Testing",
     //   description:
-    //     "From web applications to mobile apps and network infrastructure - our certified experts identify vulnerabilities before attackers do. OWASP-compliant testing methodologies.",
+    //     "From web applications to mobile apps and network infrastructure - our experts identify vulnerabilities before attackers do. OWASP-compliant testing methodologies.",
     //   image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&auto=format&fit=crop",
     //   imageAlt: "Security testing laboratory with multiple screens showing vulnerability assessments",
     //   ctaText: "Schedule VAPT Assessment",

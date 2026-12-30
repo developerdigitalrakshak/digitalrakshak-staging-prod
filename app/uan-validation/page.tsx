@@ -122,9 +122,9 @@ function HeroSection() {
 
                             {/* Tag capabilities */}
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
-                                <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> &lt; 300ms SLA</span>
+                                <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> Fast Responses</span>
                                 <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> 100% Tamper-Proof</span>
-                                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> 99.99% SLA</span>
+                                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> Encrypted in Transit</span>
                                 <span className="flex items-center gap-1.5"><Building2 className="w-4 h-4 text-[#76bbf8]" /> PAN-India Registry</span>
                             </div>
                         </div>
@@ -678,7 +678,7 @@ function WhyAPISection() {
                                 "Identify Fake Companies: Verify if previous employers actually exist and were contributing",
                                 "Prevent Hiring Fraud: Eliminate fake experience letters and inflated job titles",
                                 "Sub-300ms Ultra-Low Latency for Instant Background Verification",
-                                "ISO 27001 Certified & Bank-Grade Security",
+                                "Encrypted in Transit & Role-Based Access",
                             ].map((item) => (
                                 <li key={item} className="flex items-center gap-2.5">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#76bbf8] shrink-0" />
@@ -1213,7 +1213,7 @@ function CTASection() {
                         </div>
 
                         <p className="text-white/60 text-xs text-center mt-4">
-                            PAN-India UAN registry â€¢ Direct central database sync â€¢ Sub-300ms SLA
+                            PAN-India UAN registry â€¢ Direct central database sync â€¢ Fast responses
                         </p>
                     </div>
                 </div>

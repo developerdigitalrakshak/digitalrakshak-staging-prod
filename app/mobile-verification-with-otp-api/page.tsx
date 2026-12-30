@@ -1227,7 +1227,7 @@ function CTASection() {
                         </div>
 
                         <p className="text-white/60 text-xs text-center mt-4">
-                            OTP generation • Unique reference ID tracking • High delivery SLA
+                            OTP generation • Unique reference ID tracking • Delivery status
                         </p>
                     </div>
                 </div>

@@ -57,8 +57,8 @@ const faqItems = [
         a: "By querying official MoRTH Sarathi RTO databases, our API cross-verifies whether the DL number exists, is active, non-expired, and matches the driver's legal name and Date of Birth.",
     },
     {
-        q: "What is the response latency and SLA?",
-        a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by bank-grade redundant infrastructure.",
+        q: "What is the response time and service level?",
+        a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume.",
     },
     {
         q: "What parameters are returned in the DL API output?",
@@ -126,7 +126,7 @@ function HeroSection() {
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
                                 <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> &lt; 300ms Latency</span>
                                 <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> 100% Sarathi Sync</span>
-                                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> 99.99% Uptime SLA</span>
+                                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> Encrypted in Transit</span>
                                 <span className="flex items-center gap-1.5"><Globe className="w-4 h-4 text-[#76bbf8]" /> PAN-India RTO Coverage</span>
                             </div>
                         </div>
@@ -552,7 +552,7 @@ function ConnectAPISection() {
                                 className="bg-gradient-to-b from-[#0a1226]/90 to-[#060c1a]/95 border border-blue-500/25 hover:border-blue-400/50 rounded-[22px] p-6 sm:p-8 shadow-[0_0_30px_rgba(22,119,255,0.12)] hover:shadow-[0_0_40px_rgba(56,189,248,0.22)] transition-all duration-300 flex flex-col justify-between group"
                             >
                                 <div>
-                                    {/* Header Row: Tag & Impact SLA */}
+                                    {/* Header Row: Tag & Impact */}
                                     <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
                                         <span className="text-xs font-bold uppercase tracking-wider text-blue-300 bg-blue-500/15 border border-blue-400/30 px-3 py-1 rounded-full">
                                             {wf.tag}
@@ -831,7 +831,7 @@ function WhyAPISection() {
                                 "Expiry & Badge Audit: Check validity dates, renewal history, and commercial badge status.",
                                 "Direct Sarathi RTO Sync: Retrieve authentic driver details directly from MoRTH servers.",
                                 "Sub-300ms Ultra-Low Latency for Instant Onboarding Workflows",
-                                "ISO 27001 Certified & Bank-Grade Security",
+                                "Encrypted in Transit & Role-Based Access",
                             ].map((item) => (
                                 <li key={item} className="flex items-center gap-2.5">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#76bbf8] shrink-0" />
@@ -903,8 +903,8 @@ function WhyAPISection() {
                                         { feature: "Live Sarathi RTO Sync", us: "Direct Real-time Sync", manual: "Manual Captcha", scraper: "Cached / Fragile" },
                                         { feature: "Vehicle Class Data Output", us: "Complete Class & Badges", manual: "Limited View", scraper: "Unreliable" },
                                         { feature: "Bulk Processing", us: "Up to 50,000 / min", manual: "One by One", scraper: "Blocked Easily" },
-                                        { feature: "Enterprise SLA Uptime", us: "99.99% Guaranteed", manual: "N/A", scraper: "Frequent Downtime" },
-                                        { feature: "Data Encryption & Security", us: "ISO 27001 / AES-256", manual: "No Audit Trail", scraper: "Unsecured" },
+                                        { feature: "API Availability", us: "On-Demand API Access", manual: "N/A", scraper: "Frequent Downtime" },
+                                        { feature: "Data Encryption & Security", us: "Encrypted in Transit", manual: "No Audit Trail", scraper: "Unsecured" },
                                     ].map((row, i) => (
                                         <tr key={i} className="hover:bg-white/5 transition-colors">
                                             <td className="p-4 sm:p-5 font-semibold text-white">{row.feature}</td>
@@ -1021,7 +1021,7 @@ function KeyBenefitsSection() {
         },
         {
             title: "Enterprise Grade Security",
-            desc: "SOC2 & ISO 27001 compliant end-to-end encryption with dedicated SLA guarantees.",
+            desc: "Encrypted in transit, with role-based access to results and support from our team.",
             icon: Lock,
         },
     ];

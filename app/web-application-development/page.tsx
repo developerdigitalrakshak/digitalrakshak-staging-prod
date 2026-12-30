@@ -8,7 +8,6 @@ import IndustriesSection from '@/components/web-application-development/Industri
 import ProcessSection from '@/components/web-application-development/ProcessSection'
 import ServicesSection from '@/components/web-application-development/ServicesSection'
 import TechStackSection from '@/components/web-application-development/TechStackSection'
-import TestimonialsSection from '@/components/web-application-development/TestimonialsSection'
 import WebAppTabs from '@/components/web-application-development/WebAppTabs'
 import WhyUsSection from '@/components/web-application-development/WhyUsSection'
 import React from 'react'
@@ -26,7 +25,6 @@ const page = () => {
             <WhyUsSection />
             {/* <IndustriesSection /> */}
             <CaseStudiesSection />
-            <TestimonialsSection />
             <FAQSection />
             <CTASection />
         </>

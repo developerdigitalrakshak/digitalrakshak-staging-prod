@@ -58,8 +58,8 @@ const faqItems = [
         a: "Yes. DigitalRakshak offers developer-friendly REST APIs and webhooks that integrate smoothly into Workday, SAP SuccessFactors, Darwinbox, Zoho People, and custom in-house HRMS and background verification portals.",
     },
     {
-        q: "6. What is the response latency and SLA for location verification?",
-        a: "DigitalRakshak guarantees sub-300ms verification response latency with a 99.99% uptime SLA backed by enterprise redundant cloud infrastructure.",
+        q: "6. What is the response time and service level for location verification?",
+        a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume.",
     },
 ];
 
@@ -119,7 +119,7 @@ function HeroSection() {
                                 <span className="flex items-center gap-1.5"><MapPin className="w-4 h-4 text-[#76bbf8]" /> Real-Time GPS Ping</span>
                                 <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> Anti-Spoofing &amp; VPN Block</span>
                                 <span className="flex items-center gap-1.5"><Lock className="w-4 h-4 text-[#76bbf8]" /> Tamper-Proof Timestamps</span>
-                                <span className="flex items-center gap-1.5"><Zap className="w-4 h-4 text-[#76bbf8]" /> &lt; 300ms SLA</span>
+                                <span className="flex items-center gap-1.5"><Zap className="w-4 h-4 text-[#76bbf8]" /> Fast Responses</span>
                             </div>
                         </div>
                     </div>
@@ -715,8 +715,8 @@ function WhyAPISection() {
                                     "VPN & Residential Proxy Filtering",
                                     "Tamper-Proof Geolocation Timestamps",
                                     "Event-Driven Shift Compliance Tracking",
-                                    "Zero 24/7 Invasive Tracking Guarantee",
-                                    "Enterprise 99.99% API Uptime SLA",
+                                    "No Round-the-Clock Tracking",
+                                    "Encrypted in Transit",
                                 ].map((item) => (
                                     <div key={item} className="flex items-center gap-2.5 text-white/90 text-[13.5px] sm:text-[14.5px]">
                                         <CheckCircle2 className="w-4 h-4 text-[#76bbf8] shrink-0" />
@@ -830,7 +830,7 @@ function KeyBenefitsSection() {
         },
         {
             title: "Built for Enterprise Scale",
-            desc: "Scale seamlessly across thousands of remote employees and field agents with 99.99% uptime and sub-second APIs.",
+            desc: "Scale seamlessly across thousands of remote employees and field agents with bulk processing and fast APIs.",
             icon: Globe,
         },
     ];
@@ -1175,7 +1175,7 @@ function CTASection() {
                         </div>
 
                         <p className="text-white/60 text-xs text-center mt-4">
-                            Real-time GPS sync â€¢ Anti-spoofing &amp; VPN detection â€¢ Sub-300ms SLA
+                            Real-time GPS sync â€¢ Anti-spoofing &amp; VPN detection â€¢ Fast responses
                         </p>
                     </div>
                 </div>

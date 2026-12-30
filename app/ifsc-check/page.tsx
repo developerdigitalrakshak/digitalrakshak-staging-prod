@@ -54,8 +54,8 @@ const faqItems = [
         a: "Yes! Our API database covers over 150,000+ public, private, regional rural (RRB), and cooperative bank branches across India.",
     },
     {
-        q: "What is the response latency and SLA?",
-        a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by enterprise redundant infrastructure.",
+        q: "What is the response time and service level?",
+        a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume.",
     },
     {
         q: "What parameters are returned in the IFSC API output?",
@@ -123,7 +123,7 @@ function HeroSection() {
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
                                 <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> &lt; 300ms Latency</span>
                                 <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> 100% RBI Master Sync</span>
-                                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> 99.99% Uptime SLA</span>
+                                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> Encrypted in Transit</span>
                                 <span className="flex items-center gap-1.5"><Building2 className="w-4 h-4 text-[#76bbf8]" /> 150,000+ Branches Covered</span>
                             </div>
                         </div>
@@ -368,7 +368,7 @@ function ConnectAPISection() {
         },
         {
             title: "Payroll & HR Management Systems",
-            desc: "Validate employee salary account IFSC codes during onboarding to guarantee smooth monthly salary disbursements without transaction failures.",
+            desc: "Validate employee salary account IFSC codes during onboarding to support smooth monthly salary disbursements without transaction failures.",
             metrics: "100% On-Time Salary",
             tag: "Payroll Intelligence",
             features: ["Employee bank account onboarding", "MICR & IFSC cross-check", "Disbursement success audit"],
@@ -700,7 +700,7 @@ function WhyAPISection() {
                                 "Branch Address & MICR Data: Instantly extract full branch address, district, state, and MICR code.",
                                 "Direct RBI Directory Sync: Query updated Reserve Bank of India master bank branch lists.",
                                 "Sub-300ms Ultra-Low Latency for Instant In-App User Onboarding",
-                                "ISO 27001 Certified & Bank-Grade Security",
+                                "Encrypted in Transit & Role-Based Access",
                             ].map((item) => (
                                 <li key={item} className="flex items-center gap-2.5">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#76bbf8] shrink-0" />
@@ -773,7 +773,7 @@ function WhyAPISection() {
                                         { feature: "Transfer Modes Audit", us: "Live IMPS / NEFT / RTGS / UPI", staticLook: "Missing or Unreliable", manual: "No Transfer Capability Data" },
                                         { feature: "Merged Bank Handling", us: "Automatic Merged Bank Mapping", staticLook: "Stale Pre-Merger IFSC Errors", manual: "User Confusion & Delay" },
                                         { feature: "Branches Covered", us: "150,000+ Active Branches", staticLook: "Partial / Outdated Lists", manual: "Fragmented Web Results" },
-                                        { feature: "Enterprise SLA & Security", us: "99.99% SLA / ISO 27001", staticLook: "No SLA Guarantees", manual: "Unsecured Manual Entry" },
+                                        { feature: "Data Security", us: "Encrypted in Transit", staticLook: "No Access Control", manual: "Unsecured Manual Entry" },
                                     ].map((row, i) => (
                                         <tr key={i} className="hover:bg-white/5 transition-colors">
                                             <td className="p-4 sm:p-5 font-semibold text-white">{row.feature}</td>
@@ -890,7 +890,7 @@ function KeyBenefitsSection() {
         },
         {
             title: "Enterprise Grade Security",
-            desc: "SOC2 & ISO 27001 compliant end-to-end encryption with dedicated SLA guarantees.",
+            desc: "Encrypted in transit, with role-based access to results and support from our team.",
             icon: Lock,
         },
     ];
@@ -1240,7 +1240,7 @@ function CTASection() {
                         </div>
 
                         <p className="text-white/60 text-xs text-center mt-4">
-                            150,000+ RBI Bank Branches â€¢ Instant IMPS/NEFT/RTGS Audit â€¢ Sub-300ms SLA
+                            150,000+ RBI Bank Branches â€¢ Instant IMPS/NEFT/RTGS Audit â€¢ Fast responses
                         </p>
                     </div>
                 </div>

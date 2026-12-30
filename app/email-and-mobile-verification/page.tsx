@@ -605,7 +605,7 @@ function HowItWorksSection() {
             desc: "User receives the OTP and enters it on your site or mobile application.",
             content: (
                 <div className="space-y-2 text-[#4b5563] text-[13.5px] sm:text-[14.5px] leading-relaxed pt-2">
-                    <p>High-speed global routing guarantees sub-second delivery to the user's mobile device or inbox.</p>
+                    <p>High-speed global routing speeds up delivery to the user's mobile device or inbox.</p>
                 </div>
             ),
         },
@@ -673,7 +673,7 @@ function HowItWorksSection() {
                                     </p>
                                     <div className="mt-3 flex items-center justify-between text-[11px] text-white/50 pt-2 border-t border-white/10">
                                         <span>Status: Real-Time Active</span>
-                                        <span className="text-emerald-400 font-mono">Delivered • 99.9%</span>
+                                        <span className="text-emerald-400 font-mono">Delivered</span>
                                     </div>
                                 </div>
 

@@ -161,7 +161,7 @@ export default function EStampAndESignPage() {
     },
     {
       icon: Lock,
-      title: 'Bank-Grade Encryption & Audit Trail',
+      title: 'Encrypted Connections & Audit Trail',
       description: '256-bit SHA encryption, precise time-stamping, and detailed audit trails ensuring non-repudiation in court.'
     },
     {
@@ -385,7 +385,7 @@ export default function EStampAndESignPage() {
               Why Choose DigitalRakshak E-Stamp &amp; E-Sign?
             </h2>
             <p className="text-gray-300 text-base md:text-lg mt-4 leading-relaxed">
-              Streamline document lifecycles with bank-grade security, instant state stamp duty processing, and 100% legal admissibility under Indian law.
+              Streamline document lifecycles with encrypted connections, instant state stamp duty processing, and a clear record of every signature.
             </p>
           </div>
 
@@ -1023,7 +1023,7 @@ export default function EStampAndESignPage() {
                   <CheckCircle2 className="w-4 h-4 text-[#76bbf8]" />
                   Dedicated Technical Support
                 </span>
-                <span className="font-mono text-[#76bbf8]">99.9% API Uptime</span>
+                <span className="font-mono text-[#76bbf8]">Encrypted API</span>
               </div>
             </div>
           </div>

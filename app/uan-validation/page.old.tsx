@@ -261,7 +261,7 @@ export default function UANVerificationPage() {
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-6 text-white">Who Benefits from UAN Verification?</h2>
-            <p className="text-slate-300 text-xl max-w-2xl mx-auto">Trusted by HR teams and recruiters across industries</p>
+            <p className="text-slate-300 text-xl max-w-2xl mx-auto">For HR teams and recruiters across industries</p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {[

@@ -81,9 +81,9 @@ export default function TestimonialsSection() {
 
         {/* Trust logos */}
         <div className="mt-16 text-center">
-          <p className="text-gray-400 text-sm mb-6">Trusted by teams at</p>
+          <p className="text-gray-400 text-sm mb-6">Built with</p>
           <div className="flex flex-wrap items-center justify-center gap-8">
-            {['Forbes', 'TechCrunch', 'Clutch', 'GoodFirms', 'Glassdoor'].map((logo) => (
+            {['React', 'Next.js', 'Node.js', 'Laravel', 'Flutter'].map((logo) => (
               <span key={logo} className="text-gray-300 font-display font-bold text-lg">{logo}</span>
             ))}
           </div>

@@ -56,8 +56,8 @@ const faqItems = [
         a: "The API extracts AO code, AO type, range code, area code, AO number, and jurisdictional Income Tax Commissioner charge.",
     },
     {
-        q: "4. What is the response latency and SLA?",
-        a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by enterprise redundant infrastructure.",
+        q: "4. What is the response time and service level?",
+        a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume.",
     },
     {
         q: "5. What parameters are returned in the TAN API output?",
@@ -122,9 +122,9 @@ function HeroSection() {
 
                             {/* Tag capabilities */}
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
-                                <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> &lt; 300ms SLA</span>
+                                <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> Fast Responses</span>
                                 <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> 100% ITD Sync</span>
-                                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> 99.99% SLA</span>
+                                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> Encrypted in Transit</span>
                                 <span className="flex items-center gap-1.5"><Building2 className="w-4 h-4 text-[#76bbf8]" /> All AO Codes</span>
                             </div>
                         </div>
@@ -650,7 +650,7 @@ function WhyAPISection() {
                                 "TDS Compliance & Tax Audit (Accurate TDS Filings, Zero Penalty Risk)",
                                 "Direct Income Tax Portal Sync (Official ITD NSDL Registries)",
                                 "Sub-300ms Ultra-Low Latency for Instant Procurement Onboarding",
-                                "ISO 27001 Certified & Bank-Grade Security",
+                                "Encrypted in Transit & Role-Based Access",
                             ].map((item) => (
                                 <li key={item} className="flex items-center gap-2.5">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#76bbf8] shrink-0" />
@@ -702,7 +702,7 @@ function WhyAPISection() {
                                 Why DigitalRakshak?
                             </h3>
                             <p className="text-white/85 text-[15px] sm:text-[16px] leading-relaxed mb-4">
-                                Built for Procurement, ERP &amp; Audit Workflows: DigitalRakshak provides bank-grade TAN verification and tax compliance intelligence. Audit thousands of vendor TAN records against official Income Tax databases with sub-300ms latency, 99.99% uptime SLA, and complete AO jurisdiction parameters.
+                                Built for Procurement, ERP &amp; Audit Workflows: DigitalRakshak provides TAN verification and tax compliance intelligence. Audit thousands of vendor TAN records against official Income Tax databases with sub-300ms latency and complete AO jurisdiction parameters.
                             </p>
                             <p className="text-white/70 text-[14px] leading-relaxed">
                                 Don&apos;t let invalid TAN numbers, incorrect entity details, or TDS defaults derail your corporate invoicing. Protect your tax filings with real-time ITD validation.
@@ -720,7 +720,7 @@ function WhyAPISection() {
                                     "Deductee Name Matching: Instant corporate & firm legal entity lookup",
                                     "AO Code Extraction: Automated Range Code, AO Type & Area Code mapping",
                                     "Bulk Processing Capacity: Up to 50,000 queries per minute",
-                                    "Data Security & Privacy: ISO 27001 certified & bank-grade 256-bit encryption",
+                                    "Data Security & Privacy: encrypted in transit with role-based access",
                                     "PAN-India Coverage: All active & historical TAN registrations",
                                 ].map((item) => (
                                     <div key={item} className="flex items-center gap-2.5 text-white/90 text-[13.5px] sm:text-[14.5px]">
@@ -835,7 +835,7 @@ function KeyBenefitsSection() {
         },
         {
             title: "Enterprise Grade Security",
-            desc: "Bank-grade data encryption, ISO 27001 certified infrastructure, and 99.99% uptime SLA.",
+            desc: "Encrypted in transit, with role-based access to results and support from our team.",
             icon: ShieldCheck,
         },
     ];
@@ -1177,7 +1177,7 @@ function CTASection() {
                         </div>
 
                         <p className="text-white/60 text-xs text-center mt-4">
-                            PAN-India TAN registry â€¢ Income Tax Department NSDL sync â€¢ Sub-300ms SLA
+                            PAN-India TAN registry â€¢ Income Tax Department NSDL sync â€¢ Fast responses
                         </p>
                     </div>
                 </div>

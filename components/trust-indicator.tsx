@@ -12,8 +12,8 @@ interface TrustIndicatorProps {
 }
 
 export function TrustIndicator({
-    title = "Trusted by industry leaders",
-    subtitle = "Trusted by 500+ organizations worldwide",
+    title = "Built for growing teams",
+    subtitle = "Verification for every kind of organization",
     companies = [],
     ctaText = "View customer case studies",
     ctaHref = "/case-studies",

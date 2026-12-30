@@ -90,18 +90,18 @@ export const serviceData: BgvServicePageData = {
         stepNumber: 3,
         title: "Instant Verification Report",
         description:
-          "Receive a certified identity validation report with clear match scores and audit history.",
+          "Receive an identity validation report with clear match scores and audit history.",
       },
     ],
   },
   stats: {
     heading: "Identity Fraud Prevention at Scale",
     subheading:
-      "DigitalRakshak safeguards enterprise hiring with 99.8% precision across multi-document validations.",
+      "DigitalRakshak safeguards enterprise hiring with checks across multiple documents.",
     stats: [
       {
-        value: "99.8%",
-        title: "Accuracy Rate",
+        value: "Source",
+        title: "Matched Records",
         description: "Official government database match",
       },
       {

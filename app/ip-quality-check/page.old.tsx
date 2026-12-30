@@ -64,7 +64,7 @@ export default function IPQualityCheckPage() {
             {[
               { label: "Latency", value: "< 50ms", desc: "Sub-50ms response" },
               { label: "Threat DB", value: "Real-time", desc: "Global IP threat intelligence" },
-              { label: "Uptime SLA", value: "99.99%", desc: "Enterprise infrastructure" },
+              { label: "Connection", value: "HTTPS", desc: "Encrypted in transit" },
               { label: "Detection", value: "VPN / Tor / Proxy", desc: "Advanced proxy screening" },
             ].map((metric, i) => (
               <div key={i} className="p-4 rounded-2xl bg-background/60 backdrop-blur-md border border-border/50 shadow-sm">

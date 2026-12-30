@@ -56,8 +56,8 @@ const faqItems = [
         a: "The response includes official government enterprise classification: Micro Enterprise, Small Enterprise, or Medium Enterprise based on investment and turnover filings.",
     },
     {
-        q: "4. What is the response latency and SLA?",
-        a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by enterprise redundant infrastructure.",
+        q: "4. What is the response time and service level?",
+        a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume.",
     },
     {
         q: "5. What parameters are returned in the Udyam API output?",
@@ -123,7 +123,7 @@ function HeroSection() {
 
                             {/* Tag capabilities */}
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
-                                <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> &lt; 300ms SLA</span>
+                                <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> Fast Responses</span>
                                 <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> 100% Govt Udyam Sync</span>
                                 <span className="flex items-center gap-1.5"><Key className="w-4 h-4 text-[#76bbf8]" /> Zero OTP API</span>
                                 <span className="flex items-center gap-1.5"><Building2 className="w-4 h-4 text-[#76bbf8]" /> All MSME Categories</span>
@@ -681,7 +681,7 @@ function WhyAPISection() {
                                 "Manufacturing vs Service Activity: Confirm major business activity, NIC 5-digit industry codes, and operational status.",
                                 "Direct Govt Portal Sync: Query official Ministry of MSME Udyam registries in real time.",
                                 "Sub-300ms Ultra-Low Latency for Instant Vendor Onboarding",
-                                "ISO 27001 Certified & Bank-Grade Security",
+                                "Encrypted in Transit & Role-Based Access",
                             ].map((item) => (
                                 <li key={item} className="flex items-center gap-2.5">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#76bbf8] shrink-0" />
@@ -733,7 +733,7 @@ function WhyAPISection() {
                                 Why DigitalRakshak?
                             </h3>
                             <p className="text-white/85 text-[15px] sm:text-[16px] leading-relaxed mb-4">
-                                Built for Lending, Procurement &amp; B2B Platforms: DigitalRakshak provides bank-grade MSME Udyam verification intelligence. Audit thousands of supplier and borrower Udyam records against official Ministry of MSME databases with sub-300ms latency, 99.99% uptime SLA, and complete operational activity parameters.
+                                Built for Lending, Procurement &amp; B2B Platforms: DigitalRakshak provides MSME Udyam verification intelligence. Audit thousands of supplier and borrower Udyam records against official Ministry of MSME databases with sub-300ms latency and complete operational activity parameters.
                             </p>
                             <p className="text-white/70 text-[14px] leading-relaxed">
                                 Don&apos;t let unverified certificates, misclassified enterprise categories, or compliance delays affect your business operations. Validate MSME status in sub-seconds with direct government registry synchronization.
@@ -751,7 +751,7 @@ function WhyAPISection() {
                                     "Zero OTP Verification: Friction-free lookup with 19-char URN",
                                     "Tier & Activity Audit: Instant Micro/Small/Medium & Manufacturing/Services check",
                                     "Bulk Processing Capacity: Up to 50,000 queries per minute",
-                                    "Data Security & Privacy: ISO 27001 certified & bank-grade 256-bit encryption",
+                                    "Data Security & Privacy: encrypted in transit with role-based access",
                                     "PAN-India Coverage: All MSME registries across all states & DIC offices",
                                 ].map((item) => (
                                     <div key={item} className="flex items-center gap-2.5 text-white/90 text-[13.5px] sm:text-[14.5px]">
@@ -866,7 +866,7 @@ function KeyBenefitsSection() {
         },
         {
             title: "Enterprise Grade Security",
-            desc: "Bank-grade 256-bit encryption, ISO 27001 certified infrastructure, and 99.99% uptime SLA.",
+            desc: "Encrypted in transit, with role-based access to results and support from our team.",
             icon: ShieldCheck,
         },
     ];
@@ -1211,7 +1211,7 @@ function CTASection() {
                         </div>
 
                         <p className="text-white/60 text-xs text-center mt-4">
-                            PAN-India MSME registry â€¢ Ministry of MSME portal sync â€¢ Sub-300ms SLA
+                            PAN-India MSME registry â€¢ Ministry of MSME portal sync â€¢ Fast responses
                         </p>
                     </div>
                 </div>

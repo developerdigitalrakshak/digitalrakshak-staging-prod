@@ -54,8 +54,8 @@ const faqItems = [
         a: "Our AI fuzzy matching algorithms evaluate name variations, aliases, DOB, father name, and contextual location data to minimize false positive matches.",
     },
     {
-        q: "4. What is the response latency and SLA?",
-        a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by enterprise redundant infrastructure.",
+        q: "4. What is the response time and service level?",
+        a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume.",
     },
     {
         q: "5. What parameters are returned in the Due Diligence API output?",
@@ -123,7 +123,7 @@ function HeroSection() {
                                 <span className="flex items-center gap-1.5"><Globe className="w-4 h-4 text-[#76bbf8]" /> 200+ Global Watchlists</span>
                                 <span className="flex items-center gap-1.5"><Scale className="w-4 h-4 text-[#76bbf8]" /> Court &amp; Litigation Sync</span>
                                 <span className="flex items-center gap-1.5"><ShieldAlert className="w-4 h-4 text-[#76bbf8]" /> PEP &amp; RBI Defaulters</span>
-                                <span className="flex items-center gap-1.5"><Zap className="w-4 h-4 text-[#76bbf8]" /> &lt; 300ms SLA</span>
+                                <span className="flex items-center gap-1.5"><Zap className="w-4 h-4 text-[#76bbf8]" /> Fast Responses</span>
                             </div>
                         </div>
                     </div>
@@ -649,7 +649,7 @@ function WhyAPISection() {
                                 "Court & Litigation Records (e-Courts, NCLT)",
                                 "Financial Defaulter & RBI Willful Defaulters",
                                 "AI Fuzzy Matching Reducing False Positives",
-                                "Sub-300ms SLA for Instant AML/KYC Decisions",
+                                "Fast Results for Instant AML/KYC Decisions",
                             ].map((item) => (
                                 <li key={item} className="flex items-center gap-2.5">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#76bbf8] shrink-0" />
@@ -701,7 +701,7 @@ function WhyAPISection() {
                                 Why DigitalRakshak?
                             </h3>
                             <p className="text-white/85 text-[15px] sm:text-[16px] leading-relaxed mb-4">
-                                Built for Enterprise Banking &amp; Compliance: DigitalRakshak provides bank-grade negative risk intelligence. Automate screening against thousands of global and domestic databases with full audit trails, ISO 27001 security, and 99.99% uptime.
+                                Built for Enterprise Banking &amp; Compliance: DigitalRakshak provides negative risk intelligence. Automate screening against thousands of global and domestic databases with an audit trail, encrypted connections and role-based access.
                             </p>
                             <p className="text-white/70 text-[14px] leading-relaxed">
                                 Don&apos;t let hidden reputational red flags or sanctions jeopardize your organization. Protect your assets with real-time negative due diligence.
@@ -720,7 +720,7 @@ function WhyAPISection() {
                                     "e-Courts, High Court & Supreme Court Sync",
                                     "RBI Defaulter & SEBI Debarred Checks",
                                     "Up to 50,000 Bulk Checks Per Minute",
-                                    "ISO 27001 Certified & Bank-Grade Security",
+                                    "Encrypted in Transit & Role-Based Access",
                                 ].map((item) => (
                                     <div key={item} className="flex items-center gap-2.5 text-white/90 text-[13.5px] sm:text-[14.5px]">
                                         <CheckCircle2 className="w-4 h-4 text-[#76bbf8] shrink-0" />
@@ -834,7 +834,7 @@ function KeyBenefitsSection() {
         },
         {
             title: "Built for Enterprise Scale",
-            desc: "Process up to 50,000 queries per minute with 99.99% uptime SLA and bank-grade ISO 27001 security.",
+            desc: "Process up to 50,000 queries per minute with encrypted connections and role-based access.",
             icon: Database,
         },
     ];
@@ -1175,7 +1175,7 @@ function CTASection() {
                         </div>
 
                         <p className="text-white/60 text-xs text-center mt-4">
-                            200+ global watchlists â€¢ Indian e-Courts &amp; RBI sync â€¢ Sub-300ms SLA
+                            200+ global watchlists â€¢ Indian e-Courts &amp; RBI sync â€¢ Fast responses
                         </p>
                     </div>
                 </div>

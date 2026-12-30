@@ -317,7 +317,7 @@ export default function ITRFetchPage() {
                   </div>
 
                   <div className="md:border-l md:border-border/60 md:pl-8 flex flex-col justify-center shrink-0">
-                    <span className="text-xs font-semibold text-muted-foreground">Impact SLA</span>
+                    <span className="text-xs font-semibold text-muted-foreground">Impact</span>
                     <span className="text-xl font-extrabold text-blue-600 mt-0.5">{useCase.metrics}</span>
                   </div>
                 </div>
@@ -354,8 +354,8 @@ export default function ITRFetchPage() {
                 a: "Yes! You can fetch complete tax return financial payloads for multiple Assessment Years (e.g. AY 2024-25, AY 2023-24, AY 2022-23)."
               },
               {
-                q: "What is the response latency and SLA?",
-                a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by enterprise redundant infrastructure."
+                q: "What is the response time and service level?",
+                a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume."
               },
               {
                 q: "What parameters are returned in the ITR Fetch output?",

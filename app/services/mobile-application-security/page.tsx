@@ -449,7 +449,7 @@ export default function MobileApplicationSecurityPage() {
                     <h2 className="text-3xl lg:text-4xl font-bold mb-4">Secure Your Mobile Applications Today</h2>
                     <p className="text-xl mb-8 max-w-2xl mx-auto">
                         Don't let mobile vulnerabilities compromise your business. Get comprehensive mobile security testing from
-                        our certified experts.
+                        our experts.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <Button size="lg" variant="secondary" asChild>

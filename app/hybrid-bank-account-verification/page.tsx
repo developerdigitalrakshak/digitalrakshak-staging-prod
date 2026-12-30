@@ -43,7 +43,7 @@ const imgVector2 = `${assetPathPrefix}/50101.svg`;
 const faqItems = [
     {
         q: "What is the Hybrid Bank Account Verification API?",
-        a: "The Hybrid Bank Account Verification API combines Penny Drop, Penny-Less, and UPI failover verification into a single intelligent routing engine, guaranteeing 100% verification uptime even during bank server outages.",
+        a: "The Hybrid Bank Account Verification API combines Penny Drop, Penny-Less, and UPI failover verification into a single intelligent routing engine, so a check can continue when one route is unavailable.",
     },
     {
         q: "How does the smart failover mechanism work?",
@@ -54,8 +54,8 @@ const faqItems = [
         a: "The API returns beneficiary legal name, account active status, 11-character IFSC code, bank branch location, account type, and fuzzy name match confidence score.",
     },
     {
-        q: "What is the response latency and SLA?",
-        a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by enterprise redundant infrastructure.",
+        q: "What is the response time and service level?",
+        a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume.",
     },
     {
         q: "What parameters are returned in the Hybrid Bank API output?",
@@ -101,7 +101,7 @@ function HeroSection() {
                                 Hybrid Bank Account<br />Verification API
                             </h1>
                             <p className="text-white text-[15px] sm:text-[18px] lg:text-[22px] font-medium mt-3 sm:mt-4">
-                                Combine Penny Drop, Penny-Less, and instant UPI failover verification into a single intelligent API engine for 100% verification success rate and zero payout bounces.
+                                Combine Penny Drop, Penny-Less, and instant UPI failover verification into a single intelligent API engine so more checks complete and fewer payouts bounce.
                             </p>
                         </div>
 
@@ -123,7 +123,7 @@ function HeroSection() {
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
                                 <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> &lt; 300ms Latency</span>
                                 <span className="flex items-center gap-1.5"><CreditCard className="w-4 h-4 text-[#76bbf8]" /> 100% Payout Success</span>
-                                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> 99.99% SLA</span>
+                                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> Encrypted in Transit</span>
                                 <span className="flex items-center gap-1.5"><Building2 className="w-4 h-4 text-[#76bbf8]" /> 150,000+ Bank Branches</span>
                             </div>
                         </div>
@@ -245,7 +245,7 @@ function WhatCanYouDoSection() {
                     What Can You Do with Hybrid Bank Account Verification
                 </h2>
                 <p className="text-white/70 text-[15px] sm:text-[17px] text-center max-w-[700px] mx-auto mb-14 sm:mb-20">
-                    Combine Penny Drop, Penny-Less, and UPI routing for 100% verification uptime and zero payout bounces.
+                    Combine Penny Drop, Penny-Less, and UPI routing so checks can continue when one route is down, with fewer payout bounces.
                 </p>
 
                 {/* Cards grid layout */}
@@ -403,7 +403,7 @@ function ConnectAPISection() {
                     <div className="w-full max-w-[543px] flex flex-col">
                         <div className="w-full min-h-[190px] h-auto bg-gradient-to-b from-[#b2daff] to-[#92c8fc] border-2 border-[#54b4ff] rounded-[20px] p-6 sm:p-8 flex items-center shadow-[0_0_35px_rgba(84,180,255,0.45),0_0_12px_rgba(84,180,255,0.3)]">
                             <p className="text-[#081a2e] text-[15px] sm:text-[16px] lg:text-[17px] font-normal leading-[1.65]">
-                                Traditional â‚¹1 Penny Drop verification can fail when destination bank servers experience downtime or slow IMPS processing times. Relying on a single verification method leads to failed payouts, onboarding delays, and user drop-off. DigitalRakshak&apos;s Hybrid Bank Account Verification API automatically routes queries across Penny Drop, Penny-Less, and UPI failover modes in real time, ensuring a 100% verification success rate and instant beneficiary name matching.
+                                Traditional â‚¹1 Penny Drop verification can fail when destination bank servers experience downtime or slow IMPS processing times. Relying on a single verification method leads to failed payouts, onboarding delays, and user drop-off. DigitalRakshak&apos;s Hybrid Bank Account Verification API automatically routes queries across Penny Drop, Penny-Less, and UPI failover modes in real time, so more checks complete with beneficiary name matching.
                             </p>
                         </div>
 
@@ -602,7 +602,7 @@ function HowItWorksSection() {
                     How Hybrid Verification Works
                 </h2>
                 <p className="text-white/70 text-[15px] sm:text-[17px] text-center max-w-[650px] mx-auto mb-12 sm:mb-16">
-                    Four simple, automated steps to verify any Indian bank account with 100% uptime reliability.
+                    Four simple, automated steps to verify any Indian bank account with a fallback route.
                 </p>
 
                 {/* 2-Column Grid */}
@@ -691,7 +691,7 @@ function WhyAPISection() {
                             Traditional â‚¹1 Penny Drop verification can fail when destination bank servers experience downtime or slow IMPS processing times. Relying on a single verification method leads to failed payouts, onboarding delays, and user drop-off.
                         </p>
                         <p className="text-white text-[15px] sm:text-[16px] lg:text-[18px] font-normal leading-relaxed mb-4">
-                            DigitalRakshak&apos;s Hybrid Bank Account Verification API automatically routes queries across Penny Drop, Penny-Less, and UPI failover modes in real time, ensuring a 100% verification success rate and instant beneficiary name matching.
+                            DigitalRakshak&apos;s Hybrid Bank Account Verification API automatically routes queries across Penny Drop, Penny-Less, and UPI failover modes in real time, so more checks complete with beneficiary name matching.
                         </p>
                         <ul className="text-white/90 text-[14px] sm:text-[16px] font-normal leading-relaxed space-y-2 pl-1">
                             {[
@@ -700,7 +700,7 @@ function WhyAPISection() {
                                 "Zero Payout Failure Rate: Eliminate failed transfers and bank account credit bounces.",
                                 "Direct NPCI & Bank Network Sync: Real-time query to 150,000+ bank branches across India.",
                                 "Sub-300ms Ultra-Low Latency for Instant In-App User Onboarding",
-                                "ISO 27001 Certified & Bank-Grade Security",
+                                "Encrypted in Transit & Role-Based Access",
                             ].map((item) => (
                                 <li key={item} className="flex items-center gap-2.5">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#76bbf8] shrink-0" />
@@ -771,9 +771,9 @@ function WhyAPISection() {
                                         { feature: "Verification Latency", us: "< 300ms", single: "5 - 15 Seconds", manual: "12 - 24 Hours" },
                                         { feature: "Outage Resilience", us: "100% Multi-Mode Failover", single: "Frequent IMPS Downtime Bounces", manual: "Manual Delays & Freezes" },
                                         { feature: "Name Match Accuracy", us: "Direct NPCI Legal Title Match", single: "Standard Name Lookup", manual: "Human Typo Errors" },
-                                        { feature: "Payout Bounce Rate", us: "0% Bounces Guaranteed", single: "2 - 5% Bounce Rate", manual: "High Reversal Risks" },
+                                        { feature: "Payout Bounce Rate", us: "Fewer Payout Bounces", single: "2 - 5% Bounce Rate", manual: "High Reversal Risks" },
                                         { feature: "Bank Branch Coverage", us: "150,000+ Branches Across India", single: "Limited to Selected Banks", manual: "Manual Account Statements" },
-                                        { feature: "Enterprise SLA & Security", us: "99.99% SLA / ISO 27001", single: "99.0% SLA", manual: "Unsecured Manual Data" },
+                                        { feature: "Data Security", us: "Encrypted in Transit", single: "Varies by Provider", manual: "Unsecured Manual Data" },
                                     ].map((row, i) => (
                                         <tr key={i} className="hover:bg-white/5 transition-colors">
                                             <td className="p-4 sm:p-5 font-semibold text-white">{row.feature}</td>
@@ -890,7 +890,7 @@ function KeyBenefitsSection() {
         },
         {
             title: "Enterprise Grade Security",
-            desc: "SOC2 & ISO 27001 compliant end-to-end encryption with dedicated SLA guarantees.",
+            desc: "Encrypted in transit, with role-based access to results and support from our team.",
             icon: Lock,
         },
     ];
@@ -1236,7 +1236,7 @@ function CTASection() {
                         </div>
 
                         <p className="text-white/60 text-xs text-center mt-4">
-                            150,000+ Bank Branches â€¢ Real-time NPCI failover â€¢ Sub-300ms SLA
+                            150,000+ Bank Branches â€¢ Real-time NPCI failover â€¢ Fast responses
                         </p>
                     </div>
                 </div>
@@ -1259,7 +1259,7 @@ export default function HybridBankAccountVerificationPage() {
             "url": "https://digitalrakshak.com",
         },
         "description":
-            "Combine Penny Drop, Penny-Less, and instant UPI failover verification into a single intelligent API engine for 100% verification success rate and zero payout bounces.",
+            "Combine Penny Drop, Penny-Less, and instant UPI failover verification into a single intelligent API engine so more checks complete and fewer payouts bounce.",
         "keywords": [
             "Hybrid Bank Account Verification API",
             "Multi Mode Bank Verification",

@@ -56,8 +56,8 @@ const faqItems = [
         a: "Yes! You can fetch complete tax return financial payloads for multiple Assessment Years (e.g. AY 2024-25, AY 2023-24, AY 2022-23).",
     },
     {
-        q: "What is the response latency and SLA?",
-        a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by enterprise redundant infrastructure.",
+        q: "What is the response time and service level?",
+        a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume.",
     },
     {
         q: "What parameters are returned in the ITR Fetch output?",
@@ -125,7 +125,7 @@ function HeroSection() {
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
                                 <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> &lt; 300ms Latency</span>
                                 <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> 100% ITD Portal Sync</span>
-                                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> 99.99% Uptime SLA</span>
+                                <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> Encrypted in Transit</span>
                                 <span className="flex items-center gap-1.5"><Download className="w-4 h-4 text-[#76bbf8]" /> Form 26AS &amp; AIS Retrieval</span>
                             </div>
                         </div>
@@ -546,7 +546,7 @@ function ConnectAPISection() {
                                 className="bg-gradient-to-b from-[#0a1226]/90 to-[#060c1a]/95 border border-blue-500/25 hover:border-blue-400/50 rounded-[22px] p-6 sm:p-8 shadow-[0_0_30px_rgba(22,119,255,0.12)] hover:shadow-[0_0_40px_rgba(56,189,248,0.22)] transition-all duration-300 flex flex-col justify-between group"
                             >
                                 <div>
-                                    {/* Header Row: Tag & Impact SLA */}
+                                    {/* Header Row: Tag & Impact */}
                                     <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
                                         <span className="text-xs font-bold uppercase tracking-wider text-blue-300 bg-blue-500/15 border border-blue-400/30 px-3 py-1 rounded-full">
                                             {wf.tag}
@@ -825,7 +825,7 @@ function WhyAPISection() {
                                 "XML / JSON Tax Return Payload: Receive fully parsed, structured tax return data ready for automated underwriting rules.",
                                 "Direct ITD Portal Sync: Real-time query to official Income Tax Department e-filing databases.",
                                 "Sub-300ms Ultra-Low Latency for Instant In-App User Onboarding",
-                                "ISO 27001 Certified & Bank-Grade Security",
+                                "Encrypted in Transit & Role-Based Access",
                             ].map((item) => (
                                 <li key={item} className="flex items-center gap-2.5">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#76bbf8] shrink-0" />
@@ -898,7 +898,7 @@ function WhyAPISection() {
                                         { feature: "Form 26AS & AIS Data", us: "Direct Tax Credit Extraction", manual: "Requires Multiple Documents", scraper: "Unreliable Parsing" },
                                         { feature: "Data Structure & Format", us: "Clean JSON / XML Payload", manual: "Unstructured PDF / Images", scraper: "Fragile HTML Dumps" },
                                         { feature: "Multi-Year AY Fetch", us: "Instant Multi-AY History", manual: "Manual Multi-File Collection", scraper: "High Block Rate" },
-                                        { feature: "SLA & Security", us: "99.99% SLA / ISO 27001", manual: "Unsecured Manual Handling", scraper: "High Risk of Data Breaches" },
+                                        { feature: "Data Security", us: "Encrypted in Transit", manual: "Unsecured Manual Handling", scraper: "High Risk of Data Breaches" },
                                     ].map((row, i) => (
                                         <tr key={i} className="hover:bg-white/5 transition-colors">
                                             <td className="p-4 sm:p-5 font-semibold text-white">{row.feature}</td>
@@ -1015,7 +1015,7 @@ function KeyBenefitsSection() {
         },
         {
             title: "Enterprise Grade Security",
-            desc: "SOC2 & ISO 27001 compliant end-to-end encryption with dedicated SLA guarantees.",
+            desc: "Encrypted in transit, with role-based access to results and support from our team.",
             icon: Lock,
         },
     ];
@@ -1364,7 +1364,7 @@ function CTASection() {
                         </div>
 
                         <p className="text-white/60 text-xs text-center mt-4">
-                            Direct ITD portal sync â€¢ Head-wise income schedules â€¢ Sub-300ms SLA
+                            Direct ITD portal sync â€¢ Head-wise income schedules â€¢ Fast responses
                         </p>
                     </div>
                 </div>

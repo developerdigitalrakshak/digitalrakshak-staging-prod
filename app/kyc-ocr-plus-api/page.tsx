@@ -181,7 +181,7 @@ function HeroSection() {
                                         <span className="font-semibold text-white/95">Live OCR Scanner Active</span>
                                     </div>
                                     <span className="text-[#76bbf8] font-mono text-[11px] bg-blue-500/20 px-2 py-0.5 rounded-full">
-                                        99.8% Accuracy
+                                        Automated Extraction
                                     </span>
                                 </div>
                             </div>

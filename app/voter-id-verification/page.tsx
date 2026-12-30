@@ -46,8 +46,8 @@ const faqItems = [
         a: "Yes! The response payload includes verified age and DOB parameters, making it ideal for gaming platforms, financial applications, and regulated products requiring age verification.",
     },
     {
-        q: "4. What is the response latency and SLA?",
-        a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by bank-grade redundant infrastructure.",
+        q: "4. What is the response time and service level?",
+        a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume.",
     },
     {
         q: "5. What parameters are returned in the Voter ID API output?",
@@ -115,7 +115,7 @@ function HeroSection() {
                                 <span className="flex items-center gap-1.5"><BadgeCheck className="w-4 h-4 text-[#76bbf8]" /> Direct ECI Roll Sync</span>
                                 <span className="flex items-center gap-1.5"><UserCheck className="w-4 h-4 text-[#76bbf8]" /> Demographic Match</span>
                                 <span className="flex items-center gap-1.5"><MapPin className="w-4 h-4 text-[#76bbf8]" /> Constituency Data</span>
-                                <span className="flex items-center gap-1.5"><Zap className="w-4 h-4 text-[#76bbf8]" /> &lt; 300ms SLA</span>
+                                <span className="flex items-center gap-1.5"><Zap className="w-4 h-4 text-[#76bbf8]" /> Fast Responses</span>
                             </div>
                         </div>
                     </div>
@@ -711,12 +711,12 @@ function WhyAPISection() {
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 {[
                                     "Direct ECI Electoral Roll Sync",
-                                    "Sub-300ms SLA Verification Latency",
+                                    "Fast Automated Verification",
                                     "15+ Electoral & Demographic Data Parameters",
                                     "18+ Age & Jurisdiction Verification",
                                     "Assembly & Parliamentary Constituency Data",
                                     "Bulk Upload & Batch Query Capabilities",
-                                    "Enterprise 99.99% Uptime Guarantee",
+                                    "Encrypted in Transit",
                                 ].map((item) => (
                                     <div key={item} className="flex items-center gap-2.5 text-white/90 text-[13.5px] sm:text-[14.5px]">
                                         <CheckCircle2 className="w-4 h-4 text-[#76bbf8] shrink-0" />
@@ -830,7 +830,7 @@ function KeyBenefitsSection() {
         },
         {
             title: "Built for Scale",
-            desc: "Handle high-volume enterprise onboarding with bulk verification and 99.99% uptime SLA.",
+            desc: "Handle high-volume enterprise onboarding with bulk verification and a documented API.",
             icon: Globe,
         },
     ];
@@ -1171,7 +1171,7 @@ function CTASection() {
                         </div>
 
                         <p className="text-white/60 text-xs text-center mt-4">
-                            Real-time ECI sync â€¢ 15+ demographic parameters â€¢ Sub-300ms SLA
+                            Real-time ECI sync â€¢ 15+ demographic parameters â€¢ Fast responses
                         </p>
                     </div>
                 </div>

@@ -49,7 +49,7 @@ export default function HybridBankAccountVerificationPage() {
           </h1>
 
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 text-pretty max-w-3xl mx-auto leading-relaxed">
-            Combine Penny Drop, Penny-Less, and instant UPI failover verification into a single intelligent API engine for 100% verification success rate and zero payout bounces.
+            Combine Penny Drop, Penny-Less, and instant UPI failover verification into a single intelligent API engine so more checks complete and fewer payouts bounce.
           </p>
 
           <div className="flex flex-wrap gap-4 justify-center">
@@ -85,7 +85,7 @@ export default function HybridBankAccountVerificationPage() {
               Traditional ₹1 Penny Drop verification can fail when destination bank servers experience downtime or slow IMPS processing times. Relying on a single verification method leads to failed payouts, onboarding delays, and user drop-off.
             </p>
             <p className="text-lg text-muted-foreground mb-8">
-              DigitalRakshak&apos;s Hybrid Bank Account Verification API automatically routes queries across Penny Drop, Penny-Less, and UPI failover modes in real time, ensuring a 100% verification success rate and instant beneficiary name matching.
+              DigitalRakshak&apos;s Hybrid Bank Account Verification API automatically routes queries across Penny Drop, Penny-Less, and UPI failover modes in real time, so more checks complete with beneficiary name matching.
             </p>
 
             <ul className="space-y-4 mb-6">
@@ -243,7 +243,7 @@ export default function HybridBankAccountVerificationPage() {
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-4 text-foreground">How Hybrid Verification Works</h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Four simple, automated steps to verify any Indian bank account with 100% uptime reliability.
+              Four simple, automated steps to verify any Indian bank account with a fallback route.
             </p>
           </div>
 
@@ -367,7 +367,7 @@ export default function HybridBankAccountVerificationPage() {
                   </div>
 
                   <div className="md:border-l md:border-border/60 md:pl-8 flex flex-col justify-center shrink-0">
-                    <span className="text-xs font-semibold text-muted-foreground">Impact SLA</span>
+                    <span className="text-xs font-semibold text-muted-foreground">Impact</span>
                     <span className="text-xl font-extrabold text-blue-600 mt-0.5">{useCase.metrics}</span>
                   </div>
                 </div>
@@ -393,7 +393,7 @@ export default function HybridBankAccountVerificationPage() {
             {[
               {
                 q: "What is the Hybrid Bank Account Verification API?",
-                a: "The Hybrid Bank Account Verification API combines Penny Drop, Penny-Less, and UPI failover verification into a single intelligent routing engine, guaranteeing 100% verification uptime even during bank server outages."
+                a: "The Hybrid Bank Account Verification API combines Penny Drop, Penny-Less, and UPI failover verification into a single intelligent routing engine, so a check can continue when one route is unavailable."
               },
               {
                 q: "How does the smart failover mechanism work?",
@@ -404,8 +404,8 @@ export default function HybridBankAccountVerificationPage() {
                 a: "The API returns beneficiary legal name, account active status, 11-character IFSC code, bank branch location, account type, and fuzzy name match confidence score."
               },
               {
-                q: "What is the response latency and SLA?",
-                a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by enterprise redundant infrastructure."
+                q: "What is the response time and service level?",
+                a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume."
               },
               {
                 q: "What parameters are returned in the Hybrid Bank API output?",

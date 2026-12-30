@@ -56,8 +56,8 @@ const faqItems = [
         a: "The API analyzes pixel compression anomalies, localized blur patterns, color channel inconsistencies, and metadata signatures left by editing software like Photoshop, Canva, or MS Paint.",
     },
     {
-        q: "4. What is the response latency and SLA?",
-        a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by enterprise redundant infrastructure.",
+        q: "4. What is the response time and service level?",
+        a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume.",
     },
     {
         q: "5. What parameters are returned in the Forgery API output?",
@@ -124,8 +124,8 @@ function HeroSection() {
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
                                 <span className="flex items-center gap-1.5"><Layers className="w-4 h-4 text-[#76bbf8]" /> Multi-Layer Forensics</span>
                                 <span className="flex items-center gap-1.5"><Type className="w-4 h-4 text-[#76bbf8]" /> Font &amp; EXIF Audit</span>
-                                <span className="flex items-center gap-1.5"><BadgeCheck className="w-4 h-4 text-[#76bbf8]" /> 99.8% Accuracy</span>
-                                <span className="flex items-center gap-1.5"><Zap className="w-4 h-4 text-[#76bbf8]" /> &lt; 300ms SLA</span>
+                                <span className="flex items-center gap-1.5"><BadgeCheck className="w-4 h-4 text-[#76bbf8]" /> Automated Review</span>
+                                <span className="flex items-center gap-1.5"><Zap className="w-4 h-4 text-[#76bbf8]" /> Fast Responses</span>
                             </div>
                         </div>
                     </div>
@@ -650,7 +650,7 @@ function WhyAPISection() {
                                 "Copy-Paste & Element Cloning (cloned signatures, duplicated stamps)",
                                 "EXIF Metadata & Camera Inspection (software signatures, creation dates)",
                                 "Tampered Region Bounding Box Coordinates (<300ms response)",
-                                "ISO 27001 Certified & Bank-Grade Data Security",
+                                "Encrypted in Transit & Role-Based Access",
                             ].map((item) => (
                                 <li key={item} className="flex items-center gap-2.5">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#76bbf8] shrink-0" />
@@ -702,7 +702,7 @@ function WhyAPISection() {
                                 Why DigitalRakshak?
                             </h3>
                             <p className="text-white/85 text-[15px] sm:text-[16px] leading-relaxed mb-4">
-                                Built for Digital Lending, Insurance &amp; Onboarding: DigitalRakshak provides bank-grade document forensic verification. Detect Photoshop edits, font tampering, and copy-paste cloning with 99.8% computer vision accuracy, sub-300ms response latency, and 99.99% uptime.
+                                Built for Digital Lending, Insurance &amp; Onboarding: DigitalRakshak provides document forensic verification. Detect Photoshop edits, font tampering, and copy-paste cloning with automated computer vision checks and a clear report.
                             </p>
                             <p className="text-white/70 text-[14px] leading-relaxed">
                                 Don&apos;t let manipulated documents or synthetic identity fraud compromise your underwriting. Protect your business with real-time AI document forensics.
@@ -720,7 +720,7 @@ function WhyAPISection() {
                                     "Font Baseline Forensic: Sub-pixel alignment check vs human eyeball only",
                                     "EXIF & Software Metadata: Full camera & software audit vs requires expert tools",
                                     "Bulk Processing Capacity: Up to 50,000 / min vs slow & high cost",
-                                    "Data Security & Privacy: ISO 27001 certified & bank-grade 256-bit encryption",
+                                    "Data Security & Privacy: encrypted in transit with role-based access",
                                     "Tampered Region Bounding Boxes: Instant visual coordinate mapping",
                                 ].map((item) => (
                                     <div key={item} className="flex items-center gap-2.5 text-white/90 text-[13.5px] sm:text-[14.5px]">
@@ -835,7 +835,7 @@ function KeyBenefitsSection() {
         },
         {
             title: "Enterprise Scale & Security",
-            desc: "Process up to 50,000 documents per minute with 99.99% uptime SLA and bank-grade ISO 27001 data security.",
+            desc: "Process up to 50,000 documents per minute with encrypted connections and role-based access.",
             icon: Database,
         },
     ];
@@ -1176,7 +1176,7 @@ function CTASection() {
                         </div>
 
                         <p className="text-white/60 text-xs text-center mt-4">
-                            Multi-layer pixel &amp; font forensics â€¢ EXIF software audit â€¢ Sub-300ms SLA
+                            Multi-layer pixel &amp; font forensics â€¢ EXIF software audit â€¢ Fast responses
                         </p>
                     </div>
                 </div>

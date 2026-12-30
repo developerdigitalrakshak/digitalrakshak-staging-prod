@@ -55,7 +55,7 @@ export default function HomePage() {
             avatar: "AM",
             avatarColor: "from-emerald-500 to-teal-600",
             accentColor: "emerald",
-            review: "The geo-fencing and identity eKYC modules are best-in-class. DigitalRakshak's team was incredibly responsive and helped us stay 100% GDPR and DPDP compliant during a critical audit cycle.",
+            review: "The geo-fencing and identity eKYC modules are best-in-class. DigitalRakshak's team was incredibly responsive and helped us stay organised during a critical audit cycle.",
             rating: 5,
             metric: "100% audit compliance",
         },
@@ -245,7 +245,7 @@ export default function HomePage() {
         {
             icon: Shield,
             title: "Compliance and Data Security",
-            description: "ISO certified paperless platform for end-to-end security with enterprise-grade protection",
+            description: "Paperless platform with encrypted connections and role-based access",
             color: "from-green-500 to-emerald-500",
         },
         {
@@ -264,7 +264,7 @@ export default function HomePage() {
         {
             icon: Award,
             title: "Precision and Accuracy",
-            description: "Trusted by 3000+ organizations across 25+ industries. ISO compliant audit-ready reports",
+            description: "Clear reports for organizations across many industries",
             color: "from-pink-500 to-purple-500",
         },
     ]
@@ -1340,7 +1340,7 @@ export default function HomePage() {
                     <div className="text-center mb-12 sm:mb-16">
                         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-4 sm:mb-6 bg-white/[0.06] border border-white/15 backdrop-blur-md">
                             <Star className="h-4 w-4 text-amber-400 fill-current" />
-                            <span className="text-white/80 text-sm font-medium">Trusted by Industry Leaders</span>
+                            <span className="text-white/80 text-sm font-medium">Built for Growing Teams</span>
                         </div>
                         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-3 sm:mb-4 tracking-tight">
                             Customers{" "}
@@ -1512,10 +1512,10 @@ export default function HomePage() {
                     <div className="bg-[#070d1e]/90 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/15">
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-8 items-center">
                             {[
-                                { name: "NIST Framework", logo: "https://cdn.hyperverge.co/wp-content/uploads/2024/05/nsit-1.5.png.webp?height=80&width=80&text=NIST", invert: true },
-                                { name: "SOC 2 Type II", logo: "https://cdn.hyperverge.co/wp-content/uploads/2024/05/aicpa.webp?height=80&width=80&text=SOC2", invert: false },
-                                { name: "ISO 27001", logo: "https://cdn.hyperverge.co/wp-content/uploads/2024/02/iso.webp?height=80&width=80&text=ISO", invert: false },
-                                { name: "GDPR Compliant", logo: "https://cdn.hyperverge.co/wp-content/uploads/2024/02/gdpr.webp?height=80&width=80&text=GDPR", invert: false },
+                                { name: "Recorded Activity", logo: "/placeholder-logo.svg", invert: true },
+                                { name: "Role-Based Access", logo: "/placeholder-logo.svg", invert: true },
+                                { name: "Encrypted in Transit", logo: "/placeholder-logo.svg", invert: true },
+                                { name: "Consent-Based Checks", logo: "/placeholder-logo.svg", invert: true },
                             ].map((cert, index) => (
                                 <div key={index} className="text-center group bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-blue-400/30 rounded-2xl p-4 sm:p-5 transition-all">
                                     <div className="mb-3">

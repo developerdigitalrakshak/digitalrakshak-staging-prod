@@ -77,14 +77,14 @@ export default function WhyApiVerification() {
           {/* Right Column: 2x2 Analytics Metrics Grid matching Figma */}
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
             
-            {/* Metric 1: Uptime with Sparkline */}
+            {/* Metric 1: Secure connection */}
             <div className="bg-gradient-to-b from-[#0b1222]/95 to-[#070b14]/95 border border-white/10 rounded-2xl p-6 shadow-xl relative overflow-hidden group hover:border-purple-500/40 transition-all">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-semibold text-gray-400">AVAILABILITY</span>
-                <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-500/30">99.99%</span>
+                <span className="text-xs font-semibold text-gray-400">CONNECTION</span>
+                <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-500/30">TLS</span>
               </div>
-              <div className="text-3xl font-extrabold text-white font-mono mb-1">99.99%</div>
-              <div className="text-xs text-gray-400 mb-4">Guaranteed Enterprise SLA Uptime</div>
+              <div className="text-3xl font-extrabold text-white font-mono mb-1">HTTPS</div>
+              <div className="text-xs text-gray-400 mb-4">Encrypted in Transit</div>
 
               {/* Sparkline line graph */}
               <div className="h-14 w-full flex items-end gap-1.5 pt-2">
@@ -98,14 +98,14 @@ export default function WhyApiVerification() {
               </div>
             </div>
 
-            {/* Metric 2: Average Latency with Trend */}
+            {/* Metric 2: Response speed */}
             <div className="bg-gradient-to-b from-[#0b1222]/95 to-[#070b14]/95 border border-white/10 rounded-2xl p-6 shadow-xl relative overflow-hidden group hover:border-cyan-500/40 transition-all">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-semibold text-gray-400">SPEED (P95)</span>
-                <span className="text-xs font-mono font-bold text-cyan-400 bg-cyan-950 px-2 py-0.5 rounded border border-cyan-500/30">&lt;120ms</span>
+                <span className="text-xs font-semibold text-gray-400">SPEED</span>
+                <span className="text-xs font-mono font-bold text-cyan-400 bg-cyan-950 px-2 py-0.5 rounded border border-cyan-500/30">API</span>
               </div>
-              <div className="text-3xl font-extrabold text-white font-mono mb-1">118 ms</div>
-              <div className="text-xs text-gray-400 mb-4">Average API Latency Roundtrip</div>
+              <div className="text-3xl font-extrabold text-white font-mono mb-1">Fast</div>
+              <div className="text-xs text-gray-400 mb-4">Automated API Lookups</div>
 
               {/* Speed Bars */}
               <div className="h-14 w-full flex items-end gap-1.5 pt-2">
@@ -122,8 +122,8 @@ export default function WhyApiVerification() {
             {/* Metric 3: Circular Progress Accuracy */}
             <div className="bg-gradient-to-b from-[#0b1222]/95 to-[#070b14]/95 border border-white/10 rounded-2xl p-6 shadow-xl flex items-center justify-between group hover:border-purple-500/40 transition-all">
               <div>
-                <div className="text-xs font-semibold text-gray-400 mb-1">DATA ACCURACY</div>
-                <div className="text-2xl font-extrabold text-white font-mono">99.8%</div>
+                <div className="text-xs font-semibold text-gray-400 mb-1">DATA SOURCE</div>
+                <div className="text-2xl font-extrabold text-white font-mono">GSTN</div>
                 <div className="text-[11px] text-gray-400 mt-1">Direct GSTN GSP Verification</div>
               </div>
               <div className="relative w-16 h-16 flex items-center justify-center shrink-0">
@@ -137,7 +137,7 @@ export default function WhyApiVerification() {
                   />
                   <path
                     className="text-purple-500"
-                    strokeDasharray="99.8, 100"
+                    strokeDasharray="100, 100"
                     strokeWidth="3.5"
                     strokeLinecap="round"
                     stroke="currentColor"
@@ -145,7 +145,7 @@ export default function WhyApiVerification() {
                     d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                   />
                 </svg>
-                <span className="absolute text-[11px] font-bold font-mono text-purple-300">99.8%</span>
+                <span className="absolute text-[11px] font-bold font-mono text-purple-300">GST</span>
               </div>
             </div>
 

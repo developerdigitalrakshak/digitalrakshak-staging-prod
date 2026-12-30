@@ -23,7 +23,7 @@ export default function Page() {
                 },
             ]}
             reasons={[
-                "Bank-grade security and privacy with strong certifications.",
+                "Encrypted connections and role-based access to customer data.",
                 "Proven scalability for millions of checks per month.",
                 "Configurable flows to fit retail, corporate, and BNPL journeys.",
             ]}

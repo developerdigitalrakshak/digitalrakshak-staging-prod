@@ -75,7 +75,7 @@ export default function FASTagVerificationPage() {
             {[
               { label: "Latency", value: "< 300ms", desc: "Sub-second response" },
               { label: "Data Source", value: "100% NPCI Sync", desc: "Direct NETC gateway query" },
-              { label: "Uptime SLA", value: "99.99%", desc: "Bank-grade infrastructure" },
+              { label: "Connection", value: "HTTPS", desc: "Encrypted in transit" },
               { label: "Coverage", value: "All Banks", desc: "HDFC, ICICI, SBI, Paytm & 30+ Banks" },
             ].map((metric, i) => (
               <div key={i} className="p-4 rounded-2xl bg-background/60 backdrop-blur-md border border-border/50 shadow-sm">
@@ -405,8 +405,8 @@ export default function FASTagVerificationPage() {
                   { feature: "Live NPCI NETC Sync", us: "Direct Real-time Sync", manual: "Manual Captcha", scraper: "Cached / Fragile" },
                   { feature: "Full Data Output", us: "Tag ID, Bank & Blacklist", manual: "Limited View", scraper: "Unreliable" },
                   { feature: "Bulk Processing", us: "Up to 50,000 / min", manual: "One by One", scraper: "Blocked Easily" },
-                  { feature: "Enterprise SLA Uptime", us: "99.99% Guaranteed", manual: "N/A", scraper: "Frequent Downtime" },
-                  { feature: "Data Encryption & Security", us: "ISO 27001 / AES-256", manual: "No Audit Trail", scraper: "Unsecured" },
+                  { feature: "API Availability", us: "On-Demand API Access", manual: "N/A", scraper: "Frequent Downtime" },
+                  { feature: "Data Encryption & Security", us: "Encrypted in Transit", manual: "No Audit Trail", scraper: "Unsecured" },
                 ].map((row, i) => (
                   <tr key={i} className="hover:bg-muted/30 transition-colors">
                     <td className="p-4 font-semibold text-foreground">{row.feature}</td>
@@ -448,8 +448,8 @@ export default function FASTagVerificationPage() {
                 a: "By cross-checking the Vehicle Registration Number (VRN) against the registered Tag ID, our API exposes vehicle swapping or fake FASTag tag usage instantly."
               },
               {
-                q: "What is the response latency and SLA?",
-                a: "DigitalRakshak guarantees sub-300ms API response latency with 99.99% uptime SLA backed by enterprise redundant infrastructure."
+                q: "What is the response time and service level?",
+                a: "DigitalRakshak is built for fast, automated checks. Response time depends on the data source, so ask our team about current performance and service levels for your volume."
               },
               {
                 q: "What parameters are returned in the FASTag API output?",
