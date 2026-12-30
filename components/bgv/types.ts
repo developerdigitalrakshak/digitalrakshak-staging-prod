@@ -98,7 +98,6 @@ export interface BgvContactCtaProps {
   emailPlaceholder?: string;
   companyPlaceholder?: string;
   buttonText?: string;
-  onSubmit?: (data: { email: string; company: string }) => void;
 }
 
 export interface FooterLinkItem {

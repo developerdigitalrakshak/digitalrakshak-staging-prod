@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { InquiryStatus } from "@/components/inquiry-status";
+import { useInquiryForm } from "@/hooks/use-inquiry-form";
 import { BgvContactCtaProps } from "./types";
 
 export default function BgvContactCta({
@@ -11,18 +13,17 @@ export default function BgvContactCta({
   emailPlaceholder = "Enter your work email",
   companyPlaceholder = "Enter your company name",
   buttonText = "Get Started",
-  onSubmit,
 }: BgvContactCtaProps) {
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const { sending, error, send } = useInquiryForm();
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (onSubmit) {
-      onSubmit({ email, company });
-    }
-    setSubmitted(true);
+    if (await send({ name, email, phone, company, subject: "Background verification inquiry" })) setSubmitted(true);
   };
 
   return (
@@ -60,11 +61,36 @@ export default function BgvContactCta({
               ) : (
                 <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-full sm:max-w-[420px]">
                   <input
+                    type="text"
+                    autoComplete="name"
+                    maxLength={255}
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Enter your name"
+                    aria-label="Enter your name"
+                    className="w-full px-5 py-4 rounded-[18px] bg-[#f6f6f6] text-[#2d2e2e] text-[17px] font-medium placeholder-[#7a7979] focus:outline-none focus:ring-2 focus:ring-[#0084ff]/50 border border-transparent transition-all"
+                  />
+
+                  <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={emailPlaceholder}
+                    aria-label={emailPlaceholder}
+                    className="w-full px-5 py-4 rounded-[18px] bg-[#f6f6f6] text-[#2d2e2e] text-[17px] font-medium placeholder-[#7a7979] focus:outline-none focus:ring-2 focus:ring-[#0084ff]/50 border border-transparent transition-all"
+                  />
+
+                  <input
+                    type="tel"
+                    autoComplete="tel"
+                    maxLength={50}
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="Enter your phone number"
+                    aria-label="Enter your phone number"
                     className="w-full px-5 py-4 rounded-[18px] bg-[#f6f6f6] text-[#2d2e2e] text-[17px] font-medium placeholder-[#7a7979] focus:outline-none focus:ring-2 focus:ring-[#0084ff]/50 border border-transparent transition-all"
                   />
 
@@ -74,12 +100,16 @@ export default function BgvContactCta({
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder={companyPlaceholder}
+                    aria-label={companyPlaceholder}
                     className="w-full px-5 py-4 rounded-[18px] bg-[#f6f6f6] text-[#2d2e2e] text-[17px] font-medium placeholder-[#7a7979] focus:outline-none focus:ring-2 focus:ring-[#0084ff]/50 border border-transparent transition-all"
                   />
 
+                  <InquiryStatus sending={sending} error={error} />
+
                   <button
                     type="submit"
-                    className="w-full mt-2 py-4 rounded-[18px] bg-[#b0daff] text-[#1e1e1e] font-medium text-[18px] transition-all hover:brightness-105 hover:scale-[1.01] active:scale-[0.99] shadow-[inset_5px_-2px_8.7px_0px_rgba(0,132,255,0.42),2px_2px_5.7px_rgba(0,0,0,0.25)]"
+                    disabled={sending}
+                    className="disabled:opacity-60 w-full mt-2 py-4 rounded-[18px] bg-[#b0daff] text-[#1e1e1e] font-medium text-[18px] transition-all hover:brightness-105 hover:scale-[1.01] active:scale-[0.99] shadow-[inset_5px_-2px_8.7px_0px_rgba(0,132,255,0.42),2px_2px_5.7px_rgba(0,0,0,0.25)]"
                   >
                     {buttonText}
                   </button>

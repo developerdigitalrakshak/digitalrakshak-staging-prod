@@ -8,6 +8,7 @@ export const API_ENDPOINTS = {
   COUNTRIES: "/api/v1/front/countries",
   INQUIRY_OPTIONS: "/api/v1/front/inquiry-options",
   INQUIRIES: "/api/v1/front/inquiries",
+  NEWSLETTER: "/api/v1/front/newsletter",
 } as const
 
 /**

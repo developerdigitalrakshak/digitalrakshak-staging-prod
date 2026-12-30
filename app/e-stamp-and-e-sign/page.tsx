@@ -1,4 +1,6 @@
 'use client'
+import { ContactPersonFields, InquiryStatus } from '@/components/inquiry-status'
+import { useInquiryForm } from '@/hooks/use-inquiry-form'
 import { openGlobalRegisterModal } from "@/components/register-modal-provider"
 
 import React, { useState } from 'react'
@@ -61,6 +63,9 @@ export default function EStampAndESignPage() {
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const [email, setEmail] = useState('')
   const [company, setCompany] = useState('')
+  const [name, setName] = useState('')
+  const [phone, setPhone] = useState('')
+  const { sending, error, send } = useInquiryForm()
   const [submitted, setSubmitted] = useState(false)
 
   const isAllSelected = selectedServices.length === ctaOptions.length
@@ -81,13 +86,17 @@ export default function EStampAndESignPage() {
     }
   }
 
-  const handleCtaSubmit = (e: React.FormEvent) => {
+  const handleCtaSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!email) {
-      alert('Please enter your work email.')
-      return
-    }
-    setSubmitted(true)
+    const sent = await send({
+      name,
+      email,
+      phone,
+      company,
+      subject: 'E-Stamp and E-Sign inquiry',
+      interests: selectedServices,
+    })
+    if (sent) setSubmitted(true)
   }
 
   const documentTypes = [
@@ -902,6 +911,8 @@ export default function EStampAndESignPage() {
                       )}
                     </div>
 
+                    <ContactPersonFields name={name} phone={phone} onNameChange={setName} onPhoneChange={setPhone} />
+
                     {/* Email Input */}
                     <div>
                       <label className="block text-white/90 text-[13.5px] font-medium mb-1.5">
@@ -931,11 +942,14 @@ export default function EStampAndESignPage() {
                       />
                     </div>
 
+                    <InquiryStatus sending={sending} error={error} className="text-red-300" />
+
                     {/* Action Buttons */}
                     <div className="pt-2 flex flex-col sm:flex-row gap-3">
                       <button
                         type="submit"
-                        className="flex-1 bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14.5px] py-3.5 px-6 rounded-[16px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center justify-center gap-2 group"
+                        disabled={sending}
+                        className="disabled:opacity-60 flex-1 bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14.5px] py-3.5 px-6 rounded-[16px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center justify-center gap-2 group"
                       >
                         <span>Contact US Now</span>
                         <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

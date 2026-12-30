@@ -1,9 +1,32 @@
+"use client"
+
+import { useState } from "react"
+import { InquiryStatus } from "@/components/inquiry-status"
+import { useInquiryForm } from "@/hooks/use-inquiry-form"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { ArrowRight, Sparkles } from "lucide-react"
 
 export default function ContactUsSection() {
+  const [submitted, setSubmitted] = useState(false)
+  const { sending, error, send } = useInquiryForm()
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const form = new FormData(e.currentTarget)
+    const value = (field: string) => String(form.get(field) ?? "")
+    const sent = await send({
+      name: value("name"),
+      email: value("email"),
+      phone: value("phone"),
+      company: value("company"),
+      subject: "AI services project",
+      message: value("message"),
+    })
+    if (sent) setSubmitted(true)
+  }
+
   return (
     <section className="py-24 relative overflow-hidden bg-gray-900">
       {/* Dynamic Background Blurs */}
@@ -29,12 +52,20 @@ export default function ContactUsSection() {
               </p>
             </div>
 
-            <form className="space-y-8 max-w-3xl mx-auto relative z-10">
+            {submitted ? (
+              <p role="status" className="text-center text-lg font-semibold text-gray-900 relative z-10">
+                Thank you. We have received your project details and will get back to you shortly.
+              </p>
+            ) : (
+            <form onSubmit={handleSubmit} className="space-y-8 max-w-3xl mx-auto relative z-10">
               <div className="grid md:grid-cols-2 gap-8">
                 <div className="space-y-3">
                   <label htmlFor="name" className="text-sm font-bold text-gray-700 ml-1">Full Name</label>
                   <Input 
                     id="name" 
+                    name="name" 
+                    maxLength={255}
+                    required
                     placeholder="John Doe" 
                     className="bg-gray-50/50 border-gray-200 h-14 rounded-2xl px-6 text-base focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 transition-all shadow-sm" 
                   />
@@ -43,6 +74,9 @@ export default function ContactUsSection() {
                   <label htmlFor="email" className="text-sm font-bold text-gray-700 ml-1">Work Email</label>
                   <Input 
                     id="email" 
+                    name="email" 
+                    maxLength={255}
+                    required
                     type="email" 
                     placeholder="john@company.com" 
                     className="bg-gray-50/50 border-gray-200 h-14 rounded-2xl px-6 text-base focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 transition-all shadow-sm" 
@@ -50,27 +84,48 @@ export default function ContactUsSection() {
                 </div>
               </div>
 
-              <div className="space-y-3">
-                <label htmlFor="company" className="text-sm font-bold text-gray-700 ml-1">Company Name</label>
-                <Input 
-                  id="company" 
-                  placeholder="Your Company" 
-                  className="bg-gray-50/50 border-gray-200 h-14 rounded-2xl px-6 text-base focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 transition-all shadow-sm" 
-                />
+              <div className="grid md:grid-cols-2 gap-8">
+                <div className="space-y-3">
+                  <label htmlFor="phone" className="text-sm font-bold text-gray-700 ml-1">Phone Number</label>
+                  <Input 
+                    id="phone" 
+                    name="phone" 
+                    type="tel"
+                    maxLength={50}
+                    required
+                    placeholder="+91 mobile number" 
+                    className="bg-gray-50/50 border-gray-200 h-14 rounded-2xl px-6 text-base focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 transition-all shadow-sm" 
+                  />
+                </div>
+                <div className="space-y-3">
+                  <label htmlFor="company" className="text-sm font-bold text-gray-700 ml-1">Company Name</label>
+                  <Input 
+                    id="company" 
+                    name="company" 
+                    maxLength={255}
+                    placeholder="Your Company" 
+                    className="bg-gray-50/50 border-gray-200 h-14 rounded-2xl px-6 text-base focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 transition-all shadow-sm" 
+                  />
+                </div>
               </div>
 
               <div className="space-y-3">
                 <label htmlFor="message" className="text-sm font-bold text-gray-700 ml-1">Project Details</label>
                 <Textarea 
                   id="message" 
+                  name="message" 
+                  maxLength={4000}
                   placeholder="Tell us about your AI project requirements..." 
                   className="bg-gray-50/50 border-gray-200 min-h-[160px] rounded-2xl p-6 text-base focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 transition-all shadow-sm resize-y" 
                 />
               </div>
 
+              <InquiryStatus sending={sending} error={error} className="text-center text-red-600" />
+
               <div className="pt-6 flex justify-center">
                 <Button 
-                  type="button" 
+                  type="submit"
+                  disabled={sending}
                   className="group relative overflow-hidden bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white text-lg font-bold py-7 px-12 h-auto rounded-2xl shadow-xl shadow-blue-500/25 transition-all duration-300 hover:shadow-blue-500/40 hover:-translate-y-1"
                 >
                   <span className="relative z-10 flex items-center">
@@ -82,6 +137,7 @@ export default function ContactUsSection() {
                 </Button>
               </div>
             </form>
+            )}
           </div>
         </div>
       </div>

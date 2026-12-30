@@ -1,4 +1,10 @@
+"use client"
+
+import { InquiryStatus } from "@/components/inquiry-status"
+import { useNewsletterForm } from "@/hooks/use-inquiry-form"
+
 export default function CTASection() {
+  const { email, setEmail, subscribed, sending, error, subscribe } = useNewsletterForm()
   return (
     <section className="py-20 lg:py-28 bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 relative overflow-hidden">
       <div className="absolute inset-0 bg-dot opacity-20" />
@@ -14,20 +20,30 @@ export default function CTASection() {
         </p>
 
         {/* Input Email Form */}
-        <form className="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+        {subscribed ? (
+          <p role="status" className="text-white font-semibold">Thank you. Your email address is saved for our newsletter.</p>
+        ) : (
+        <form onSubmit={subscribe} className="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
           <input
             type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            maxLength={190}
+            aria-label="Work email"
             placeholder="Enter your work email"
             required
             className="flex-grow bg-white text-gray-900 placeholder-gray-400 px-5 py-4 rounded-xl border border-transparent focus:outline-none focus:ring-2 focus:ring-white text-base shadow-inner"
           />
           <button
             type="submit"
-            className="bg-slate-900 hover:bg-slate-800 text-white font-bold px-8 py-4 rounded-xl transition-all shadow-md active:scale-95 whitespace-nowrap"
+            disabled={sending}
+            className="disabled:opacity-60 bg-slate-900 hover:bg-slate-800 text-white font-bold px-8 py-4 rounded-xl transition-all shadow-md active:scale-95 whitespace-nowrap"
           >
             Subscribe
           </button>
         </form>
+        )}
+        <div className="mt-4 text-blue-100"><InquiryStatus sending={sending} error={error} className="text-white" /></div>
 
         {/* Trust indicators */}
         <div className="flex flex-wrap justify-center gap-8 mt-12 pt-12 border-t border-white/10">

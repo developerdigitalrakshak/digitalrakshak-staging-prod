@@ -1,5 +1,7 @@
 "use client"
 
+import { InquiryStatus } from "@/components/inquiry-status"
+import { useInquiryForm } from "@/hooks/use-inquiry-form"
 import type React from "react"
 
 import { Mail, MapPin, Phone } from "lucide-react"
@@ -13,27 +15,54 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea"
 import { useToast } from "@/hooks/use-toast"
 
+const SERVICES: Record<string, string> = {
+    vapt: "VAPT Services",
+    "web-app-security": "Web Application Security",
+    "mobile-app-security": "Mobile App Security Testing",
+    "network-penetration": "Network Penetration Testing",
+    gdpr: "GDPR Compliance",
+    iso: "ISO Certifications",
+    "cybersecurity-consulting": "Cybersecurity Consulting",
+}
+
+const BUDGETS: Record<string, string> = {
+    "under-5k": "Under $5,000",
+    "5k-15k": "$5,000 - $15,000",
+    "15k-50k": "$15,000 - $50,000",
+    "over-50k": "Over $50,000",
+    discuss: "Prefer to discuss",
+}
+
 export default function ContactPage() {
-    const [isSubmitting, setIsSubmitting] = useState(false)
+    // A new key gives the visitor an empty form after a message was sent.
+    const [formKey, setFormKey] = useState(0)
+    const { sending: isSubmitting, error, send } = useInquiryForm()
     const { toast } = useToast()
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault()
-        setIsSubmitting(true)
+        const form = new FormData(e.currentTarget)
+        const value = (field: string) => String(form.get(field) ?? "").trim()
 
-        // Simulate form submission
-        await new Promise((resolve) => setTimeout(resolve, 2000))
+        const sent = await send({
+            name: `${value("firstName")} ${value("lastName")}`,
+            email: value("email"),
+            phone: value("phone"),
+            company: value("company"),
+            subject: "Contact form",
+            interests: [SERVICES[value("service")] ?? ""],
+            details: { "Estimated budget": BUDGETS[value("budget")] },
+            message: value("message"),
+            type: "general",
+            consent: { terms: form.has("consent") },
+        })
+        if (!sent) return
 
         toast({
             title: "Message sent successfully!",
             description: "We'll get back to you within 24 hours.",
         })
-
-        setIsSubmitting(false)
-
-        // Reset form
-        const form = e.target as HTMLFormElement
-        form.reset()
+        setFormKey((key) => key + 1)
     }
 
     return (
@@ -63,7 +92,7 @@ export default function ContactPage() {
                                     <CardDescription>Fill out the form below and we'll get back to you within 24 hours.</CardDescription>
                                 </CardHeader>
                                 <CardContent>
-                                    <form onSubmit={handleSubmit} className="space-y-6">
+                                    <form key={formKey} onSubmit={handleSubmit} className="space-y-6">
                                         <div className="grid md:grid-cols-2 gap-4">
                                             <div className="space-y-2">
                                                 <Label htmlFor="firstName">First Name *</Label>
@@ -81,8 +110,8 @@ export default function ContactPage() {
                                                 <Input id="email" name="email" type="email" required />
                                             </div>
                                             <div className="space-y-2">
-                                                <Label htmlFor="phone">Phone Number</Label>
-                                                <Input id="phone" name="phone" type="tel" />
+                                                <Label htmlFor="phone">Phone Number *</Label>
+                                                <Input id="phone" name="phone" type="tel" maxLength={50} required />
                                             </div>
                                         </div>
 
@@ -98,13 +127,9 @@ export default function ContactPage() {
                                                     <SelectValue placeholder="Select a service" />
                                                 </SelectTrigger>
                                                 <SelectContent>
-                                                    <SelectItem value="vapt">VAPT Services</SelectItem>
-                                                    <SelectItem value="web-app-security">Web Application Security</SelectItem>
-                                                    <SelectItem value="mobile-app-security">Mobile App Security Testing</SelectItem>
-                                                    <SelectItem value="network-penetration">Network Penetration Testing</SelectItem>
-                                                    <SelectItem value="gdpr">GDPR Compliance</SelectItem>
-                                                    <SelectItem value="iso">ISO Certifications</SelectItem>
-                                                    <SelectItem value="cybersecurity-consulting">Cybersecurity Consulting</SelectItem>
+                                                    {Object.entries(SERVICES).map(([value, label]) => (
+                                                        <SelectItem key={value} value={value}>{label}</SelectItem>
+                                                    ))}
                                                 </SelectContent>
                                             </Select>
                                         </div>
@@ -116,11 +141,9 @@ export default function ContactPage() {
                                                     <SelectValue placeholder="Select budget range" />
                                                 </SelectTrigger>
                                                 <SelectContent>
-                                                    <SelectItem value="under-5k">Under $5,000</SelectItem>
-                                                    <SelectItem value="5k-15k">$5,000 - $15,000</SelectItem>
-                                                    <SelectItem value="15k-50k">$15,000 - $50,000</SelectItem>
-                                                    <SelectItem value="over-50k">Over $50,000</SelectItem>
-                                                    <SelectItem value="discuss">Prefer to discuss</SelectItem>
+                                                    {Object.entries(BUDGETS).map(([value, label]) => (
+                                                        <SelectItem key={value} value={value}>{label}</SelectItem>
+                                                    ))}
                                                 </SelectContent>
                                             </Select>
                                         </div>
@@ -129,6 +152,7 @@ export default function ContactPage() {
                                             <Label htmlFor="message">Message *</Label>
                                             <Textarea
                                                 id="message"
+                                                maxLength={4000}
                                                 name="message"
                                                 placeholder="Please describe your legal needs and any specific requirements..."
                                                 className="min-h-[120px]"
@@ -144,6 +168,8 @@ export default function ContactPage() {
                                                     this form, I agree to the privacy policy. *
                                                 </Label>
                                             </div>
+
+                                            <InquiryStatus sending={isSubmitting} error={error} />
 
                                             <Button
                                                 type="submit"
@@ -237,7 +263,7 @@ export default function ContactPage() {
                                         Schedule a free 30-minute consultation to discuss your legal needs.
                                     </p>
                                     <Button className="w-full bg-orange-500 hover:bg-orange-700 text-white" asChild>
-                                        <a href="tel:+15551234567">Call Now</a>
+                                        <a href="tel:+918866611427">Call Now</a>
                                     </Button>
                                 </CardContent>
                             </Card>

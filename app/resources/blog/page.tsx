@@ -1,5 +1,7 @@
 "use client";
 
+import { InquiryStatus } from "@/components/inquiry-status";
+import { useNewsletterForm } from "@/hooks/use-inquiry-form";
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -37,8 +39,7 @@ interface BlogCategory {
 
 export default function BlogPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
-  const [emailInput, setEmailInput] = useState<string>("");
-  const [isSubscribed, setIsSubscribed] = useState<boolean>(false);
+  const { email: emailInput, setEmail: setEmailInput, subscribed: isSubscribed, sending, error, subscribe: handleSubscribe } = useNewsletterForm();
 
   const blogCategories: BlogCategory[] = [
     {
@@ -105,13 +106,6 @@ export default function BlogPage() {
       ? blogCategories
       : blogCategories.filter((item) => item.category === selectedCategory);
 
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (emailInput.trim()) {
-      setIsSubscribed(true);
-      setEmailInput("");
-    }
-  };
 
   return (
     <div className="relative min-h-screen bg-[#02050f] text-white pt-24 sm:pt-28 pb-16 overflow-hidden">
@@ -439,13 +433,15 @@ export default function BlogPage() {
             {isSubscribed ? (
               <div className="max-w-md mx-auto p-4 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center gap-2 font-semibold text-sm">
                 <Check className="w-5 h-5 text-emerald-400" />
-                <span>Thank you for subscribing! Check your inbox for our latest blueprint.</span>
+                <span>Thank you. Your email address is saved for our newsletter.</span>
               </div>
             ) : (
               <form onSubmit={handleSubscribe} className="max-w-md mx-auto flex flex-col sm:flex-row gap-3 pt-2">
                 <input
                   type="email"
                   value={emailInput}
+                  maxLength={190}
+                  aria-label="Work email"
                   onChange={(e) => setEmailInput(e.target.value)}
                   placeholder="Enter your work email"
                   required
@@ -453,12 +449,15 @@ export default function BlogPage() {
                 />
                 <button
                   type="submit"
-                  className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-bold px-8 py-3.5 rounded-[16px] transition-all shadow-md active:scale-95 whitespace-nowrap text-sm"
+                  disabled={sending}
+                  className="disabled:opacity-60 bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-bold px-8 py-3.5 rounded-[16px] transition-all shadow-md active:scale-95 whitespace-nowrap text-sm"
                 >
                   Subscribe
                 </button>
               </form>
             )}
+
+            <InquiryStatus sending={sending} error={error} className="text-red-300" />
 
             {/* Trust Indicators */}
             <div className="flex flex-wrap justify-center gap-6 sm:gap-8 pt-8 border-t border-white/10 text-xs text-white/70">

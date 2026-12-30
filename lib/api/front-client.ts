@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import { Country, InquiryOption, InquiryPayload, ApiResponse, InquiryData } from "@/lib/types/front-api"
+import { Country, InquiryOption, ApiResponse } from "@/lib/types/front-api"
 import {
   FALLBACK_COUNTRIES,
   FALLBACK_INQUIRY_OPTIONS,
@@ -124,72 +124,4 @@ export function useFrontApiData(platform: "com" | "io" = "com", inquiryType?: st
   }
 }
 
-/**
- * Submit an inquiry through /api/inquiries, which forwards it to the front API.
- */
-export async function submitInquiry(payload: InquiryPayload): Promise<{
-  success: boolean
-  status: number
-  data?: InquiryData
-  message: string
-  errors?: Record<string, string[]>
-}> {
-  const url = "/api/inquiries"
-
-  try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload),
-    })
-
-    let result: any
-    try {
-      result = await res.json()
-    } catch (parseErr) {
-      result = {
-        status: false,
-        message: `Response parse error: ${res.statusText}`,
-      }
-    }
-
-    if ((res.status === 200 || res.status === 201) && result.status) {
-      return {
-        success: true,
-        status: res.status,
-        data: result.data,
-        message: result.message || "Inquiry submitted successfully.",
-      }
-    }
-
-    if (res.status === 422) {
-      return {
-        success: false,
-        status: 422,
-        message: result.message || "Validation error",
-        errors: result.errors || {},
-      }
-    }
-
-    if (res.status === 401) {
-      return {
-        success: false,
-        status: 401,
-        message: result.message || "We could not send your inquiry right now. Please try again later.",
-      }
-    }
-
-    return {
-      success: false,
-      status: res.status,
-      message: result.message || `Request failed with status ${res.status}`,
-      errors: result.errors,
-    }
-  } catch {
-    return {
-      success: false,
-      status: 500,
-      message: "We could not send your inquiry. Please check your connection and try again.",
-    }
-  }
-}
+export { submitInquiry } from "@/lib/api/submit-form"

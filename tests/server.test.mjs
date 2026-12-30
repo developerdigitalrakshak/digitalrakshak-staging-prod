@@ -60,6 +60,11 @@ before(async () => {
         if (req.url.startsWith("/api/v1/front/countries")) return json(res, 200, { status: true, message: "ok", data: [{ id: 2, name: "India from API" }] })
         if (req.url.startsWith("/api/v1/front/inquiry-options")) return json(res, 200, { status: true, message: "ok", data: [{ id: 9, name: "Option from API" }] })
         const sent = JSON.parse(body)
+        if (req.url === "/api/v1/front/newsletter") {
+            if (sent.email === "missing@example.com") return json(res, 404, { status: false, message: "Route detail" })
+            return json(res, 201, { status: true, message: "Saved", data: null })
+        }
+        if (sent.name === "unstored") return json(res, 200, { status: false, message: "Not stored" })
         if (sent.name === "invalid") return json(res, 422, { status: false, message: "Validation error", errors: { mobile_number: ["Not a valid number"] } })
         if (sent.name === "broken") return json(res, 500, { status: false, message: "SQLSTATE secret detail" })
         json(res, 201, { status: true, message: "Inquiry submitted", data: { id: 77, status: "new" } })
@@ -156,6 +161,27 @@ test("field errors reach the form, internal errors do not", async () => {
     const broken = await inquire({ name: "broken" })
     assert.equal(broken.status, 502)
     assert.doesNotMatch(await broken.text(), /SQLSTATE/)
+})
+
+test("an answer that does not confirm the inquiry was stored counts as not sent", async () => {
+    const answer = await inquire({ name: "unstored" })
+    assert.equal(answer.status, 502)
+    assert.equal((await answer.json()).status, false)
+})
+
+test("newsletter addresses reach the API, and an API without that route is an honest failure", async () => {
+    const subscribe = (email) =>
+        fetch(`${open.url}/api/newsletter`, {
+            method: "POST",
+            headers: { "content-type": "application/json", "x-forwarded-for": `10.0.1.${++visitor}` },
+            body: JSON.stringify({ email, source: "website:/" }),
+        })
+    assert.equal((await subscribe("asha@example.com")).status, 201)
+    assert.equal(received.at(-1).url, "/api/v1/front/newsletter")
+    assert.deepEqual(JSON.parse(received.at(-1).body), { email: "asha@example.com", source: "website:/" })
+    const failed = await subscribe("missing@example.com")
+    assert.equal(failed.status, 502)
+    assert.match((await failed.json()).message, /could not save your email address/)
 })
 
 test("the form refuses other sites, oversized and unreadable messages, and floods", async () => {

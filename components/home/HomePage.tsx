@@ -1,5 +1,7 @@
 'use client';
 
+import { InquiryStatus } from '@/components/inquiry-status';
+import { useInquiryForm } from '@/hooks/use-inquiry-form';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { HomeTrustBadges } from '@/components/trust-badges';
@@ -153,49 +155,26 @@ export default function HomePage() {
   const { openRegisterModal } = useRegisterModal();
   const { toast } = useToast();
   const [activeIndustry, setActiveIndustry] = useState(0);
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
+  const { sending: isSubmitting, error, send } = useInquiryForm();
 
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+    if (!formData.message.trim()) {
       toast({
         title: 'Please fill all fields',
-        description: 'Name, email, and message are required.',
+        description: 'Name, email, phone number and message are required.',
         variant: 'destructive',
       });
       return;
     }
 
-    setIsSubmitting(true);
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
-      if (res.ok) {
-        toast({
-          title: 'Message sent!',
-          description: 'Thank you for reaching out. Our team will contact you shortly.',
-        });
-        setFormData({ name: '', email: '', message: '' });
-      } else {
-        toast({
-          title: 'Message received',
-          description: 'Thank you for reaching out to DigitalRakshak.',
-        });
-        setFormData({ name: '', email: '', message: '' });
-      }
-    } catch {
-      toast({
-        title: 'Message received',
-        description: 'Thank you for reaching out to DigitalRakshak.',
-      });
-      setFormData({ name: '', email: '', message: '' });
-    } finally {
-      setIsSubmitting(false);
-    }
+    if (!(await send({ ...formData, subject: 'Home page message', type: 'general' }))) return;
+    toast({
+      title: 'Message sent!',
+      description: 'Thank you for reaching out. Our team will contact you shortly.',
+    });
+    setFormData({ name: '', email: '', phone: '', message: '' });
   };
 
   return (
@@ -659,28 +638,46 @@ export default function HomePage() {
                 <input
                   type="text"
                   placeholder="Name"
+                  maxLength={255}
+                  autoComplete="name"
                   aria-label="Name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className="h-[72px] sm:h-[88px] lg:h-[105px] w-full rounded-[18px] border border-[#003059] bg-[#f5f5f5] px-6 sm:px-[44px] font-medium text-[17px] sm:text-[18px] leading-[24px] text-[#1e1e1e] placeholder:text-[#7a7979] shadow-[inset_2px_5px_4px_0px_rgba(0,0,0,0.25)] focus:outline-none focus:ring-2 focus:ring-[#007ae6]"
                 />
 
-                <input
-                  type="email"
-                  placeholder="Email"
-                  aria-label="Email"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="h-[72px] sm:h-[88px] lg:h-[105px] w-full rounded-[18px] border border-[#003059] bg-[#f5f5f5] px-6 sm:px-[44px] font-medium text-[17px] sm:text-[18px] leading-[24px] text-[#1e1e1e] placeholder:text-[#7a7979] shadow-[inset_2px_5px_4px_0px_rgba(0,0,0,0.25)] focus:outline-none focus:ring-2 focus:ring-[#007ae6]"
-                />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-[20px]">
+                  <input
+                    type="email"
+                    maxLength={255}
+                    autoComplete="email"
+                    placeholder="Email"
+                    aria-label="Email"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className="h-[72px] sm:h-[88px] lg:h-[105px] w-full min-w-0 rounded-[18px] border border-[#003059] bg-[#f5f5f5] px-6 sm:px-[32px] font-medium text-[17px] sm:text-[18px] leading-[24px] text-[#1e1e1e] placeholder:text-[#7a7979] shadow-[inset_2px_5px_4px_0px_rgba(0,0,0,0.25)] focus:outline-none focus:ring-2 focus:ring-[#007ae6]"
+                  />
+                  <input
+                    type="tel"
+                    maxLength={50}
+                    autoComplete="tel"
+                    placeholder="Phone number"
+                    aria-label="Phone number"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    className="h-[72px] sm:h-[88px] lg:h-[105px] w-full min-w-0 rounded-[18px] border border-[#003059] bg-[#f5f5f5] px-6 sm:px-[32px] font-medium text-[17px] sm:text-[18px] leading-[24px] text-[#1e1e1e] placeholder:text-[#7a7979] shadow-[inset_2px_5px_4px_0px_rgba(0,0,0,0.25)] focus:outline-none focus:ring-2 focus:ring-[#007ae6]"
+                  />
+                </div>
 
                 <textarea
                   placeholder="Message"
+                  maxLength={4000}
                   aria-label="Message"
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   className="h-[160px] sm:h-[190px] lg:h-[227px] w-full resize-none rounded-[18px] border border-[#003059] bg-[#f5f5f5] px-6 py-6 sm:px-[49px] sm:py-[36px] font-medium text-[17px] sm:text-[18px] leading-[24px] text-[#1e1e1e] placeholder:text-[#7a7979] shadow-[inset_2px_5px_4px_0px_rgba(0,0,0,0.25)] focus:outline-none focus:ring-2 focus:ring-[#007ae6]"
                 />
+                <InquiryStatus sending={isSubmitting} error={error} className="text-red-700" />
               </div>
 
               <button
