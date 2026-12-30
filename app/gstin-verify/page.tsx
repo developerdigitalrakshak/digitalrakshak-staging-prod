@@ -137,7 +137,7 @@ export default function GSTINVerifyPage() {
               { label: "Latency", value: "< 300ms", desc: "Sub-second response" },
               { label: "Connection", value: "HTTPS", desc: "Encrypted in transit" },
               { label: "Data Source", value: "Real-time GSTN", desc: "Direct Govt tax portal sync" },
-              { label: "Compliance", value: "100% Audit Ready", desc: "GSTR-1 & 3B verification" },
+              { label: "Compliance", value: "Return Status", desc: "GSTR-1 & 3B filings" },
             ].map((metric, i) => (
               <div key={i} className="p-4 rounded-2xl bg-background/60 backdrop-blur-md border border-border/50 shadow-sm">
                 <div className="text-2xl md:text-3xl font-extrabold text-blue-600">{metric.value}</div>

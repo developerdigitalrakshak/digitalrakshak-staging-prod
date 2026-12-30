@@ -74,7 +74,7 @@ export default function FASTagVerificationPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-6 border-t border-border/40">
             {[
               { label: "Latency", value: "< 300ms", desc: "Sub-second response" },
-              { label: "Data Source", value: "100% NPCI Sync", desc: "Direct NETC gateway query" },
+              { label: "Data Source", value: "NPCI Sync", desc: "Direct NETC gateway query" },
               { label: "Connection", value: "HTTPS", desc: "Encrypted in transit" },
               { label: "Coverage", value: "All Banks", desc: "HDFC, ICICI, SBI, Paytm & 30+ Banks" },
             ].map((metric, i) => (

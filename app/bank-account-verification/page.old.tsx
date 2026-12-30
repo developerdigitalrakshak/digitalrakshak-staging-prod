@@ -141,7 +141,7 @@ export default function BankAccountVerificationPage() {
               { label: "Latency", value: "< 300ms", desc: "Sub-second response" },
               { label: "Bank Network", value: "200+ Banks", desc: "All Indian banks supported" },
               { label: "Connection", value: "HTTPS", desc: "Encrypted in transit" },
-              { label: "Accuracy", value: "100% Penny Drop", desc: "NPCI & Direct IMPS sync" },
+              { label: "Accuracy", value: "Penny Drop", desc: "NPCI & Direct IMPS sync" },
             ].map((metric, i) => (
               <div key={i} className="p-4 rounded-2xl bg-background/60 backdrop-blur-md border border-border/50 shadow-sm">
                 <div className="text-2xl md:text-3xl font-extrabold text-blue-600">{metric.value}</div>
@@ -280,7 +280,7 @@ export default function BankAccountVerificationPage() {
               </div>
               <h3 className="text-2xl font-bold text-foreground mb-3">2. Reverse Penny Drop (UPI/QR)</h3>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                The user pays ₹1 using any UPI App (GPay, PhonePe, Paytm). The incoming transaction payload provides 100% verified bank account details, VPA, and bank account holder name without any manual typing errors.
+                The user pays ₹1 using any UPI App (GPay, PhonePe, Paytm). The incoming transaction payload provides verified bank account details, VPA, and bank account holder name without any manual typing errors.
               </p>
               <ul className="space-y-3 text-sm text-foreground font-medium">
                 <li className="flex items-center gap-2">
@@ -637,7 +637,7 @@ export default function BankAccountVerificationPage() {
               },
               {
                 q: "What is Reverse Penny Drop verification?",
-                a: "Reverse Penny Drop asks the end user to pay ₹1 using any UPI app (GPay, PhonePe, Paytm). The incoming UPI payment payload provides 100% verified bank account details and holder name without manual data entry."
+                a: "Reverse Penny Drop asks the end user to pay ₹1 using any UPI app (GPay, PhonePe, Paytm). The incoming UPI payment payload provides verified bank account details and holder name without manual data entry."
               },
               {
                 q: "Which banks are supported?",

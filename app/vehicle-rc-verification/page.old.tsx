@@ -75,7 +75,7 @@ export default function VehicleRCVerificationPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-6 border-t border-border/40">
             {[
               { label: "Latency", value: "< 300ms", desc: "Sub-second response" },
-              { label: "Data Source", value: "100% Vahan Sync", desc: "Direct RTO database query" },
+              { label: "Data Source", value: "Vahan Sync", desc: "Direct RTO database query" },
               { label: "Connection", value: "HTTPS", desc: "Encrypted in transit" },
               { label: "Coverage", value: "PAN-India", desc: "All 36 States & UTs" },
             ].map((metric, i) => (

@@ -331,7 +331,7 @@ export default function TANVerificationPage() {
                 title: "Corporate Vendor Onboarding & Procurement",
                 desc: "Automate vendor TAN verification during vendor registration to ensure accurate TDS deduction rates, correct invoicing, and seamless Form 16A generation.",
                 icon: Briefcase,
-                metrics: "100% TDS Compliance",
+                metrics: "TDS Check",
                 tag: "Vendor Procurement",
                 points: ["Vendor TAN status verification", "Accurate TDS rate calculation", "Form 16A pre-validation"]
               },
@@ -339,7 +339,7 @@ export default function TANVerificationPage() {
                 title: "Accounting & ERP Software Integrations",
                 desc: "Pre-validate deductor TAN numbers inside ERP and billing software before issuing tax invoices or submitting TDS returns (Form 26Q / 27Q).",
                 icon: FileCheck,
-                metrics: "Zero Invoicing Error",
+                metrics: "Invoice Detail Check",
                 tag: "ERP Integration",
                 points: ["Automated ERP TAN lookup", "Form 26Q return accuracy", "Invalid TAN error reduction"]
               },
@@ -347,7 +347,7 @@ export default function TANVerificationPage() {
                 title: "Financial Due Diligence & M&A Audits",
                 desc: "Verify corporate tax compliance, deductor entity structure, and jurisdictional Assessing Officer (AO) codes during M&A financial audits.",
                 icon: Landmark,
-                metrics: "100% Tax Audit Accuracy",
+                metrics: "Tax Audit Support",
                 tag: "Corporate Due Diligence",
                 points: ["Corporate tax status audit", "AO jurisdiction verification", "Entity legal name match"]
               },

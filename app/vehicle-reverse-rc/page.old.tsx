@@ -332,7 +332,7 @@ export default function VehicleReverseRCPage() {
                 title: "Banks & NBFC Asset Recovery",
                 desc: "Discover hidden vehicle assets owned by loan defaulters using owner name or phone number for loan recovery, hypothecation audit, and repossession action.",
                 icon: Landmark,
-                metrics: "100% Asset Discovery",
+                metrics: "Asset Search",
                 tag: "Asset Repossession",
                 points: ["Defaulter vehicle asset mapping", "Reverse owner lookup", "Hypothecation status check"]
               },

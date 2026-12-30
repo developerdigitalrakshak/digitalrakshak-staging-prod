@@ -24,14 +24,15 @@ const claims = [
     ["bank-grade or military-grade security", /(bank|military)[ -]grade/i],
     ["perfect security", /zero data leak|100% secure|zero false/i],
     ["invented track record figures", /(client|customer) (satisfaction|retention)\b|client success\b|\bsuccess rate\b|our track record|unblemished|\d+\+? years (exp\.?|experience)['"<]/i],
-    ["encryption strength the company has not shown", /(128|256)-bit|bank-level|fully compliant with/i],
+    ["encryption strength the company has not shown", /(128|256)-bit|bank-level|fully compliant/i],
+    ["an absolute result", /(?<![-\d])100% (?!Paperless)([A-Z]?[a-z]+|[A-Z]{2,})(?=[ -][A-Za-z])/],
+    ["a promised outcome", /metrics?: *"(Zero|\d)/],
+    ["a team member who is not confirmed", /Sarah Johnson|Michael Chen|Emily Rodriguez/],
     ["customers that are not confirmed", /trusted by (leading|top|industry|\d)|\d+\+ (clients|customers|organi[sz]ations)/i],
 ]
 
 /** Wording that explains a standard or offers help with it, without saying the company holds it. */
 const explains = {
-    "app/about/page.tsx": [/Specializes in ISO 27001\/27018 implementations/],
-    "app/about/page.old.tsx": [/Specializes in ISO 27001\/27018 implementations/],
     "app/services/page.tsx": [/ISO 27001, ISO 27018, and other information security standards implementation/, /<span>ISO 27001 - Information Security Management<\/span>/, /<span>SOC 2 Type II compliance<\/span>/, /<span>ISO 27018[^<]*<\/span>/, /<span>ISO 9001 - Quality Management Systems<\/span>/],
     "app/services/page.old.tsx": [/ISO 27001, ISO 27018, and other information security standards implementation/, /<span>ISO 27001 - Information Security Management<\/span>/, /<span>SOC 2 Type II compliance<\/span>/, /<span>ISO 27018[^<]*<\/span>/, /<span>ISO 9001 - Quality Management Systems<\/span>/],
     "app/terms-and-conditions/page.tsx": [/any other RBI approved digital mode of payment/],

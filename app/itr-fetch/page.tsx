@@ -124,7 +124,7 @@ function HeroSection() {
                             {/* Tag capabilities */}
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
                                 <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> &lt; 300ms Latency</span>
-                                <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> 100% ITD Portal Sync</span>
+                                <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> ITD Portal Sync</span>
                                 <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> Encrypted in Transit</span>
                                 <span className="flex items-center gap-1.5"><Download className="w-4 h-4 text-[#76bbf8]" /> Form 26AS &amp; AIS Retrieval</span>
                             </div>
@@ -405,7 +405,7 @@ function ConnectAPISection() {
         {
             title: "Wealth Management & Investment Advisory",
             desc: "Retrieve verified investor income brackets and tax computation schedules to offer personalized portfolio management and accredited investor classification.",
-            metrics: "100% Tax Compliant Investor",
+            metrics: "Investor Tax Check",
             tag: "Wealth Management",
             icon: TrendingUp,
             features: ["Accredited investor audit", "Annual income tier extraction", "Capital gains income check"],

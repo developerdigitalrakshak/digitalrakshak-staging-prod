@@ -49,7 +49,7 @@ const faqItems = [
     },
     {
         q: "2. Is OTP authentication required for Udyam verification?",
-        a: "No! Our API performs 100% friction-free verification using only the 19-character Udyam Registration Number (URN), eliminating OTP wait times.",
+        a: "No! Our API performs quick verification using only the 19-character Udyam Registration Number (URN), eliminating OTP wait times.",
     },
     {
         q: "3. What enterprise categories are identified?",
@@ -124,7 +124,7 @@ function HeroSection() {
                             {/* Tag capabilities */}
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
                                 <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> Fast Responses</span>
-                                <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> 100% Govt Udyam Sync</span>
+                                <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> Govt Udyam Sync</span>
                                 <span className="flex items-center gap-1.5"><Key className="w-4 h-4 text-[#76bbf8]" /> Zero OTP API</span>
                                 <span className="flex items-center gap-1.5"><Building2 className="w-4 h-4 text-[#76bbf8]" /> All MSME Categories</span>
                             </div>
@@ -221,7 +221,7 @@ function WhatCanYouDoSection() {
         },
         {
             title: "4. Direct Govt Portal Sync",
-            desc: "Query official Ministry of MSME Udyam registries in real time with 100% data integrity.",
+            desc: "Query official Ministry of MSME Udyam registries in real time.",
             icon: imgSvgRepoIconCarrier,
         },
         {
@@ -364,7 +364,7 @@ function ConnectAPISection() {
         {
             title: "Banks & NBFC Priority Sector Lending (PSL)",
             desc: "Automate MSME classification audit and PSL quota validation for business loan underwriting to qualify for RBI Priority Sector Lending mandates.",
-            metrics: "100% PSL Compliance",
+            metrics: "PSL Lending Check",
             tag: "PSL Credit Underwriting",
             points: ["MSME classification verification", "PSL quota validation", "Zero-OTP instant audit"],
         },
@@ -747,7 +747,7 @@ function WhyAPISection() {
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 {[
                                     "Response Latency: < 300ms sub-second response vs manual search",
-                                    "Govt Udyam Sync: 100% direct central registry synchronization",
+                                    "Govt Udyam Sync: direct central registry synchronization",
                                     "Zero OTP Verification: Friction-free lookup with 19-char URN",
                                     "Tier & Activity Audit: Instant Micro/Small/Medium & Manufacturing/Services check",
                                     "Bulk Processing Capacity: Up to 50,000 queries per minute",
@@ -856,7 +856,7 @@ function KeyBenefitsSection() {
         },
         {
             title: "Direct Govt Portal Sync",
-            desc: "Query official Ministry of MSME registries in real time with 100% data fidelity.",
+            desc: "Query official Ministry of MSME registries in real time.",
             icon: Database,
         },
         {

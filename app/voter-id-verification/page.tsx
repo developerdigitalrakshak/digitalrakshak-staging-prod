@@ -334,7 +334,7 @@ function VerificationCardsSection() {
                                     "Polling station name and location",
                                     "Part number and serial number in electoral roll",
                                     "Photo availability and status check",
-                                    "100% direct ECI server real-time sync",
+                                    "Electoral roll lookup",
                                     "Identity fraud and duplicate voter audit",
                                 ].map((item) => (
                                     <li key={item}>{item}</li>
@@ -516,7 +516,7 @@ function HowItWorksSection() {
                         Our gateway queries official Election Commission of India databases directly in real time.
                     </p>
                     <p className="text-[#1f2937] font-medium">
-                        Ensures 100% authentic elector record cross-verification.
+                        Compares the details with the elector record.
                     </p>
                 </div>
             ),
@@ -810,7 +810,7 @@ function KeyBenefitsSection() {
         },
         {
             title: "Direct ECI Roll Sync",
-            desc: "Query Election Commission of India electoral rolls for 100% authentic data.",
+            desc: "Query Election Commission of India electoral rolls.",
             icon: Database,
         },
         {

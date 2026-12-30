@@ -343,7 +343,7 @@ export default function IFSCCheckPage() {
                 title: "Fintech & Instant Payout Platforms",
                 desc: "Pre-validate vendor and merchant bank IFSC details before triggering automated IMPS or NEFT payouts to eliminate payment bounces and gateway retry costs.",
                 icon: CreditCard,
-                metrics: "Zero Payout Bounces",
+                metrics: "Payout Account Check",
                 tag: "Payout Automation",
                 points: ["Vendor bank account pre-validation", "Instant IMPS readiness check", "Reduced payment retry costs"]
               },
@@ -351,7 +351,7 @@ export default function IFSCCheckPage() {
                 title: "Payroll & HR Management Systems",
                 desc: "Validate employee salary account IFSC codes during onboarding to support smooth monthly salary disbursements without transaction failures.",
                 icon: Users,
-                metrics: "100% On-Time Salary",
+                metrics: "Salary Account Check",
                 tag: "Payroll Intelligence",
                 points: ["Employee bank account onboarding", "MICR & IFSC cross-check", "Disbursement success audit"]
               },

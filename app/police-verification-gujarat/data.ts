@@ -102,7 +102,7 @@ export const serviceData: BgvServicePageData = {
       {
         value: "33",
         title: "Districts in Gujarat",
-        description: "100% state-wide jurisdiction coverage",
+        description: "State-wide jurisdiction coverage",
       },
       {
         value: "Official",

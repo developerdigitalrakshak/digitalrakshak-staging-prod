@@ -73,7 +73,7 @@ export default function MNRLVerificationPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-6 border-t border-border/40">
             {[
               { label: "Latency", value: "< 300ms", desc: "Sub-second response" },
-              { label: "Data Source", value: "100% TRAI Sync", desc: "Official MNRL registry query" },
+              { label: "Data Source", value: "TRAI Sync", desc: "Official MNRL registry query" },
               { label: "Connection", value: "HTTPS", desc: "Encrypted in transit" },
               { label: "Coverage", value: "All Telecoms", desc: "Jio, Airtel, Vi, BSNL" },
             ].map((metric, i) => (

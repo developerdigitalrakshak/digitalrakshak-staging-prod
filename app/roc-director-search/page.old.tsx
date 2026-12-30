@@ -332,7 +332,7 @@ export default function ROCDirectorSearchPage() {
                 title: "Corporate M&A & Private Equity Due Diligence",
                 desc: "Screen target company founders, promoters, and key directors to uncover hidden cross-directorships, shell company linkages, and potential conflicts of interest.",
                 icon: Briefcase,
-                metrics: "100% Conflict Audit",
+                metrics: "Conflict Check",
                 tag: "M&A Due Diligence",
                 points: ["Promoter cross-directorship audit", "Shell company linkage check", "Conflict of interest discovery"]
               },
@@ -340,7 +340,7 @@ export default function ROCDirectorSearchPage() {
                 title: "Banks & NBFC Corporate Credit Underwriting",
                 desc: "Verify corporate loan guarantors and promoter DIN records to ensure directors are not disqualified under Section 164 or linked to defaulted entities.",
                 icon: Landmark,
-                metrics: "Zero Defaulter Risk",
+                metrics: "Default Risk Check",
                 tag: "Corporate Credit",
                 points: ["Guarantor DIN verification", "Section 164 debarment check", "Associated company risk audit"]
               },

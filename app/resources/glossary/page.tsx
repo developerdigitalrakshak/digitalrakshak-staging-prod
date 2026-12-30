@@ -217,7 +217,7 @@ export default function CareersPage() {
                   At DigitalRakshak, we are tackling a massive, messy problem: the lack of trust in the digital economy. Businesses lose time and money every day to identity fraud, fragmented data sources, and confusing regulatory laws.
                 </p>
                 <p>
-                  We are fixing this by building a clean, reliable, and secure infrastructure layer for verification and compliance. We help companies onboard users instantly, verify identities with data-backed confidence, and keep their business fully compliant by default.
+                  We are fixing this by building a clean, reliable, and secure infrastructure layer for verification and compliance. We help companies onboard users instantly, verify identities with data-backed confidence, and meet their compliance duties.
                 </p>
               </div>
             </div>

@@ -164,7 +164,7 @@ export default function UANVerificationPage() {
               <tbody className="divide-y divide-border">
                 {[
                   { feature: "Turnaround Time", traditional: "5 to 7 business days", digital: "Near-Instant / Seconds", digitalHighlight: true },
-                  { feature: "Data Accuracy", traditional: "Subject to fake reference bias", digital: "100% Tamper-proof government source data", digitalHighlight: true },
+                  { feature: "Data Accuracy", traditional: "Subject to fake reference bias", digital: "Read from the official record", digitalHighlight: true },
                   { feature: "Candidate Experience", traditional: "Chasing ex-bosses for emails", digital: "1-click secure authorization", digitalHighlight: true },
                   { feature: "Risk Mitigation", traditional: "High chance of missing moonlighting", digital: "Complete view of overlapping employment", digitalHighlight: true },
                   //   { feature: "Cost per Verification", traditional: "High operational costs", digital: "Cost-effective automated solution", digitalHighlight: false },
@@ -207,8 +207,8 @@ export default function UANVerificationPage() {
               <div className="w-14 h-14 rounded-2xl bg-green-500/10 flex items-center justify-center mb-6 group-hover:-translate-y-1 transition-transform">
                 <Scale className="w-7 h-7 text-green-500" />
               </div>
-              <h3 className="text-2xl font-bold mb-3 text-foreground">Fully Compliant</h3>
-              <p className="text-muted-foreground">Adheres to national data localization and privacy mandates. No credentials are ever stored.</p>
+              <h3 className="text-2xl font-bold mb-3 text-foreground">Data Privacy</h3>
+              <p className="text-muted-foreground">Candidate details are used only for the check they agreed to.</p>
             </Card>
 
             <Card className="relative overflow-hidden p-8 border border-border/50 hover:shadow-2xl hover:shadow-purple-500/10 transition-all duration-500 group bg-background/50 backdrop-blur-sm">

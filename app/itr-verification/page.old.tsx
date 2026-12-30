@@ -332,7 +332,7 @@ export default function ITRVerificationPage() {
                 title: "Banks & NBFC Credit Underwriting",
                 desc: "Automate borrower reported income verification for personal loans, home loans, and MSME business credit underwriting to prevent loan default risks.",
                 icon: Landmark,
-                metrics: "Zero Fake Income Fraud",
+                metrics: "Income Fraud Check",
                 tag: "Credit Underwriting",
                 points: ["Borrower gross income validation", "ITR-V acknowledgment check", "Multi-year AY income audit"]
               },
@@ -340,7 +340,7 @@ export default function ITRVerificationPage() {
                 title: "Fintech & Wealth Management",
                 desc: "Verify accredited investor financial status, annual income tier, and tax compliance during digital onboarding for high-ticket investment products.",
                 icon: TrendingUp,
-                metrics: "100% Tax Compliant KYC",
+                metrics: "Tax KYC Check",
                 tag: "Investor Onboarding",
                 points: ["Accredited investor verification", "Annual income tier audit", "Tax compliance check"]
               },

@@ -342,7 +342,7 @@ export default function EStampAndESignPage() {
                       <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
                       <span className="text-xs font-semibold text-white">Digital Stamp Verified</span>
                     </div>
-                    <span className="text-[11px] text-gray-300 font-mono">100% Admissible</span>
+                    <span className="text-[11px] text-gray-300 font-mono">Digitally Signed</span>
                   </div>
                 </div>
 

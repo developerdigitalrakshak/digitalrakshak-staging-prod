@@ -126,7 +126,7 @@ function HeroSection() {
                                 <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> &lt; 300ms Latency</span>
                                 <span className="flex items-center gap-1.5"><BarChart3 className="w-4 h-4 text-[#76bbf8]" /> 300-900 Consumer Score</span>
                                 <span className="flex items-center gap-1.5"><Building className="w-4 h-4 text-[#76bbf8]" /> Commercial CMR Rank</span>
-                                <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> 100% Direct Experian Sync</span>
+                                <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> Direct Experian Sync</span>
                                 <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> Encrypted in Transit</span>
                             </div>
                         </div>
@@ -427,7 +427,7 @@ function ConnectAPISection() {
         {
             title: "Enterprise Debt Recovery & Risk Mitigation",
             desc: "Monitor borrower portfolio health, track early 30-day DPD warnings, and audit suit-filed records to eliminate loan defaults and charge-offs.",
-            metrics: "Zero Default Risk",
+            metrics: "Default Risk Check",
             tag: "Risk Mitigation",
             icon: ShieldAlert,
             features: ["Portfolio health monitoring", "DPD early warning trigger", "Write-off prevention audit"],
@@ -901,7 +901,7 @@ function WhyAPISection() {
                                     {[
                                         { feature: "Response Latency", us: "< 300ms Sub-Second", legacy: "15 - 45 Seconds", manual: "24 - 48 Hours" },
                                         { feature: "Trade Line & DPD Depth", us: "Comprehensive Loan & DPD History", legacy: "Limited Summary Cards", manual: "Manual Document OCR" },
-                                        { feature: "Real-Time Bureau Sync", us: "100% Direct Official Experian Sync", legacy: "Periodic Batch Sync", manual: "Manual Pull per Case" },
+                                        { feature: "Real-Time Bureau Sync", us: "Direct Official Experian Sync", legacy: "Periodic Batch Sync", manual: "Manual Pull per Case" },
                                         { feature: "Integration & Automation", us: "REST JSON Payload for Underwriting", legacy: "Complex SOAP / Portal GUI", manual: "Unstructured PDF Files" },
                                         { feature: "Commercial CMR & Consumer", us: "Unified Individual & Commercial API", legacy: "Fragmented Separate Portals", manual: "Separate Paid Downloads" },
                                         { feature: "Data Security", us: "Encrypted in Transit", legacy: "Frequent Session Timeouts", manual: "High Risk of Data Leakage" },

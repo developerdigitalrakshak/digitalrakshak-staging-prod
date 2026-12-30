@@ -33,7 +33,7 @@ export default function HomePage() {
             accentColor: "blue",
             review: "DigitalRakshak delivered way more than what was expected. Their KYC verification suite helped us onboard 3x more users with zero compliance issues. Couldn't have asked for more comprehensive security solutions.",
             rating: 5,
-            metric: "3x faster onboarding",
+            metric: "Onboarding",
         },
         {
             id: 2,
@@ -45,7 +45,7 @@ export default function HomePage() {
             accentColor: "purple",
             review: "We integrated DigitalRakshak's fraud detection APIs in under 4 hours. The real-time alerts and detailed analytics dashboard are incredibly intuitive. Our fraud rate dropped by 68% within the first month.",
             rating: 5,
-            metric: "68% drop in fraud",
+            metric: "Fraud checks",
         },
         {
             id: 3,
@@ -57,7 +57,7 @@ export default function HomePage() {
             accentColor: "emerald",
             review: "The geo-fencing and identity eKYC modules are best-in-class. DigitalRakshak's team was incredibly responsive and helped us stay organised during a critical audit cycle.",
             rating: 5,
-            metric: "100% audit compliance",
+            metric: "Audit records",
         },
         {
             id: 4,
@@ -69,7 +69,7 @@ export default function HomePage() {
             accentColor: "orange",
             review: "Exceptional developer experience! The API documentation is crystal clear, sandbox testing was seamless, and the support team is truly 24/7. We went live with UAN validation and eKYC in record time.",
             rating: 5,
-            metric: "4-hour go-live",
+            metric: "Integration",
         },
         {
             id: 5,
@@ -81,7 +81,7 @@ export default function HomePage() {
             accentColor: "cyan",
             review: "DigitalRakshak is not just a vendor — they're a strategic security partner. Their business verification and shop-establishment checks have saved us millions in due-diligence costs and eliminated manual processes entirely.",
             rating: 5,
-            metric: "₹2Cr+ saved in costs",
+            metric: "Cost control",
         },
     ]
 

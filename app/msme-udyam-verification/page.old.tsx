@@ -332,7 +332,7 @@ export default function MSMEUdyamVerificationPage() {
                 title: "Banks & NBFC Priority Sector Lending (PSL)",
                 desc: "Automate MSME classification audit and PSL quota validation for business loan underwriting to qualify for RBI Priority Sector Lending mandates.",
                 icon: Landmark,
-                metrics: "100% PSL Compliance",
+                metrics: "PSL Lending Check",
                 tag: "PSL Credit Underwriting",
                 points: ["MSME classification verification", "PSL quota validation", "Zero-OTP instant audit"]
               },
@@ -421,7 +421,7 @@ export default function MSMEUdyamVerificationPage() {
               },
               {
                 q: "Is OTP authentication required for Udyam verification?",
-                a: "No! Our API performs 100% friction-free verification using only the 19-character Udyam Registration Number (URN), eliminating OTP wait times."
+                a: "No! Our API performs quick verification using only the 19-character Udyam Registration Number (URN), eliminating OTP wait times."
               },
               {
                 q: "What enterprise categories are identified?",

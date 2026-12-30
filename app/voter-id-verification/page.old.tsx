@@ -70,7 +70,7 @@ export default function VoterIDVerificationPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-6 border-t border-border/40">
             {[
               { label: "Latency", value: "< 300ms", desc: "Sub-second response" },
-              { label: "Data Source", value: "100% ECI Sync", desc: "Direct Electors Roll query" },
+              { label: "Data Source", value: "ECI Sync", desc: "Direct Electors Roll query" },
               { label: "Connection", value: "HTTPS", desc: "Encrypted in transit" },
               { label: "Coverage", value: "PAN-India", desc: "All States & Union Territories" },
             ].map((metric, i) => (
@@ -128,7 +128,7 @@ export default function VoterIDVerificationPage() {
               },
               {
                 title: "Direct ECI Roll Sync",
-                desc: "Query Election Commission of India electoral rolls for 100% authentic data.",
+                desc: "Query Election Commission of India electoral rolls.",
                 icon: ShieldCheck,
                 color: "text-blue-500",
                 bg: "bg-blue-500/10",

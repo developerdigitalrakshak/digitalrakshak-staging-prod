@@ -308,7 +308,7 @@ export default function HybridBankAccountVerificationPage() {
                 title: "Fintech & Instant Payout Platforms",
                 desc: "Validate customer and vendor bank accounts before initiating instant money transfers, eliminating failed payouts and transaction reversal fees.",
                 icon: CreditCard,
-                metrics: "100% Payout Success",
+                metrics: "Checks Before Payout",
                 tag: "Instant Payouts",
                 points: ["Vendor bank account validation", "Beneficiary name match", "Multi-mode failover execution"]
               },
@@ -316,7 +316,7 @@ export default function HybridBankAccountVerificationPage() {
                 title: "HR & Payroll Operations",
                 desc: "Verify new employee bank account details prior to monthly salary dispatches to ensure seamless salary credits and zero bounced paychecks.",
                 icon: Users,
-                metrics: "Zero Salary Bounces",
+                metrics: "Salary Account Check",
                 tag: "Payroll Automation",
                 points: ["Employee bank account audit", "Salary credit pre-validation", "Name alignment check"]
               },
@@ -436,7 +436,7 @@ export default function HybridBankAccountVerificationPage() {
             Ready to Automate Hybrid Bank Account Verification?
           </h2>
           <p className="text-xl text-blue-100 max-w-2xl mx-auto mb-8 leading-relaxed">
-            Get instant API sandbox keys and start verifying bank accounts with 100% failover reliability in sub-seconds.
+            Get instant API sandbox keys and start verifying bank accounts.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Button

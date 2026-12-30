@@ -266,7 +266,7 @@ export default function ITRFetchPage() {
                 title: "Wealth Management & Investment Advisory",
                 desc: "Retrieve verified investor income brackets and tax computation schedules to offer personalized portfolio management and accredited investor classification.",
                 icon: TrendingUp,
-                metrics: "100% Tax Compliant Investor",
+                metrics: "Investor Tax Check",
                 tag: "Wealth Management",
                 points: ["Accredited investor audit", "Annual income tier extraction", "Capital gains income check"]
               },

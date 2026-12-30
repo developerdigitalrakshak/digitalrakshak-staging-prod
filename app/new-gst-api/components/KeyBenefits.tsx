@@ -19,7 +19,7 @@ export default function KeyBenefits() {
     {
       num: '01',
       title: 'Zero Manual Errors & Rework',
-      desc: 'Eliminate human typos and mismatched PAN-GST associations with 100% automated field population.',
+      desc: 'Eliminate human typos and mismatched PAN-GST associations with automated field population.',
       icon: CheckCircle2,
       color: 'text-emerald-400'
     },
@@ -141,7 +141,7 @@ export default function KeyBenefits() {
                 </div>
                 <div>
                   <div className="text-xs font-bold text-white">GSTR-3B Reconciled</div>
-                  <div className="text-[10px] text-emerald-400 font-medium">100% Tax Compliant</div>
+                  <div className="text-[10px] text-emerald-400 font-medium">GST Details Checked</div>
                 </div>
               </div>
 

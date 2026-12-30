@@ -70,7 +70,7 @@ export default function EPFOEstablishmentSearchPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-6 border-t border-border/40">
             {[
               { label: "Latency", value: "< 300ms", desc: "Sub-second response" },
-              { label: "Data Source", value: "100% Govt Sync", desc: "Direct EPFO portal query" },
+              { label: "Data Source", value: "Govt Sync", desc: "Direct EPFO portal query" },
               { label: "Connection", value: "HTTPS", desc: "Encrypted in transit" },
               { label: "Coverage", value: "All States", desc: "PAN-India EPFO records" },
             ].map((metric, i) => (

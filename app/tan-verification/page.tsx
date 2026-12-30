@@ -123,7 +123,7 @@ function HeroSection() {
                             {/* Tag capabilities */}
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
                                 <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> Fast Responses</span>
-                                <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> 100% ITD Sync</span>
+                                <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> ITD Sync</span>
                                 <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> Encrypted in Transit</span>
                                 <span className="flex items-center gap-1.5"><Building2 className="w-4 h-4 text-[#76bbf8]" /> All AO Codes</span>
                             </div>
@@ -716,7 +716,7 @@ function WhyAPISection() {
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 {[
                                     "Response Latency: < 300ms sub-second response vs manual search",
-                                    "ITD Portal Sync: 100% direct central registry synchronization",
+                                    "ITD Portal Sync: direct central registry synchronization",
                                     "Deductee Name Matching: Instant corporate & firm legal entity lookup",
                                     "AO Code Extraction: Automated Range Code, AO Type & Area Code mapping",
                                     "Bulk Processing Capacity: Up to 50,000 queries per minute",
@@ -825,7 +825,7 @@ function KeyBenefitsSection() {
         },
         {
             title: "Direct ITD Central Registry Sync",
-            desc: "Query official Income Tax Department NSDL databases with 100% real-time data integrity.",
+            desc: "Query official Income Tax Department NSDL databases in real time.",
             icon: Database,
         },
         {

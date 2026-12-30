@@ -982,7 +982,7 @@ export default function PricingPage() {
                         },
                         {
                             icon: Database,
-                            title: "100% Official Registries",
+                            title: "Official Registries",
                             desc: "Direct synchronization with official Government e-filing & regulatory databases.",
                         },
                         {

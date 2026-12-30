@@ -122,7 +122,7 @@ function HeroSection() {
                             {/* Tag capabilities */}
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
                                 <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> &lt; 300ms Latency</span>
-                                <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> 100% RBI Master Sync</span>
+                                <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> RBI Master Sync</span>
                                 <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> Encrypted in Transit</span>
                                 <span className="flex items-center gap-1.5"><Building2 className="w-4 h-4 text-[#76bbf8]" /> 150,000+ Branches Covered</span>
                             </div>
@@ -362,14 +362,14 @@ function ConnectAPISection() {
         {
             title: "Fintech & Instant Payout Platforms",
             desc: "Pre-validate vendor and merchant bank IFSC details before triggering automated IMPS or NEFT payouts to eliminate payment bounces and gateway retry costs.",
-            metrics: "Zero Payout Bounces",
+            metrics: "Payout Account Check",
             tag: "Payout Automation",
             features: ["Vendor bank account pre-validation", "Instant IMPS readiness check", "Reduced payment retry costs"],
         },
         {
             title: "Payroll & HR Management Systems",
             desc: "Validate employee salary account IFSC codes during onboarding to support smooth monthly salary disbursements without transaction failures.",
-            metrics: "100% On-Time Salary",
+            metrics: "Salary Account Check",
             tag: "Payroll Intelligence",
             features: ["Employee bank account onboarding", "MICR & IFSC cross-check", "Disbursement success audit"],
         },
@@ -769,7 +769,7 @@ function WhyAPISection() {
                                 <tbody className="divide-y divide-white/10">
                                     {[
                                         { feature: "Verification Latency", us: "< 300ms", staticLook: "1 - 3 Seconds", manual: "2 - 5 Minutes" },
-                                        { feature: "Bank Branch Sync", us: "100% Real-Time RBI Sync", staticLook: "Outdated Static CSVs", manual: "Unofficial Search Results" },
+                                        { feature: "Bank Branch Sync", us: "RBI IFSC List", staticLook: "Outdated Static CSVs", manual: "Unofficial Search Results" },
                                         { feature: "Transfer Modes Audit", us: "Live IMPS / NEFT / RTGS / UPI", staticLook: "Missing or Unreliable", manual: "No Transfer Capability Data" },
                                         { feature: "Merged Bank Handling", us: "Automatic Merged Bank Mapping", staticLook: "Stale Pre-Merger IFSC Errors", manual: "User Confusion & Delay" },
                                         { feature: "Branches Covered", us: "150,000+ Active Branches", staticLook: "Partial / Outdated Lists", manual: "Fragmented Web Results" },

@@ -47,7 +47,7 @@ export default function WhyApiVerification() {
                   <CheckCircle2 className="w-3.5 h-3.5 text-purple-400" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white">100% Elimination of Manual Errors</h4>
+                  <h4 className="text-sm font-bold text-white">Fewer Manual Errors</h4>
                   <p className="text-xs text-gray-400 mt-0.5">No copy-paste errors or missed status flags across thousands of vendor invoices.</p>
                 </div>
               </div>

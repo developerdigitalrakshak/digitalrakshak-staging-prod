@@ -56,7 +56,7 @@ const faqItems = [
     },
     {
         q: "3. What is Reverse Penny Drop verification?",
-        a: "Reverse Penny Drop asks the end user to pay â‚¹1 using any UPI app (GPay, PhonePe, Paytm). The incoming UPI payment payload provides 100% verified bank account details and holder name without manual data entry.",
+        a: "Reverse Penny Drop asks the end user to pay â‚¹1 using any UPI app (GPay, PhonePe, Paytm). The incoming UPI payment payload provides verified bank account details and holder name without manual data entry.",
     },
     {
         q: "4. Which banks are supported?",
@@ -129,7 +129,7 @@ function HeroSection() {
                                 <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> &lt; 300ms Latency</span>
                                 <span className="flex items-center gap-1.5"><Building2 className="w-4 h-4 text-[#76bbf8]" /> 200+ Banks Network</span>
                                 <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> Encrypted in Transit</span>
-                                <span className="flex items-center gap-1.5"><Zap className="w-4 h-4 text-[#76bbf8]" /> 100% Penny Drop Accuracy</span>
+                                <span className="flex items-center gap-1.5"><Zap className="w-4 h-4 text-[#76bbf8]" /> Penny Drop Checks</span>
                             </div>
                         </div>
                     </div>

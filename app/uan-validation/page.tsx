@@ -123,7 +123,7 @@ function HeroSection() {
                             {/* Tag capabilities */}
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
                                 <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> Fast Responses</span>
-                                <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> 100% Tamper-Proof</span>
+                                <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> Official Records</span>
                                 <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> Encrypted in Transit</span>
                                 <span className="flex items-center gap-1.5"><Building2 className="w-4 h-4 text-[#76bbf8]" /> PAN-India Registry</span>
                             </div>
@@ -220,7 +220,7 @@ function WhatCanYouDoSection() {
         },
         {
             title: "4. Validate Exact Timelines",
-            desc: "Match joining and leaving dates against resume claims with 100% precision.",
+            desc: "Match joining and leaving dates against resume claims.",
             icon: imgSvgRepoIconCarrier,
         },
         {
@@ -746,7 +746,7 @@ function WhyAPISection() {
                                 <tbody className="divide-y divide-white/10">
                                     {[
                                         { feature: "Turnaround Time", traditional: "5 to 7 business days", digital: "Near-Instant / Seconds" },
-                                        { feature: "Data Accuracy", traditional: "Subject to fake reference bias", digital: "100% Tamper-proof government source data" },
+                                        { feature: "Data Accuracy", traditional: "Subject to fake reference bias", digital: "Read from the official record" },
                                         { feature: "Candidate Experience", traditional: "Chasing ex-bosses for emails", digital: "1-click secure authorization" },
                                         { feature: "Risk Mitigation", traditional: "High chance of missing moonlighting", digital: "Complete view of overlapping employment" },
                                     ].map((row, i) => (
@@ -848,8 +848,8 @@ function KeyBenefitsSection() {
             icon: Lock,
         },
         {
-            title: "Fully Compliant",
-            desc: "Adheres to national data localization and privacy mandates. No credentials are ever stored.",
+            title: "Data Privacy",
+            desc: "Candidate details are used only for the check they agreed to.",
             icon: Scale,
         },
         {

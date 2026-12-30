@@ -121,7 +121,7 @@ function HeroSection() {
                             {/* Tag capabilities */}
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
                                 <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> Fast Responses</span>
-                                <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> 100% MCA Sync</span>
+                                <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> MCA Sync</span>
                                 <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> Encrypted in Transit</span>
                                 <span className="flex items-center gap-1.5"><Building2 className="w-4 h-4 text-[#76bbf8]" /> All DINs &amp; LLPs</span>
                             </div>
@@ -714,7 +714,7 @@ function WhyAPISection() {
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 {[
                                     "Response Latency: < 300ms sub-second response vs manual search",
-                                    "MCA Portal Sync: 100% direct central registry synchronization",
+                                    "MCA Portal Sync: direct central registry synchronization",
                                     "Cross-Directorship Mapping: Instant multi-company & LLP relationship graph",
                                     "Disqualification Audit: Automatic Section 164 debarment flagging",
                                     "Bulk Processing Capacity: Up to 50,000 queries per minute",
@@ -823,7 +823,7 @@ function KeyBenefitsSection() {
         },
         {
             title: "Direct MCA Central Sync",
-            desc: "Query live Ministry of Corporate Affairs ROC databases with 100% registry accuracy.",
+            desc: "Query live Ministry of Corporate Affairs ROC databases.",
             icon: Database,
         },
         {

@@ -122,7 +122,7 @@ function HeroSection() {
                             {/* Tag capabilities */}
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
                                 <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> &lt; 300ms Latency</span>
-                                <span className="flex items-center gap-1.5"><CreditCard className="w-4 h-4 text-[#76bbf8]" /> 100% Payout Success</span>
+                                <span className="flex items-center gap-1.5"><CreditCard className="w-4 h-4 text-[#76bbf8]" /> Checks Before Payout</span>
                                 <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> Encrypted in Transit</span>
                                 <span className="flex items-center gap-1.5"><Building2 className="w-4 h-4 text-[#76bbf8]" /> 150,000+ Bank Branches</span>
                             </div>
@@ -362,14 +362,14 @@ function ConnectAPISection() {
         {
             title: "Fintech & Instant Payout Platforms",
             desc: "Validate customer and vendor bank accounts before initiating instant money transfers, eliminating failed payouts and transaction reversal fees.",
-            metrics: "100% Payout Success",
+            metrics: "Checks Before Payout",
             tag: "Instant Payouts",
             features: ["Vendor bank account validation", "Beneficiary name match", "Multi-mode failover execution"],
         },
         {
             title: "HR & Payroll Operations",
             desc: "Verify new employee bank account details prior to monthly salary dispatches to ensure seamless salary credits and zero bounced paychecks.",
-            metrics: "Zero Salary Bounces",
+            metrics: "Salary Account Check",
             tag: "Payroll Automation",
             features: ["Employee bank account audit", "Salary credit pre-validation", "Name alignment check"],
         },
@@ -769,7 +769,7 @@ function WhyAPISection() {
                                 <tbody className="divide-y divide-white/10">
                                     {[
                                         { feature: "Verification Latency", us: "< 300ms", single: "5 - 15 Seconds", manual: "12 - 24 Hours" },
-                                        { feature: "Outage Resilience", us: "100% Multi-Mode Failover", single: "Frequent IMPS Downtime Bounces", manual: "Manual Delays & Freezes" },
+                                        { feature: "Outage Resilience", us: "Multi-Mode Fallback", single: "Frequent IMPS Downtime Bounces", manual: "Manual Delays & Freezes" },
                                         { feature: "Name Match Accuracy", us: "Direct NPCI Legal Title Match", single: "Standard Name Lookup", manual: "Human Typo Errors" },
                                         { feature: "Payout Bounce Rate", us: "Fewer Payout Bounces", single: "2 - 5% Bounce Rate", manual: "High Reversal Risks" },
                                         { feature: "Bank Branch Coverage", us: "150,000+ Branches Across India", single: "Limited to Selected Banks", manual: "Manual Account Statements" },
@@ -1049,7 +1049,7 @@ function CTASection() {
                                 Ready to Automate Hybrid Bank Account Verification?
                             </h2>
                             <p className="text-white/80 text-[14px] sm:text-[16px] font-normal leading-relaxed mt-2 mb-6">
-                                Get instant API sandbox keys and start verifying bank accounts with 100% failover reliability in sub-seconds.
+                                Get instant API sandbox keys and start verifying bank accounts.
                             </p>
 
                             {submitted ? (

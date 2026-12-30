@@ -73,7 +73,7 @@ export default function NegativeDueDiligencePage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-6 border-t border-border/40">
             {[
               { label: "Latency", value: "< 300ms", desc: "Sub-second response" },
-              { label: "Data Source", value: "100% Global Sync", desc: "Interpol, OFAC, UN & e-Courts" },
+              { label: "Data Source", value: "Global Sync", desc: "Interpol, OFAC, UN & e-Courts" },
               { label: "Connection", value: "HTTPS", desc: "Encrypted in transit" },
               { label: "Coverage", value: "200+ Watchlists", desc: "Global sanctions & PEP lists" },
             ].map((metric, i) => (

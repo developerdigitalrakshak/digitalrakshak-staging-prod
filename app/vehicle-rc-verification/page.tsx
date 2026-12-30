@@ -128,7 +128,7 @@ function HeroSection() {
                             {/* Tag capabilities */}
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
                                 <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> &lt; 300ms Latency</span>
-                                <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> 100% Vahan Sync</span>
+                                <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> Vahan Sync</span>
                                 <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> Encrypted in Transit</span>
                                 <span className="flex items-center gap-1.5"><Globe className="w-4 h-4 text-[#76bbf8]" /> PAN-India Coverage</span>
                             </div>
@@ -422,7 +422,7 @@ function ConnectAPISection() {
         {
             title: "Used Car Marketplaces",
             desc: "Audit vehicle history, verify seller ownership authenticity, and prevent stolen or counterfeit vehicle listings.",
-            metrics: "Zero Listing Fraud",
+            metrics: "Listing Check",
             tag: "Pre-Owned Marketplaces",
             icon: Car,
             features: ["Seller ownership audit", "Listing fraud prevention", "Vehicle history check"],
@@ -489,7 +489,7 @@ function ConnectAPISection() {
                                 </div>
                                 <div className="flex items-center justify-between text-sm">
                                     <span className="text-white/80">Data Source</span>
-                                    <span className="text-white font-semibold">100% MoRTH Vahan Sync</span>
+                                    <span className="text-white font-semibold">MoRTH Vahan Sync</span>
                                 </div>
                             </div>
                         </div>

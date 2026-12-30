@@ -4,7 +4,7 @@ export const serviceData: BgvServicePageData = {
   hero: {
     headline: "Government Identity Verification Services You Can Rely On",
     subheadline:
-      "Instant government ID validation including Aadhaar, PAN, Voter ID, Passport, and Driving Licence with DigitalRakshak™. Ensure 100% genuine candidate identities before onboarding.",
+      "Instant government ID validation including Aadhaar, PAN, Voter ID, Passport, and Driving Licence with DigitalRakshak™. Check candidate identities before onboarding.",
     primaryButton: {
       text: "Get Started",
       href: "#contact",
