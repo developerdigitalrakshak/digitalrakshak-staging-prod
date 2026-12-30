@@ -23,6 +23,8 @@ const claims = [
     ["a guaranteed uptime", /100% (verification )?uptime|guaranteed? (enterprise )?(uptime|SLA)|uptime (SLA|guarantee)/i],
     ["bank-grade or military-grade security", /(bank|military)[ -]grade/i],
     ["perfect security", /zero data leak|100% secure|zero false/i],
+    ["invented track record figures", /(client|customer) (satisfaction|retention)\b|client success\b|\bsuccess rate\b|our track record|unblemished|\d+\+? years (exp\.?|experience)['"<]/i],
+    ["encryption strength the company has not shown", /(128|256)-bit|bank-level|fully compliant with/i],
     ["customers that are not confirmed", /trusted by (leading|top|industry|\d)|\d+\+ (clients|customers|organi[sz]ations)/i],
 ]
 
@@ -69,6 +71,10 @@ test("service pages do not name companies as customers", () => {
     for (const file of sources.filter((name) => /^app\/services\/.*page\.tsx$/.test(name))) {
         assert.doesNotMatch(read(file), /"(Airtel|Paytm|PayU|Flipkart|OLA|Zomato|Google|Microsoft|Harvard|Infosys|Wipro|Deloitte|PwC)"|CUSTOMER STORIES/, file)
     }
+})
+
+test("background check pages show figures only with a named source", () => {
+    assert.match(read("components/bgv/bgv-service-page.tsx"), /!data\.stats\.source \? null/)
 })
 
 test("the claims list catches the sentences it was written for", () => {

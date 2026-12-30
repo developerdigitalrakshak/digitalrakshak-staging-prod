@@ -162,7 +162,7 @@ export default function EStampAndESignPage() {
     {
       icon: Lock,
       title: 'Encrypted Connections & Audit Trail',
-      description: '256-bit SHA encryption, precise time-stamping, and detailed audit trails ensuring non-repudiation in court.'
+      description: 'Encrypted connections, time stamps and a detailed audit trail for every document.'
     },
     {
       icon: Zap,
@@ -685,7 +685,7 @@ export default function EStampAndESignPage() {
               How E-Stamping &amp; E-Sign Work
             </h2>
             <p className="text-gray-300 text-base md:text-lg mt-4 leading-relaxed">
-              Execute fully compliant legal contracts in 4 simple automated steps.
+              Execute legal contracts in 4 simple automated steps.
             </p>
           </div>
 
@@ -955,7 +955,7 @@ export default function EStampAndESignPage() {
 
               <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between text-white/60 text-xs">
                 <span>⚡ Sub-second execution speeds</span>
-                <span>🔒 256-Bit SHA Encryption</span>
+                <span>🔒 Encrypted Connection</span>
               </div>
             </div>
 

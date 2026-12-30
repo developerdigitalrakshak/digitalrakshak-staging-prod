@@ -212,7 +212,7 @@ export default function AboutUsPage() {
                 </div>
                 <div className="bg-[#070e20] border border-white/10 rounded-2xl p-4">
                   <div className="text-2xl font-bold text-white mb-1">Zero Trust</div>
-                  <p className="text-xs text-white/60">Strict 256-bit AES encryption with complete auditability.</p>
+                  <p className="text-xs text-white/60">Encrypted connections and a record of key actions.</p>
                 </div>
               </div>
             </div>

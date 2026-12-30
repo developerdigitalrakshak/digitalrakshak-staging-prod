@@ -150,24 +150,6 @@ export default function ImageSlider() {
                                             </Button>
                                         )}
                                     </div>
-
-                                    {/* Statistics - only show on first slide */}
-                                    {index === 0 && (
-                                        <div className="flex items-center gap-8 pt-4">
-                                            <div className="text-center">
-                                                <div className="text-2xl font-bold">1000+</div>
-                                                <div className="text-sm text-gray-400">Security Assessments</div>
-                                            </div>
-                                            <div className="text-center">
-                                                <div className="text-2xl font-bold">10+</div>
-                                                <div className="text-sm text-gray-400">Years Experience</div>
-                                            </div>
-                                            <div className="text-center">
-                                                <div className="text-2xl font-bold">99%</div>
-                                                <div className="text-sm text-gray-400">Client Satisfaction</div>
-                                            </div>
-                                        </div>
-                                    )}
                                 </div>
 
                                 {/* Image */}

@@ -44,7 +44,7 @@ const imgVector2 = `${assetPathPrefix}/50101.svg`;
 const faqItems = [
     {
         q: "1. Is my UAN data safe with DigitalRakshak?",
-        a: "Absolutely. Safety is our top priority. DigitalRakshak utilizes enterprise-grade 256-bit encryption to protect all candidate information. We never store your credentials, and your data is processed through highly secure, encrypted channels.",
+        a: "Absolutely. Safety is our top priority. DigitalRakshak sends all candidate information over encrypted connections, and only people whose role needs it can open the results.",
     },
     {
         q: "2. Does DigitalRakshak check my UAN without my permission?",
@@ -535,7 +535,7 @@ function HowItWorksSection() {
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>Encrypted 256-bit secure transport</span>
+                            <span>Encrypted connection</span>
                         </div>
                     </div>
                 </div>
@@ -843,8 +843,8 @@ function BenefitCardGlow() {
 function KeyBenefitsSection() {
     const benefits = [
         {
-            title: "256-Bit Encryption",
-            desc: "Your candidate data is always safe, encrypted, and accessible only to authorized stakeholders.",
+            title: "Encrypted Connections",
+            desc: "Your candidate data is encrypted in transit and accessible only to authorized people.",
             icon: Lock,
         },
         {

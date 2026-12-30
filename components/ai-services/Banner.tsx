@@ -2,10 +2,10 @@ import Link from 'next/link'
 import Image from 'next/image'
 
 const stats = [
-  { value: '13+', label: 'Years Experience' },
-  { value: '500+', label: 'Projects Delivered' },
-  { value: '98%', label: 'Client Retention' },
-  { value: '150+', label: 'Tech Experts' },
+  { value: 'Weekly', label: 'Progress Reports' },
+  { value: 'Agile', label: 'Short Sprints' },
+  { value: 'Flexible', label: 'Fixed Price or T&M' },
+  { value: 'Yours', label: 'Source Code and IP' },
 ]
 
 export default function Banner() {

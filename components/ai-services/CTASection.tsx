@@ -40,7 +40,7 @@ export default function CTASection() {
             { icon: '🔒', text: 'NDA Protected' },
             { icon: '💰', text: 'Free Consultation' },
             { icon: '⚡', text: '24hr Response' },
-            { icon: '🏆', text: '13+ Years Exp.' },
+            { icon: '🏆', text: 'Source Code Is Yours' },
           ].map((item) => (
             <div key={item.text} className="flex items-center gap-2 text-blue-100 text-sm">
               <span>{item.icon}</span>

@@ -1,6 +1,5 @@
 import Banner from '@/components/ai-services/Banner'
 import BenefitsSection from '@/components/ai-services/BenefitsSection'
-import CaseStudiesSection from '@/components/ai-services/CaseStudiesSection'
 import CTASection from '@/components/ai-services/CTASection'
 import Services from '@/components/ai-services/Services'
 import OverviewSection from '@/components/ai-services/OverviewSection'
@@ -18,7 +17,6 @@ const page = () => {
             <DifferentiateSection />
             <SectorsWeServeSection />
             <BenefitsSection />
-            <CaseStudiesSection />
             <ContactUsSection />
             <CTASection />
         </>

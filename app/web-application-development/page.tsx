@@ -1,5 +1,4 @@
 import BenefitsSection from '@/components/web-application-development/BenefitsSection'
-import CaseStudiesSection from '@/components/web-application-development/CaseStudiesSection'
 import ComparisonSection from '@/components/web-application-development/ComparisonSection'
 import CTASection from '@/components/web-application-development/CTASection'
 import FAQSection from '@/components/web-application-development/FAQSection'
@@ -24,7 +23,6 @@ const page = () => {
             <ComparisonSection />
             <WhyUsSection />
             {/* <IndustriesSection /> */}
-            <CaseStudiesSection />
             <FAQSection />
             <CTASection />
         </>

@@ -416,7 +416,7 @@ export default function HomePage() {
                 <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
                     <div className="text-center mb-10 sm:mb-12">
                         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-3">
-                            Security implementation success rate with DigitalRakshak
+                            Why teams choose DigitalRakshak
                         </h2>
                     </div>
 
@@ -463,7 +463,7 @@ export default function HomePage() {
                                 <div className="bg-blue-500/15 border border-blue-400/30 rounded-full w-28 h-28 sm:w-36 sm:h-36 flex items-center justify-center mx-auto mb-4 sm:mb-6 shadow-[0_0_30px_rgba(59,130,246,0.3)]">
                                     <TrendingUp className="h-14 w-14 sm:h-18 sm:w-18 text-[#76bbf8]" />
                                 </div>
-                                <p className="text-xl sm:text-2xl font-bold text-white mb-1.5">23% higher success rate</p>
+                                <p className="text-xl sm:text-2xl font-bold text-white mb-1.5">Fewer manual steps</p>
                                 <p className="text-sm sm:text-base text-white/60">Industry-leading performance</p>
                             </div>
                         </div>
@@ -656,7 +656,7 @@ export default function HomePage() {
                             </p>
                             <div className="bg-[#070d1e]/90 border border-white/10 rounded-2xl p-5 sm:p-8 shadow-xl">
                                 <p className="text-sm text-white/70 mb-4 sm:mb-6 font-medium">
-                                    See the average security implementation success rate in your target country
+                                    Ask which checks are available in your target country
                                 </p>
                                 <div className="flex flex-col sm:flex-row gap-3 mb-4 sm:mb-6">
                                     <input

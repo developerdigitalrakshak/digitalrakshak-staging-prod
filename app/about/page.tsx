@@ -206,37 +206,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      {/* Statistics */}
-      <section className="py-20 bg-orange-600 text-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Our Track Record</h2>
-            <p className="text-xl text-orange-100 max-w-3xl mx-auto">
-              Numbers that demonstrate our commitment to client success
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
-            <div>
-              <div className="text-4xl lg:text-5xl font-bold mb-2">1000+</div>
-              <div className="text-orange-100">Security Assessments</div>
-            </div>
-            <div>
-              <div className="text-4xl lg:text-5xl font-bold mb-2">10+</div>
-              <div className="text-orange-100">Years Experience</div>
-            </div>
-            <div>
-              <div className="text-4xl lg:text-5xl font-bold mb-2">98%</div>
-              <div className="text-orange-100">Success Rate</div>
-            </div>
-            <div>
-              <div className="text-4xl lg:text-5xl font-bold mb-2">24/7</div>
-              <div className="text-orange-100">Security Support</div>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   )
 }

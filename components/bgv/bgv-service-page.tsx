@@ -205,7 +205,8 @@ export default function BgvServicePage({ data }: BgvServicePageProps) {
           </div>
         );
       case "stats":
-        return (
+        // Figures stay hidden until the page data names where they come from.
+        return !data.stats.source ? null : (
           <div key="stats" id="stats">
             <BgvStats {...data.stats} />
           </div>

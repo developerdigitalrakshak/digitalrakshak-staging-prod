@@ -1,14 +1,14 @@
 const metrics = [
-  { value: '8,200+', label: 'Projects Delivered', icon: '📦' },
-  { value: '150+', label: 'Expert Developers', icon: '👩‍💻' },
-  { value: '98%', label: 'Client Satisfaction', icon: '⭐' },
-  { value: '4.9', label: 'Average Rating', icon: '🏆' },
+  { value: 'Weekly', label: 'Progress Reports', icon: '📦' },
+  { value: 'Agile', label: 'Short Sprints', icon: '👩‍💻' },
+  { value: 'Flexible', label: 'Fixed Price or T&M', icon: '⭐' },
+  { value: 'Yours', label: 'Source Code and IP', icon: '🏆' },
 ]
 
 const reasons = [
   {
-    title: 'Proven Technical Expertise',
-    desc: 'Our team holds certifications across AWS, Google Cloud, and major frameworks — ensuring best-in-class delivery.',
+    title: 'Technical Expertise',
+    desc: 'Our team works with AWS, Google Cloud, and the major web frameworks.',
   },
   {
     title: 'Full Transparency',
@@ -36,13 +36,13 @@ export default function WhyUsSection() {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-4">
-            <span className="text-blue-300 text-xs font-semibold uppercase tracking-wider">Our Track Record</span>
+            <span className="text-blue-300 text-xs font-semibold uppercase tracking-wider">How We Work</span>
           </div>
           <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mb-4">
             Security Built Into Every Layer
           </h2>
           <p className="text-gray-300 text-lg">
-            13+ years of delivering enterprise-grade web applications with an unblemished security record.
+            How we plan, build and hand over your web application.
           </p>
         </div>
 
