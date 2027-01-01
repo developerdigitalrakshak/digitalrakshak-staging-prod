@@ -1,5 +1,7 @@
 import { securityHeaders } from './security-headers.mjs'
 
+const blogOrigin = (process.env.BLOG_ORIGIN || 'https://blog.digitalrakshak.com').replace(/\/+$/, '')
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
@@ -11,6 +13,18 @@ const nextConfig = {
   },
   images: {
     unoptimized: true,
+  },
+  async rewrites() {
+    return [
+      {
+        source: '/blog',
+        destination: `${blogOrigin}/blog`,
+      },
+      {
+        source: '/blog/:path*',
+        destination: `${blogOrigin}/blog/:path*`,
+      },
+    ];
   },
   async headers() {
     return [
