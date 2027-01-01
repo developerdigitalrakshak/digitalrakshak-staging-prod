@@ -17,12 +17,12 @@ const nextConfig = {
   async rewrites() {
     return [
       {
-        source: '/blog',
-        destination: `${blogOrigin}/blog`,
+        source: '/blogs',
+        destination: `${blogOrigin}/blogs`,
       },
       {
-        source: '/blog/:path*',
-        destination: `${blogOrigin}/blog/:path*`,
+        source: '/blogs/:path*',
+        destination: `${blogOrigin}/blogs/:path*`,
       },
     ];
   },
