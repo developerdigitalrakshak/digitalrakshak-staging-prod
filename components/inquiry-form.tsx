@@ -150,7 +150,7 @@ function BusinessEntityForm({
     const watchCountryId = watch("countryId")
 
     useEffect(() => {
-        if (defaultCountryId && (!watchCountryId || watchCountryId === 0)) {
+        if (defaultCountryId && !Number(watchCountryId)) {
             setValue("countryId", defaultCountryId)
         }
     }, [defaultCountryId, setValue, watchCountryId])
@@ -171,6 +171,7 @@ function BusinessEntityForm({
         const payload: InquiryPayload = {
             platform: "com",
             type: "business",
+            request_type: submitIntentRef.current,
             name: data.name.trim(),
             business_email: data.email.trim(),
             company_name: data.companyName.trim(),
@@ -576,7 +577,7 @@ function ProfessionalForm({
     const watchCountryId = watch("countryId")
 
     useEffect(() => {
-        if (defaultCountryId && (!watchCountryId || watchCountryId === 0)) {
+        if (defaultCountryId && !Number(watchCountryId)) {
             setValue("countryId", defaultCountryId)
         }
     }, [defaultCountryId, setValue, watchCountryId])
@@ -597,6 +598,7 @@ function ProfessionalForm({
         const payload: InquiryPayload = {
             platform: "com",
             type: "professional",
+            request_type: submitIntentRef.current,
             name: data.name.trim(),
             business_email: data.email.trim(),
             mobile_number: data.phoneNumber.trim(),

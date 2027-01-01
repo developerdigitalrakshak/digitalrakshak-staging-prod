@@ -41,6 +41,8 @@ export interface InquiryConsent {
 export interface InquiryPayload {
   platform?: "com" | "io"
   type: string
+  /** What the visitor asked for. Without it the API reads it from the subject. */
+  request_type?: "inquiry" | "demo" | "meeting"
   name: string
   business_email: string
   company_name?: string

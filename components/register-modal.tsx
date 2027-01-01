@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "@/lib/zod"
@@ -127,6 +127,7 @@ function BusinessEntityForm({
 }) {
     const { toast } = useToast()
     const [isSubmitting, setIsSubmitting] = useState(false)
+    const submitIntentRef = useRef<"inquiry" | "demo">("inquiry")
     const [selectedCountryCode, setSelectedCountryCode] = useState<string>("+91")
 
     const {
@@ -157,7 +158,7 @@ function BusinessEntityForm({
     const watchCountryId = watch("countryId")
 
     useEffect(() => {
-        if (defaultCountryId && (!watchCountryId || watchCountryId === 0)) {
+        if (defaultCountryId && !Number(watchCountryId)) {
             setValue("countryId", defaultCountryId)
         }
     }, [defaultCountryId, setValue, watchCountryId])
@@ -193,6 +194,7 @@ function BusinessEntityForm({
         const payload: InquiryPayload = {
             platform: "com",
             type: "business",
+            request_type: submitIntentRef.current,
             name: data.name.trim(),
             business_email: data.email.trim(),
             company_name: data.companyName.trim(),
@@ -211,8 +213,8 @@ function BusinessEntityForm({
 
         if ((res.status === 200 || res.status === 201 || res.success) && res.data) {
             toast({
-                title: "Inquiry Submitted Successfully",
-                description: `Inquiry #${res.data.id} has been recorded with status: ${res.data.status}.`,
+                title: submitIntentRef.current === "demo" ? "Demo Booked Successfully" : "Inquiry Submitted Successfully",
+                description: `${submitIntentRef.current === "demo" ? "Demo request" : "Inquiry"} #${res.data.id} has been recorded with status: ${res.data.status}.`,
             })
             onSuccess({
                 email: data.email,
@@ -498,6 +500,9 @@ function BusinessEntityForm({
             <div className="grid grid-cols-2 gap-2.5 sm:gap-3 mt-2">
                 <Button
                     type="submit"
+                    onClick={() => {
+                        submitIntentRef.current = "inquiry"
+                    }}
                     disabled={isSubmitting || isLoadingCountries || isLoadingOptions}
                     className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white py-3 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-bold shadow-[0_4px_25px_rgba(59,130,246,0.35)] hover:shadow-[0_6px_30px_rgba(59,130,246,0.5)] transition-all flex items-center justify-center gap-1.5 sm:gap-2 group cursor-pointer disabled:opacity-50"
                 >
@@ -515,6 +520,9 @@ function BusinessEntityForm({
                 </Button>
                 <Button
                     type="submit"
+                    onClick={() => {
+                        submitIntentRef.current = "demo"
+                    }}
                     disabled={isSubmitting || isLoadingCountries || isLoadingOptions}
                     className="w-full bg-white/10 hover:bg-white/15 border border-white/20 text-white py-3 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 group cursor-pointer disabled:opacity-50"
                 >
@@ -555,6 +563,7 @@ function ProfessionalForm({
 }) {
     const { toast } = useToast()
     const [isSubmitting, setIsSubmitting] = useState(false)
+    const submitIntentRef = useRef<"inquiry" | "demo">("inquiry")
     const [selectedCountryCode, setSelectedCountryCode] = useState<string>("+91")
 
     const {
@@ -583,7 +592,7 @@ function ProfessionalForm({
     const watchCountryId = watch("countryId")
 
     useEffect(() => {
-        if (defaultCountryId && (!watchCountryId || watchCountryId === 0)) {
+        if (defaultCountryId && !Number(watchCountryId)) {
             setValue("countryId", defaultCountryId)
         }
     }, [defaultCountryId, setValue, watchCountryId])
@@ -619,6 +628,7 @@ function ProfessionalForm({
         const payload: InquiryPayload = {
             platform: "com",
             type: "professional",
+            request_type: submitIntentRef.current,
             name: data.name.trim(),
             business_email: data.email.trim(),
             mobile_number: data.phoneNumber.trim(),
@@ -635,8 +645,8 @@ function ProfessionalForm({
 
         if ((res.status === 200 || res.status === 201 || res.success) && res.data) {
             toast({
-                title: "Inquiry Submitted Successfully",
-                description: `Inquiry #${res.data.id} has been recorded with status: ${res.data.status}.`,
+                title: submitIntentRef.current === "demo" ? "Demo Booked Successfully" : "Inquiry Submitted Successfully",
+                description: `${submitIntentRef.current === "demo" ? "Demo request" : "Inquiry"} #${res.data.id} has been recorded with status: ${res.data.status}.`,
             })
             onSuccess({
                 email: data.email,
@@ -876,6 +886,9 @@ function ProfessionalForm({
             <div className="grid grid-cols-2 gap-2.5 sm:gap-3 mt-2">
                 <Button
                     type="submit"
+                    onClick={() => {
+                        submitIntentRef.current = "inquiry"
+                    }}
                     disabled={isSubmitting || isLoadingCountries || isLoadingOptions}
                     className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white py-3 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-bold shadow-[0_4px_25px_rgba(59,130,246,0.35)] hover:shadow-[0_6px_30px_rgba(59,130,246,0.5)] transition-all flex items-center justify-center gap-1.5 sm:gap-2 group cursor-pointer disabled:opacity-50"
                 >
@@ -893,6 +906,9 @@ function ProfessionalForm({
                 </Button>
                 <Button
                     type="submit"
+                    onClick={() => {
+                        submitIntentRef.current = "demo"
+                    }}
                     disabled={isSubmitting || isLoadingCountries || isLoadingOptions}
                     className="w-full bg-white/10 hover:bg-white/15 border border-white/20 text-white py-3 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 group cursor-pointer disabled:opacity-50"
                 >
